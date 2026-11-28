@@ -58,8 +58,11 @@ export default {
     body: [
       'La première version d’AI Done Right, en 2025, était un manifeste : une déclaration de principes qui se terminait par un engagement. Un engagement ne se vérifie pas, donc il ne peut pas échouer.',
       'La version 2.0 a conservé chacun de ces engagements et y a rattaché un document qui le prouve : qui est responsable, ce que l’IA a le droit de faire, d’où elle vient, ce qu’elle conserve et comment on l’arrête. Le fond moral n’a pas changé. Ce qui est nouveau, c’est que quelqu’un d’extérieur à l’entreprise peut vérifier.',
-      'La version 2.1, publiée le 31 octobre 2026, resserre les règles pour les agents d’IA. Une consigne écrite est une orientation, pas un contrôle : ce qu’on interdit à un agent, il doit donc aussi être techniquement incapable de le faire, et son propre compte rendu de son travail ne vaut jamais preuve. Elle classe aussi les autres initiatives mondiales d’éthique de l’IA selon leur portée : peut-on en exiger le respect, et à quel point sont-elles adoptées.',
     ],
+    update: {
+      label: 'Nouveau dans la 2.1',
+      text: 'Publiée le 31 octobre 2026, la version 2.1 resserre les règles pour les agents d’IA. Une consigne écrite est une orientation, pas un contrôle : ce qu’on interdit à un agent, il doit donc aussi être techniquement incapable de le faire, et son propre compte rendu de son travail ne vaut jamais preuve. Elle classe aussi les autres initiatives mondiales d’éthique de l’IA selon leur portée : la possibilité d’en exiger le respect et l’ampleur de leur adoption.',
+    },
   },
   fears: {
     eyebrow: 'Partez de votre inquiétude',
@@ -262,6 +265,85 @@ export default {
     ],
     quote:
       'Une organisation qui se note à la baisse à deux endroits et à la hausse à dix est crue. Une organisation qui se note au plus haut partout est réexaminée.',
+  },
+  landscape: {
+    eyebrow: 'En contexte · Nouveau dans la 2.1',
+    title: 'Les initiatives mondiales d’éthique de l’IA, classées selon leur portée.',
+    lede: 'La version 2.1 ajoute un tour d’horizon de 11 initiatives mondiales, vérifiées auprès de leurs propres publications au 31 octobre 2026. La portée tient compte, dans cet ordre, de la possibilité d’en exiger le respect, de l’ampleur de leur adoption officielle et de leur élan en 2025-2026. Le classement est le jugement de CodeBoxx, pas une mesure. Les flèches indiquent le changement de rang depuis la version 1.0 (2025).',
+    move: {
+      up: 'En hausse de {n} depuis la version 1.0',
+      down: 'En baisse de {n} depuis la version 1.0',
+      same: 'Même rang qu’à la version 1.0',
+    },
+    items: [
+      [
+        'Règlement européen sur l’IA et Lignes directrices pour une IA digne de confiance',
+        'Règlement contraignant',
+        'Interdictions et obligations de transparence et pour l’IA à usage général en vigueur; IA à haut risque reportée à décembre 2027 et août 2028.',
+        3,
+      ],
+      [
+        'Principes de l’OCDE sur l’IA',
+        'Recommandation intergouvernementale',
+        'Révisés en mai 2024; 49 adhérents; guide sur le devoir de diligence publié en février 2026.',
+        1,
+      ],
+      [
+        'Recommandation de l’UNESCO sur l’éthique de l’IA',
+        'Instrument normatif de l’ONU',
+        '194 États membres; 77 pays accompagnés; 58 évaluations de l’état de préparation réalisées.',
+        2,
+      ],
+      [
+        'Partenariat mondial sur l’IA',
+        'Partenariat intergouvernemental',
+        'Intégré à l’OCDE depuis juillet 2024; 46 pays et l’Union européenne.',
+        6,
+      ],
+      [
+        'AI for Good',
+        'Plateforme de l’ONU',
+        'Son sommet 2026 à Genève a réuni des participants de 169 pays.',
+        7,
+      ],
+      [
+        'Partnership on AI',
+        'Organisme multipartite sans but lucratif',
+        '10e année; plus de 100 partenaires; lancement d’un registre d’actions pour une IA responsable.',
+        4,
+      ],
+      [
+        'AI Governance Alliance du Forum économique mondial',
+        'Alliance multipartite',
+        'Successeur de la Global AI Action Alliance; plus de 350 membres.',
+        5,
+      ],
+      [
+        'IEEE Ethically Aligned Design et série 7000',
+        'Normes et certification',
+        '10e année; normes de la série 7000; certification CertifAIEd.',
+        10,
+      ],
+      [
+        'Appel de Rome pour l’éthique de l’IA',
+        'Engagement confessionnel et industriel',
+        'Nouveaux signataires d’entreprise; encyclique papale sur l’IA (mai 2026).',
+        11,
+      ],
+      [
+        'Principes d’Asilomar sur l’IA',
+        'Engagement de chercheurs',
+        '5 720 signatures; aucune révision depuis 2017.',
+        8,
+      ],
+      [
+        'Déclaration de Montréal pour un développement responsable de l’IA',
+        'Déclaration co-construite avec les citoyens',
+        'Environ 2 800 signataires citoyens et 300 organisations; aucune révision.',
+        9,
+      ],
+    ],
+    note: 'Portée ne veut pas dire appui, et figurer au classement ne veut pas dire concordance. Aucune de ces initiatives n’a examiné ni appuyé AI Done Right, et s’y conformer n’implique pas de se conformer à l’une d’elles.',
   },
   press: {
     eyebrow: 'Pour les journalistes',

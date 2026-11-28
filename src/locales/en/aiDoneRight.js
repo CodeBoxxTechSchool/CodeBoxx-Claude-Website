@@ -5,7 +5,7 @@
 // Edition" (August 2026), served at ADR_PDF (src/lib/aiDoneRight.js). Quotes
 // follow v2.1's wording and American spelling. Every figure below is one the
 // standard itself cites, with its attribution; the contested figures it flags are
-// left out.
+// left out. The landscape section is its Annex E, as of October 31, 2026.
 import { ADR_PDF } from '../../lib/aiDoneRight.js';
 
 export default {
@@ -62,8 +62,11 @@ export default {
     body: [
       'The first version of AI Done Right, in 2025, was a manifesto: a statement of belief that ended in a pledge. A pledge cannot be checked, so it cannot be failed.',
       'Version 2.0 kept every one of those commitments and attached to each one a document that proves it: who is responsible, what the AI may do, where it came from, what it keeps, and how it is stopped. The moral content has not changed. What is new is that someone outside the company can check.',
-      'Version 2.1, issued October 31, 2026, tightens the rules for AI agents. A written instruction is guidance, not a control, so anything an agent is told not to do, it must also be technically unable to do, and its own account of its work never counts as proof. It also ranks the world’s other AI ethics initiatives by traction: whether anyone can be held to them, and how widely they are adopted.',
     ],
+    update: {
+      label: 'New in 2.1',
+      text: 'Issued October 31, 2026, Version 2.1 tightens the rules for AI agents. A written instruction is guidance, not a control, so anything an agent is told not to do, it must also be technically unable to do, and its own account of its work never counts as proof. It also ranks the world’s other AI ethics initiatives by traction: whether anyone can be held to them, and how widely they are adopted.',
+    },
   },
   fears: {
     eyebrow: 'Start with your concern',
@@ -261,6 +264,87 @@ export default {
     ],
     quote:
       'An organization that marks itself down in 2 places and up in 10 is believed. An organization that marks itself Low everywhere is re-examined.',
+  },
+  // Annex E: [initiative, type, position at October 31, 2026, rank in Version 1.0], in v2.1's
+  // order of traction.
+  landscape: {
+    eyebrow: 'In context · New in 2.1',
+    title: 'The world’s AI ethics initiatives, ranked by traction.',
+    lede: 'Version 2.1 adds a survey of 11 global initiatives, checked against their own publications as of October 31, 2026. Traction means, in this order: whether anyone can be held to it, how widely it has been formally adopted, and its momentum in 2025–2026. The ranking is CodeBoxx’s judgment, not a measurement. Arrows show each one’s move since Version 1.0 (2025).',
+    move: {
+      up: 'Up {n} since Version 1.0',
+      down: 'Down {n} since Version 1.0',
+      same: 'Same rank as in Version 1.0',
+    },
+    items: [
+      [
+        'EU AI Act and Trustworthy AI Guidelines',
+        'Binding regulation',
+        'Prohibitions, general-purpose AI and transparency duties apply; high-risk rules deferred to December 2027 and August 2028.',
+        3,
+      ],
+      [
+        'OECD AI Principles',
+        'Intergovernmental recommendation',
+        'Revised May 2024; 49 adherents; due diligence guidance published February 2026.',
+        1,
+      ],
+      [
+        'UNESCO Recommendation on the Ethics of AI',
+        'UN normative instrument',
+        '194 Member States; 77 countries supported; 58 readiness assessments completed.',
+        2,
+      ],
+      [
+        'Global Partnership on AI',
+        'Intergovernmental partnership',
+        'Integrated with the OECD since July 2024; 46 countries plus the EU.',
+        6,
+      ],
+      [
+        'AI for Good',
+        'UN platform',
+        'Its 2026 Summit in Geneva drew participants from 169 countries.',
+        7,
+      ],
+      [
+        'Partnership on AI',
+        'Multi-stakeholder nonprofit',
+        '10th year; 100+ partners; Responsible AI Action Registry launched.',
+        4,
+      ],
+      [
+        'WEF AI Governance Alliance',
+        'Multi-stakeholder alliance',
+        'Successor to the Global AI Action Alliance; 350+ members.',
+        5,
+      ],
+      [
+        'IEEE Ethically Aligned Design and 7000 series',
+        'Standards and certification',
+        '10th year; 7000-series standards; CertifAIEd certification.',
+        10,
+      ],
+      [
+        'Rome Call for AI Ethics',
+        'Faith and industry pledge',
+        'New corporate signatories; papal encyclical on AI (May 2026).',
+        11,
+      ],
+      [
+        'Asilomar AI Principles',
+        'Researcher pledge',
+        '5,720 signatures; no revision since 2017.',
+        8,
+      ],
+      [
+        'Montréal Declaration for Responsible AI',
+        'Citizen-built declaration',
+        'About 2,800 citizen and 300 organizational signatories; no revision.',
+        9,
+      ],
+    ],
+    note: 'Traction is not endorsement, and inclusion is not alignment. None of these initiatives has reviewed or endorsed AI Done Right, and conforming to it does not imply conforming to any of them.',
   },
   press: {
     eyebrow: 'For journalists',

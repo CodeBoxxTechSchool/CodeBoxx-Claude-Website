@@ -4,6 +4,8 @@
 // readers who fear or distrust AI: plain language first, the standard's wording
 // quoted where it matters, and the full PDF one click away at every step. One
 // island (AdrExplorer) for the concern/Article explorer; everything else is static.
+// The landscape section ranks other AI ethics initiatives (the standard's Annex E), each
+// with its move since Version 1.0.
 // Styles in src/styles/_adr.scss.
 import AdrExplorer from './AdrExplorer';
 
@@ -73,6 +75,10 @@ const share = {
         <p>{p}</p>
       ))}
     </div>
+    <div class="adr-idea-update">
+      <span class="adr-label">{t.idea.update.label}</span>
+      <p>{t.idea.update.text}</p>
+    </div>
   </div>
 </section>
 
@@ -134,6 +140,39 @@ const share = {
       ))}
     </ol>
     <blockquote class="adr-ladder-quote">{t.ladder.quote}</blockquote>
+  </div>
+</section>
+
+<section class="sect adr-landscape">
+  <div class="wrap d-flex flex-column gap-5">
+    <div class="d-flex flex-column gap-3">
+      <p class="eyebrow adr-eyebrow-gold">{t.landscape.eyebrow}</p>
+      <h2 class="h2 h2-inverse adr-h2">{t.landscape.title}</h2>
+      <p class="lede lede-640 lede-inverse">{t.landscape.lede}</p>
+    </div>
+    <ol class="adr-inits">
+      {t.landscape.items.map(([name, type, position, was], i) => {
+        const delta = was - (i + 1);
+        const dir = delta > 0 ? 'up' : delta < 0 ? 'down' : 'same';
+        const label = t.landscape.move[dir].replace('{n}', String(Math.abs(delta)));
+        const mark = dir === 'same' ? '=' : (dir === 'up' ? '▲ ' : '▼ ') + Math.abs(delta);
+        return (
+          <li class="adr-init">
+            <span class="adr-init-rank">{String(i + 1).padStart(2, '0')}</span>
+            <div class="adr-init-body">
+              <h3 class="adr-init-name">{name}</h3>
+              <p class="adr-init-type">{type}</p>
+              <p class="adr-init-pos">{position}</p>
+            </div>
+            <span class={'adr-init-move is-' + dir} title={label}>
+              <span aria-hidden="true">{mark}</span>
+              <span class="visually-hidden">{label}</span>
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+    <p class="adr-landscape-note">{t.landscape.note}</p>
   </div>
 </section>
 
