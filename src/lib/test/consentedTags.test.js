@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
-import { enableConsentedTags, microsoftConsent } from '../consentedTags.js';
+import { consentModes, enableConsentedTags } from '../consentedTags.js';
 
 // A script element: `type` is the attribute as written in the page (null when absent).
 const script = (src, category, { async = false, type = 'text/plain' } = {}) => {
@@ -24,7 +24,6 @@ const TAGS = [
   ['https://www.googletagmanager.com/gtag/js?id=AW-11226981671', 'cookieyes-advertisement', true],
   ['https://codeboxx.ai/assets/js/google-ads.js', 'cookieyes-advertisement', false],
   ['https://codeboxx.ai/assets/js/linkedin-insight.js', 'cookieyes-advertisement', false],
-  ['https://codeboxx.ai/assets/js/microsoft-uet.js', 'cookieyes-advertisement', false],
 ];
 
 let head;
@@ -152,64 +151,96 @@ test('runs from its own source alone, as Tracking.astro inlines it', () => {
   assert.equal(running().length, TAGS.length);
 });
 
-// microsoftConsent on a page whose CookieYes holds `categories`: the UET queue, and a way to fire
-// CookieYes's consent update.
-const uetPage = (categories, uetq) => {
+// consentModes on a page with the cookieyes-consent cookie `cookie` and CookieYes reporting
+// `categories`: Google's dataLayer (each gtag call as a plain array), the UET queue, and a way to
+// fire a CookieYes event.
+const consentPage = ({ cookie = '', categories, uetq } = {}) => {
   const listeners = {};
   globalThis.document = {
+    cookie,
     addEventListener: (type, fn) => (listeners[type] ??= []).push(fn),
   };
-  globalThis.window = { getCkyConsent: () => ({ categories }) };
+  globalThis.window = categories ? { getCkyConsent: () => ({ categories }) } : {};
   if (uetq) globalThis.window.uetq = uetq;
-  const consent = (next) => {
-    categories = next;
-    for (const fn of listeners.cookieyes_consent_update ?? []) fn({ detail: {} });
+  const fire = (type, next) => {
+    if (next) globalThis.window.getCkyConsent = () => ({ categories: next });
+    for (const fn of listeners[type] ?? []) fn({ detail: {} });
   };
-  return { consent, uetq: () => globalThis.window.uetq };
+  const google = () => (globalThis.window.dataLayer ?? []).map((args) => Array.from(args));
+  return { fire, google, uet: () => globalThis.window.uetq };
 };
 
-const DENIED = ['consent', 'default', { ad_storage: 'denied' }];
-const update = (state) => ['consent', 'update', { ad_storage: state }];
-
-test('Microsoft consent: ad_storage denied by default, for every visitor', () => {
-  const { uetq } = uetPage({ necessary: true });
-  microsoftConsent();
-  assert.deepEqual(uetq(), DENIED);
-  // Kept behind anything already queued.
-  const earlier = uetPage({}, ['event', 'x', {}]);
-  microsoftConsent();
-  assert.deepEqual(earlier.uetq(), ['event', 'x', {}, ...DENIED]);
+const SAVED =
+  'other=1; cookieyes-consent=consentid:abc,consent:yes,action:yes,necessary:yes,functional:no,analytics:yes,performance:no,advertisement:no,other:no';
+const googleSignals = (analytics, ads) => ({
+  analytics_storage: analytics,
+  ad_storage: ads,
+  ad_user_data: ads,
+  ad_personalization: ads,
 });
 
-test('Microsoft consent: follows each CookieYes choice on the page, both ways', () => {
-  const { consent, uetq } = uetPage({ necessary: true });
-  microsoftConsent();
-  consent({ necessary: true, advertisement: true });
-  consent({ necessary: true, analytics: true, advertisement: false });
-  assert.deepEqual(uetq(), [...DENIED, ...update('granted'), ...update('denied')]);
+test('consent modes: all denied by default for a new visitor', () => {
+  const { google, uet } = consentPage();
+  consentModes();
+  assert.deepEqual(google(), [
+    ['consent', 'default', { ...googleSignals('denied', 'denied'), wait_for_update: 500 }],
+  ]);
+  assert.deepEqual(uet(), ['consent', 'default', { ad_storage: 'denied' }]);
 });
 
-test('Microsoft consent: reaches a UET tag that is already running', () => {
+test('consent modes: defaults from the saved CookieYes choice, before any tag loads', () => {
+  const { google, uet } = consentPage({ cookie: SAVED });
+  consentModes();
+  assert.deepEqual(google()[0][2], { ...googleSignals('granted', 'denied'), wait_for_update: 500 });
+  assert.deepEqual(uet(), ['consent', 'default', { ad_storage: 'denied' }]);
+  const all = consentPage({ cookie: SAVED.replace('advertisement:no', 'advertisement:yes') });
+  consentModes();
+  assert.deepEqual(all.google()[0][2].ad_user_data, 'granted');
+  assert.deepEqual(all.uet(), ['consent', 'default', { ad_storage: 'granted' }]);
+});
+
+test('consent modes: an update on each CookieYes event, both ways', () => {
+  const { fire, google, uet } = consentPage({ categories: { analytics: false } });
+  consentModes();
+  fire('cookieyes_banner_load');
+  fire('cookieyes_consent_update', { analytics: true, advertisement: true });
+  fire('cookieyes_consent_update', { analytics: true, advertisement: false });
+  assert.deepEqual(google().slice(1), [
+    ['consent', 'update', googleSignals('denied', 'denied')],
+    ['consent', 'update', googleSignals('granted', 'granted')],
+    ['consent', 'update', googleSignals('granted', 'denied')],
+  ]);
+  assert.deepEqual(uet().slice(3), [
+    ...['consent', 'update', { ad_storage: 'denied' }],
+    ...['consent', 'update', { ad_storage: 'granted' }],
+    ...['consent', 'update', { ad_storage: 'denied' }],
+  ]);
+});
+
+test('consent modes: reach a UET tag that is already running, behind what it queued', () => {
   const pushed = [];
-  const { consent } = uetPage({ advertisement: true }, { push: (...args) => pushed.push(args) });
-  microsoftConsent();
-  consent({ advertisement: false });
-  assert.deepEqual(pushed, [DENIED, update('denied')]);
+  const { fire } = consentPage({ uetq: { push: (...args) => pushed.push(args) } });
+  consentModes();
+  fire('cookieyes_consent_update', { advertisement: true });
+  assert.deepEqual(pushed, [
+    ['consent', 'default', { ad_storage: 'denied' }],
+    ['consent', 'update', { ad_storage: 'granted' }],
+  ]);
 });
 
-test('Microsoft consent: never throws when CookieYes or UET does', () => {
-  const { consent } = uetPage({});
-  microsoftConsent();
+test('consent modes: never throw when CookieYes, the cookie or UET does', () => {
+  const { fire } = consentPage({ cookie: 'cookieyes-consent=%E0%A4%A' });
+  assert.doesNotThrow(() => consentModes());
   globalThis.window.getCkyConsent = () => {
     throw new Error('not ready');
   };
-  assert.doesNotThrow(() => consent({}));
+  assert.doesNotThrow(() => fire('cookieyes_consent_update'));
   globalThis.window.uetq = {
     push: () => {
       throw new Error('blocked');
     },
   };
-  assert.doesNotThrow(() => microsoftConsent());
+  assert.doesNotThrow(() => consentModes());
   delete globalThis.document;
-  assert.doesNotThrow(() => microsoftConsent());
+  assert.doesNotThrow(() => consentModes());
 });

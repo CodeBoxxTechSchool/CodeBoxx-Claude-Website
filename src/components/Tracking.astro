@@ -1,5 +1,5 @@
 ---
-import { enableConsentedTags, microsoftConsent } from '../lib/consentedTags.js';
+import { consentModes, enableConsentedTags } from '../lib/consentedTags.js';
 
 // Analytics and marketing tags, rendered at the top of every page's <head> via
 // SeoHead.astro. IDs match what codeboxx.com (Wix) loads today:
@@ -12,12 +12,15 @@ import { enableConsentedTags, microsoftConsent } from '../lib/consentedTags.js';
 //   snippet: gtm.js, then gtag('js')). Empty when added; it runs alongside
 //   GTM-K83Z8XD until its tags take over. Its gtm.js is marked for the analytics
 //   category like gtag.js below, rather than left to CookieYes's built-in list.
+//   It carries the Microsoft Advertising UET tag 97296573 (installed by Microsoft
+//   Ads, Nov 2026), which takes its consent from Google's Consent Mode.
+// - Google's and Microsoft's Consent Modes (CONSENT_MODES, ahead of every tag):
+//   defaults from the saved CookieYes choice, then an update on each CookieYes
+//   event, so tags in Tag Manager follow the visitor's choice.
 // - GA4 G-7L7VBFGNTF, loaded directly with gtag.js, marked for the analytics
 //   category the same way as the advertising tags below.
 // - Google Ads AW-11226981671 and AW-16665523741 (the lead conversion sent by
-//   src/lib/trackLead.js), the LinkedIn Insight Tag 7311770 and the Microsoft
-//   Advertising UET tag 97296573 (public/assets/js/microsoft-uet.js; its
-//   Consent Mode default, ad_storage denied, is MICROSOFT_CONSENT below). None is
+//   src/lib/trackLead.js) and the LinkedIn Insight Tag 7311770. None is
 //   on CookieYes's built-in list for the advertising category, so they're
 //   marked type="text/plain" + data-cookieyes="cookieyes-advertisement" and
 //   run only after advertising consent. CookieYes swaps them to runnable
@@ -38,12 +41,12 @@ const COOKIEYES_SRC = 'https://cdn-cookieyes.com/client_data/728b9c1a29fbe2d7dfd
 // rather than held back. Inline rather than a file, to keep a blocking request out of the <head>.
 const ENABLE_CONSENTED_TAGS = `for (const type of ['cookieyes_banner_load', 'cookieyes_consent_update'])
   document.addEventListener(type, ${enableConsentedTags});`;
-const MICROSOFT_CONSENT = `(${microsoftConsent})();`;
+const CONSENT_MODES = `(${consentModes})();`;
 ---
 
 <script is:inline id="cookieyes" type="text/javascript" src={COOKIEYES_SRC}></script>
+<script is:inline set:html={CONSENT_MODES}></script>
 <script is:inline set:html={ENABLE_CONSENTED_TAGS}></script>
-<script is:inline set:html={MICROSOFT_CONSENT}></script>
 
 <script is:inline define:vars={{ GTM_ID }}>
   (function (w, d, s, l, i) {
@@ -105,10 +108,4 @@ const MICROSOFT_CONSENT = `(${microsoftConsent})();`;
   type="text/plain"
   data-cookieyes="cookieyes-advertisement"
   src="/assets/js/linkedin-insight.js"
-></script>
-<script
-  is:inline
-  type="text/plain"
-  data-cookieyes="cookieyes-advertisement"
-  src="/assets/js/microsoft-uet.js"
 ></script>
