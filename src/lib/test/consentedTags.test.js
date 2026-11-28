@@ -18,6 +18,7 @@ const script = (src, category, { async = false, type = 'text/plain' } = {}) => {
 
 // The tags as Tracking.astro writes them.
 const TAGS = [
+  ['https://www.googletagmanager.com/gtm.js?id=GTM-MB4RNSWK', 'cookieyes-analytics', true],
   ['https://www.googletagmanager.com/gtag/js?id=G-7L7VBFGNTF', 'cookieyes-analytics', true],
   ['https://codeboxx.ai/assets/js/google-analytics.js', 'cookieyes-analytics', false],
   ['https://www.googletagmanager.com/gtag/js?id=AW-11226981671', 'cookieyes-advertisement', true],
@@ -70,13 +71,14 @@ test('switches on only the accepted category', () => {
   enableConsentedTags();
   assert.deepEqual(running(), [
     [TAGS[0][0], true, true, 'cookieyes-analytics'],
-    [TAGS[1][0], true, false, 'cookieyes-analytics'],
+    [TAGS[1][0], true, true, 'cookieyes-analytics'],
+    [TAGS[2][0], true, false, 'cookieyes-analytics'],
   ]);
   page({ analytics: false, advertisement: true });
   enableConsentedTags();
   assert.deepEqual(
     running().map(([src]) => src),
-    TAGS.slice(2).map(([src]) => src)
+    TAGS.slice(3).map(([src]) => src)
   );
 });
 
@@ -103,7 +105,7 @@ test('does nothing when CookieYes already took the tags out of the page', () => 
 });
 
 test('leaves a tag CookieYes already switched on alone', () => {
-  const restored = script(TAGS[3][0], TAGS[3][1], { type: 'text/javascript' });
+  const restored = script(TAGS[4][0], TAGS[4][1], { type: 'text/javascript' });
   page({ analytics: true, advertisement: true }, [restored]);
   enableConsentedTags();
   assert.equal(head[0], restored);

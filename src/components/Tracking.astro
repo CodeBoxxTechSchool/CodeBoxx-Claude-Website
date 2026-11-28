@@ -8,6 +8,10 @@ import { enableConsentedTags, microsoftConsent } from '../lib/consentedTags.js';
 //   back known trackers until the visitor consents. Its built-in list covers
 //   googletagmanager.com (analytics) and doubleclick.net (advertising).
 // - Google Tag Manager GTM-K83Z8XD, which carries GA4 G-TWDY5EXTEZ.
+// - Google Tag Manager GTM-MB4RNSWK (Nov 2026, installed with Google's "Google tag"
+//   snippet: gtm.js, then gtag('js')). Empty when added; it runs alongside
+//   GTM-K83Z8XD until its tags take over. Its gtm.js is marked for the analytics
+//   category like gtag.js below, rather than left to CookieYes's built-in list.
 // - GA4 G-7L7VBFGNTF, loaded directly with gtag.js, marked for the analytics
 //   category the same way as the advertising tags below.
 // - Google Ads AW-11226981671 and AW-16665523741 (the lead conversion sent by
@@ -23,6 +27,7 @@ import { enableConsentedTags, microsoftConsent } from '../lib/consentedTags.js';
 //   CookieYes only re-enables blocked scripts that have a src, not inline
 //   ones, so the Ads config and LinkedIn loader live in public/assets/js/.
 const GTM_ID = 'GTM-K83Z8XD';
+const GTM_GOOGLE_TAG_ID = 'GTM-MB4RNSWK';
 const GA4_ID = 'G-7L7VBFGNTF'; // also in public/assets/js/google-analytics.js
 const GOOGLE_ADS_ID = 'AW-11226981671'; // also in public/assets/js/google-ads.js, with AW-16665523741
 // LinkedIn partner 7311770 lives in public/assets/js/linkedin-insight.js.
@@ -51,6 +56,21 @@ const MICROSOFT_CONSENT = `(${microsoftConsent})();`;
     j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
     f.parentNode.insertBefore(j, f);
   })(window, document, 'script', 'dataLayer', GTM_ID);
+</script>
+
+<script
+  is:inline
+  type="text/plain"
+  data-cookieyes="cookieyes-analytics"
+  async
+  src={'https://www.googletagmanager.com/gtm.js?id=' + GTM_GOOGLE_TAG_ID}
+></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag('js', new Date());
 </script>
 
 <script
