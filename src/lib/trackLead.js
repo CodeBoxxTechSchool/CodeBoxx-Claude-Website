@@ -42,8 +42,8 @@ export function trackLead({ formId, program, language, email, phone, dial, count
   }
   try {
     const gtag = window.gtag;
-    // Checked per tag: gtag exists once either consent is given, and an event sent to a tag that
-    // wasn't configured still makes gtag.js fetch that tag's code.
+    // Checked per tag: gtag exists for every visitor (GTM-MB4RNSWK's snippet defines it), and an
+    // event sent to a tag that wasn't configured still makes gtag.js fetch that tag's code.
     if (typeof gtag === 'function') {
       if (consent.analytics) {
         // page_language, not language: gtag.js reads `language` as the visitor's browser language.
