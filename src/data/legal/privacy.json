@@ -59,7 +59,7 @@
   {"type": "list", "items": [
    "Strictly necessary: CookieYes, which stores your cookie choices.",
    "Analytics (only with your consent): Google Analytics, loaded directly and through Google Tag Manager, to understand how visitors use our websites.",
-   "Advertising (only with your consent): Google Ads conversion tracking, the LinkedIn Insight Tag and the Microsoft Advertising Universal Event Tracking (UET) tag, to measure the results of our advertising campaigns."
+   "Advertising (only with your consent): Google Ads conversion tracking, the LinkedIn Insight Tag and the Microsoft Advertising Universal Event Tracking (UET) tag, to measure the results of our advertising campaigns. If you have accepted these cookies and send us a form, the Microsoft tag also receives the email address and phone number you entered, which it turns into an irreversible code (a hash) in your browser before sending, so Microsoft can tell which of its ads led to your request."
   ]},
 
   {"type": "h2", "content": "6. Who we share your information with"},
