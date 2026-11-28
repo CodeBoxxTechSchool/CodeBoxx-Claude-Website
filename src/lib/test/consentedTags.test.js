@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
-import { enableConsentedTags } from '../consentedTags.js';
+import { enableConsentedTags, microsoftConsent } from '../consentedTags.js';
 
 // A script element: `type` is the attribute as written in the page (null when absent).
 const script = (src, category, { async = false, type = 'text/plain' } = {}) => {
@@ -23,6 +23,7 @@ const TAGS = [
   ['https://www.googletagmanager.com/gtag/js?id=AW-11226981671', 'cookieyes-advertisement', true],
   ['https://codeboxx.ai/assets/js/google-ads.js', 'cookieyes-advertisement', false],
   ['https://codeboxx.ai/assets/js/linkedin-insight.js', 'cookieyes-advertisement', false],
+  ['https://codeboxx.ai/assets/js/microsoft-uet.js', 'cookieyes-advertisement', false],
 ];
 
 let head;
@@ -147,4 +148,66 @@ test('runs from its own source alone, as Tracking.astro inlines it', () => {
   page({ analytics: true, advertisement: true });
   new Function(`(${enableConsentedTags})()`)();
   assert.equal(running().length, TAGS.length);
+});
+
+// microsoftConsent on a page whose CookieYes holds `categories`: the UET queue, and a way to fire
+// CookieYes's consent update.
+const uetPage = (categories, uetq) => {
+  const listeners = {};
+  globalThis.document = {
+    addEventListener: (type, fn) => (listeners[type] ??= []).push(fn),
+  };
+  globalThis.window = { getCkyConsent: () => ({ categories }) };
+  if (uetq) globalThis.window.uetq = uetq;
+  const consent = (next) => {
+    categories = next;
+    for (const fn of listeners.cookieyes_consent_update ?? []) fn({ detail: {} });
+  };
+  return { consent, uetq: () => globalThis.window.uetq };
+};
+
+const DENIED = ['consent', 'default', { ad_storage: 'denied' }];
+const update = (state) => ['consent', 'update', { ad_storage: state }];
+
+test('Microsoft consent: ad_storage denied by default, for every visitor', () => {
+  const { uetq } = uetPage({ necessary: true });
+  microsoftConsent();
+  assert.deepEqual(uetq(), DENIED);
+  // Kept behind anything already queued.
+  const earlier = uetPage({}, ['event', 'x', {}]);
+  microsoftConsent();
+  assert.deepEqual(earlier.uetq(), ['event', 'x', {}, ...DENIED]);
+});
+
+test('Microsoft consent: follows each CookieYes choice on the page, both ways', () => {
+  const { consent, uetq } = uetPage({ necessary: true });
+  microsoftConsent();
+  consent({ necessary: true, advertisement: true });
+  consent({ necessary: true, analytics: true, advertisement: false });
+  assert.deepEqual(uetq(), [...DENIED, ...update('granted'), ...update('denied')]);
+});
+
+test('Microsoft consent: reaches a UET tag that is already running', () => {
+  const pushed = [];
+  const { consent } = uetPage({ advertisement: true }, { push: (...args) => pushed.push(args) });
+  microsoftConsent();
+  consent({ advertisement: false });
+  assert.deepEqual(pushed, [DENIED, update('denied')]);
+});
+
+test('Microsoft consent: never throws when CookieYes or UET does', () => {
+  const { consent } = uetPage({});
+  microsoftConsent();
+  globalThis.window.getCkyConsent = () => {
+    throw new Error('not ready');
+  };
+  assert.doesNotThrow(() => consent({}));
+  globalThis.window.uetq = {
+    push: () => {
+      throw new Error('blocked');
+    },
+  };
+  assert.doesNotThrow(() => microsoftConsent());
+  delete globalThis.document;
+  assert.doesNotThrow(() => microsoftConsent());
 });

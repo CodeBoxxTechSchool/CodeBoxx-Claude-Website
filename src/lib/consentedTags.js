@@ -27,3 +27,30 @@ export function enableConsentedTags() {
     // Tracking must never break the page.
   }
 }
+
+/**
+ * Microsoft Advertising's Consent Mode for the UET tag (public/assets/js/microsoft-uet.js): queues
+ * ad_storage "denied" for every visitor, then follows each CookieYes choice made on the page, so
+ * withdrawing advertising consent reaches a UET tag that is already running. The tag itself loads
+ * only after advertising consent, and grants ad_storage as it does.
+ *
+ * Tracking.astro inlines this function's source in the <head>, so it must not use anything from
+ * outside its own body.
+ */
+export function microsoftConsent() {
+  try {
+    window.uetq = window.uetq || [];
+    window.uetq.push('consent', 'default', { ad_storage: 'denied' });
+    document.addEventListener('cookieyes_consent_update', () => {
+      try {
+        const granted = window.getCkyConsent?.()?.categories?.advertisement === true;
+        window.uetq = window.uetq || [];
+        window.uetq.push('consent', 'update', { ad_storage: granted ? 'granted' : 'denied' });
+      } catch {
+        // Tracking must never break the page.
+      }
+    });
+  } catch {
+    // Tracking must never break the page.
+  }
+}
