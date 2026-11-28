@@ -381,6 +381,7 @@ export default {
       'Un principe que l’on ne peut pas prouver n’est qu’une préférence.',
       'La responsabilité ne peut pas être déléguée à un modèle.',
       'Pouvoir n’est pas permission.',
+      'Un label auquel rien ne peut échouer n’a aucune valeur.',
       'Une consigne écrite est une orientation, pas un contrôle.',
       'Une éthique qui ne peut pas être vérifiée ne protège personne d’autre que ceux qui la professent.',
     ],

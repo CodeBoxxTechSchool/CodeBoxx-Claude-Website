@@ -379,6 +379,7 @@ export default {
       'A principle you cannot evidence is a preference.',
       'Accountability cannot be delegated to a model.',
       'Capability is not permission.',
+      'A label nothing can fail has no value.',
       'A written guardrail is guidance, not a control.',
       'An ethics that cannot be audited protects no one but the people who profess it.',
     ],
