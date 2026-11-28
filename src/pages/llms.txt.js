@@ -6,6 +6,7 @@ import academy from '../locales/en/academy.js';
 import home from '../locales/en/home.js';
 import { CAMPUSES, OFFICES, PROGRAM_FACTS, upcomingStarts } from '../lib/academyPrograms.js';
 import { buildStarts } from '../lib/cohorts.js';
+import { ADR_PDF } from '../lib/aiDoneRight.js';
 
 // Leadership, in the homepage's team order (names: HomeIsland.jsx ABOUT_META; roles:
 // home.about.team.people).
@@ -80,7 +81,7 @@ ${academy.programs.items.map((p) => programLine(p, starts)).join('\n')}
 - [Case Studies](https://codeboxx.ai/case-studies/): Partner success stories (eBay, Lucky Brand, Amsale, Humania Assurance, Full Harvest and more), from MVP to production, with the teams and technology behind each. French: https://codeboxx.ai/fr/etudes-de-cas/.
 - [CodeBoxx w/ CrewKit Forge 20](https://codeboxx.ai/crewkit-forge-20/): The Forge 20 appliance, an on-premise AI software factory in one cubic meter (local-first, cloud when it wins), and how to reserve one at buildorder.codeboxx.com.
 - [Forge 20, Dive Deeper](https://codeboxx.ai/crewkit-forge-20/dive-deeper/): Delivery evidence from seven platforms built by the CodeBoxx software factory (time and cost versus a traditional 2022 team) and an interactive business-case builder.
-- [#AIDoneRight](https://codeboxx.ai/ai-done-right/): AI Done Right v2.0, CodeBoxx's open, human-first standard for accountable AI (13 Articles, conformance ladder, public label and pledge), with the full PDF at https://codeboxx.ai/docs/AI-Done-Right-v2.0.pdf.
+- [#AIDoneRight](https://codeboxx.ai/ai-done-right/): AI Done Right v2.1 (October 31, 2026), CodeBoxx's open, human-first standard for accountable AI (13 Articles, conformance ladder, public label and pledge, and a ranking of global AI ethics initiatives by traction), with the full PDF at https://codeboxx.ai${ADR_PDF.href}. French: https://codeboxx.ai/fr/ai-done-right/.
 - [Ventures](https://codeboxx.ai/ventures/): CodeBoxx Ventures invests in promising startups when CodeBoxx can take on their technology: the four ways it partners (build for equity, co-founded ventures, venture studio services, talent placement), what it looks for, and how founders can pitch a project. French: https://codeboxx.ai/fr/ventures/.
 - [Careers](https://codeboxx.ai/careers/): Open roles at CodeBoxx, and how to send a résumé for future openings. French: https://codeboxx.ai/fr/carrieres/.
 

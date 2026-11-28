@@ -1,19 +1,23 @@
 // /ai-done-right — the #AIDoneRight standard landing page. Written for journalists
 // and for readers who are afraid of AI or skeptical of it: plain language first,
 // the standard's own wording quoted where it matters. Source: "AI Done Right
-// v2.0 — The Verifiable Edition" (CodeBoxx, 13 August 2026, draft for review),
-// served at /docs/AI-Done-Right-v2.0.pdf. Every figure below is one the standard
-// itself cites, with its attribution; the contested figures it flags are left out.
+// v2.1" (CodeBoxx, October 31, 2026), the revision of v2.0 "The Verifiable
+// Edition" (August 2026), served at ADR_PDF (src/lib/aiDoneRight.js). Quotes
+// follow v2.1's wording and American spelling. Every figure below is one the
+// standard itself cites, with its attribution; the contested figures it flags are
+// left out.
+import { ADR_PDF } from '../../lib/aiDoneRight.js';
+
 export default {
   seo: {
     title: '#AIDoneRight — A Human-First Standard for Artificial Intelligence',
     description:
-      'AI Done Right v2.0 is an open, human-first standard for using AI with purpose and accountability: 13 checkable commitments, a public pledge and clear red lines. Read it and download the full standard.',
+      'AI Done Right v2.1 is an open, human-first standard for using AI with purpose and accountability: 13 checkable commitments, a public pledge and clear red lines. Read it and download the full standard.',
   },
   pdf: {
-    href: '/docs/AI-Done-Right-v2.0.pdf',
-    file: 'AI-Done-Right-v2.0.pdf',
-    meta: 'PDF · 59 pages · English',
+    href: ADR_PDF.href,
+    file: ADR_PDF.file,
+    meta: `PDF · ${ADR_PDF.pages} pages · English`,
   },
   hero: {
     tag: '#AIDoneRight',
@@ -22,7 +26,7 @@ export default {
     download: 'Download the standard',
     explore: 'Read it in plain language',
     status:
-      'Version 2.0, “The Verifiable Edition” · Issued 13 August 2026 · Proposed for public review',
+      'Version 2.1 of “The Verifiable Edition” · Issued October 31, 2026 · Reviewed every six months',
   },
   worry: {
     eyebrow: 'If you are worried about AI',
@@ -50,14 +54,15 @@ export default {
         'Academic tracker, August 2026',
       ],
     ],
-    source: 'Figures as cited in AI Done Right v2.0, Part One, with the attributions it gives.',
+    source: 'Figures as cited in AI Done Right v2.1, Part One, with the attributions it gives.',
   },
   idea: {
     eyebrow: 'The idea in one sentence',
     quote: 'A principle you cannot evidence is a preference.',
     body: [
-      'The first version of AI Done Right, in 2025, was a pledge: a list of good intentions. Pledges cannot be checked, so they cannot be failed.',
-      'Version 2.0 keeps every one of those commitments and attaches to each one a document that proves it: who is responsible, what the AI may do, where it came from, what it keeps, and how it is stopped. The moral content has not changed. What is new is that someone outside the company can check.',
+      'The first version of AI Done Right, in 2025, was a manifesto: a statement of belief that ended in a pledge. A pledge cannot be checked, so it cannot be failed.',
+      'Version 2.0 kept every one of those commitments and attached to each one a document that proves it: who is responsible, what the AI may do, where it came from, what it keeps, and how it is stopped. The moral content has not changed. What is new is that someone outside the company can check.',
+      'Version 2.1, issued October 31, 2026, tightens the rules for AI agents. A written instruction is guidance, not a control, so anything an agent is told not to do, it must also be technically unable to do, and its own account of its work never counts as proof. It also ranks the world’s other AI ethics initiatives by traction: whether anyone can be held to them, and how widely they are adopted.',
     ],
   },
   fears: {
@@ -104,7 +109,7 @@ export default {
         pillar: 'accountability',
         title: 'Declared purpose and value',
         principle:
-          'We do not ship because we can. We ship when we understand why we should, and we say in advance what the system is not for.',
+          'We don’t ship because we can. We ship when we understand why we should, and we say in advance what the system is not for.',
         means:
           'Before it is built, the company writes down what the AI is for, what it must never be used for, and what result would make it switch it off.',
       },
@@ -112,7 +117,7 @@ export default {
         n: 3,
         pillar: 'accountability',
         title: 'Human dignity and fair impact',
-        principle: 'If a shortcut is unethical, it is not a shortcut. It is a liability.',
+        principle: 'If a shortcut is unethical, it isn’t a shortcut. It’s a liability.',
         means:
           'No pretending to be human, no manipulative designs, testing for unfair results across groups, and a real person to appeal to when a decision affects you.',
       },
@@ -129,7 +134,7 @@ export default {
         pillar: 'provenance',
         title: 'Data provenance and rights',
         principle:
-          'We do not use data we do not have the right to use, and we do not make our customers’ data into someone else’s model.',
+          'We don’t use data we don’t have the right to use, and we don’t turn our customers’ data into someone else’s model.',
         means:
           'Your data is not used to train AI without your separate, written permission, and the company knows where its models came from.',
       },
@@ -137,7 +142,7 @@ export default {
         n: 6,
         pillar: 'provenance',
         title: 'Custody, retention and records',
-        principle: 'Prompts and outputs are records. We decide before anyone demands them.',
+        principle: 'Prompts and outputs are records. … We decide before anyone demands them.',
         means:
           'The company knows exactly what the AI keeps, for how long and who can read it, instead of leaving it to a vendor’s default setting.',
       },
@@ -154,7 +159,7 @@ export default {
         pillar: 'control',
         title: 'Bounded agency',
         principle:
-          'An AI system may act only within limits a human set in advance, and it can always be stopped. Capability is not permission.',
+          'An AI system may act only within limits a human set in advance, using credentials a human granted for that purpose, and it can always be stopped. Capability is not permission.',
         means:
           'AI cannot send, delete, pay, publish or change anything important without a human approving it, and there is a tested way to stop it.',
       },
@@ -164,7 +169,7 @@ export default {
         title: 'Security by design',
         principle: 'Security is part of safety.',
         means:
-          'Systems are built assuming the AI can be tricked, so that when it is, nothing important breaks.',
+          'Systems are built assuming the AI can be tricked, so that when it is, nothing important breaks. What an AI agent is told not to do, it is also technically unable to do.',
       },
       {
         n: 10,
@@ -178,7 +183,7 @@ export default {
         n: 11,
         pillar: 'trust',
         title: 'Transparency and disclosure',
-        principle: 'AI should not be an inscrutable box that people are asked to simply trust.',
+        principle: 'AI shouldn’t be a sealed box that people are simply asked to trust.',
         means:
           'You are told when you are dealing with AI, AI-generated media is marked, and limitations are disclosed up front.',
       },
@@ -187,7 +192,7 @@ export default {
         pillar: 'trust',
         title: 'Evaluation and monitoring',
         principle:
-          'Powerful models are not a substitute for engineering rigour. Deployment is the beginning of responsibility.',
+          'Powerful models aren’t a substitute for engineering rigor. … Deployment is the beginning of responsibility.',
         means:
           'Accuracy is measured on a schedule after launch, and facts, figures and citations are checked by a person before they reach you.',
       },
@@ -226,7 +231,7 @@ export default {
       'Training on customer data without separate, express permission.',
       'An AI that can take an irreversible or public action without a human approving it.',
       'No tested way to stop the system.',
-      'Claiming a certification the organisation does not hold.',
+      'Claiming a certification the organization does not hold.',
       'Presenting an AI as a human being, or as an actor separate from the company.',
       'Knowing a system treats a protected group unfairly, and doing nothing.',
       'Not knowing how long the system keeps what people type into it.',
@@ -235,7 +240,7 @@ export default {
   ladder: {
     eyebrow: 'Honesty over perfection',
     title: 'The standard rewards telling the truth about gaps.',
-    lede: 'Each commitment is rated on four levels. The label requires at least Level 2 everywhere, and Level 3 on the four that matter most. Most organisations will not qualify on day one, and the standard says the right answer is to publish the gap rather than pretend.',
+    lede: 'Each commitment is rated on four levels. The label requires at least Level 2 everywhere, and Level 3 on the four that matter most. Most organizations will not qualify on day one, and the standard says the right answer is to publish the gap rather than pretend.',
     levels: [
       [
         'L3',
@@ -255,7 +260,7 @@ export default {
       ['L0', 'Ad hoc', 'No stated position. The answer would come from memory.'],
     ],
     quote:
-      'An organisation that marks itself down in two places and up in ten is believed. An organisation that marks itself Low everywhere is re-examined.',
+      'An organization that marks itself down in 2 places and up in 10 is believed. An organization that marks itself Low everywhere is re-examined.',
   },
   press: {
     eyebrow: 'For journalists',
@@ -268,11 +273,15 @@ export default {
       ['Who wrote it', 'Nicolas Genest, founder and CEO of CodeBoxx Technology Corporation.'],
       [
         'Version and status',
-        'Version 2.0, “The Verifiable Edition”, issued 13 August 2026 as a draft for review. It supersedes Version 1.0 (2025).',
+        'Version 2.1, issued October 31, 2026: a revision of Version 2.0, “The Verifiable Edition” (August 2026), which replaced the Version 1.0 manifesto (2025). Reviewed every six months while AI regulation remains unsettled.',
+      ],
+      [
+        'What is new in 2.1',
+        'Plainer wording throughout; a firmer rule for AI agents (what they are told not to do, they must be technically unable to do, and their own reports never count as evidence); a fourth urgent gap in the 90-day plan, keeping AI records when a legal hold applies; and a new annex ranking 11 global AI ethics initiatives by traction.',
       ],
       [
         'Who it is for',
-        'Any organisation that builds or uses AI affecting people, and the AI agents that now write software on their behalf.',
+        'Any organization that builds or uses AI affecting people, and the AI agents that now write software on their behalf.',
       ],
       [
         'How it relates to the law',
@@ -286,7 +295,7 @@ export default {
       'A principle you cannot evidence is a preference.',
       'Accountability cannot be delegated to a model.',
       'Capability is not permission.',
-      'A label nothing can fail is decoration.',
+      'A written guardrail is guidance, not a control.',
       'An ethics that cannot be audited protects no one but the people who profess it.',
     ],
     contact: 'Media inquiries',
@@ -295,7 +304,7 @@ export default {
   adopt: {
     eyebrow: 'Adopt it',
     title: 'Ninety days from good intentions to proof.',
-    lede: 'The standard ends with a practical plan for any organisation starting from zero.',
+    lede: 'The standard ends with a practical plan for any organization starting from zero.',
     phases: [
       [
         'Days 1–15',
@@ -304,8 +313,8 @@ export default {
       ],
       [
         'Days 16–45',
-        'Close the gaps that cannot wait',
-        'Write and test the off switch, require human approval for risky actions, and name an owner for every system.',
+        'Close the four gaps that cannot wait',
+        'Write and test the off switch, require human approval for risky actions, make sure AI records can be kept when a court needs them, and name an owner for every system.',
       ],
       [
         'Days 46–75',
@@ -322,9 +331,9 @@ export default {
   cta: {
     eyebrow: '#AIDoneRight',
     title: 'Hold AI to a standard. Start with this one.',
-    body: 'Read it, use it, argue with it. Version 2.0 is proposed for public review because a standard for accountability should itself be accountable.',
-    download: 'Download AI Done Right v2.0',
+    body: 'Read it, use it, argue with it. The standard is reviewed every six months, because a standard for accountability should itself be accountable.',
+    download: 'Download AI Done Right v2.1',
     shareLabel: 'Share',
-    shareText: 'AI Done Right v2.0: an open, human-first standard for accountable AI. #AIDoneRight',
+    shareText: 'AI Done Right v2.1: an open, human-first standard for accountable AI. #AIDoneRight',
   },
 };

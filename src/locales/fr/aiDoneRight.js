@@ -1,16 +1,18 @@
-// FR twin of src/locales/en/aiDoneRight.js — see that file for sources. The
-// standard itself (the PDF) is published in English only; quoted wording is
-// translated here and flagged as such.
+// FR twin of src/locales/en/aiDoneRight.js — see that file for sources (AI Done
+// Right v2.1, October 31, 2026). The standard itself (the PDF) is published in
+// English only; quoted wording is translated here and flagged as such.
+import { ADR_PDF } from '../../lib/aiDoneRight.js';
+
 export default {
   seo: {
     title: '#AIDoneRight — Une norme d’IA centrée sur l’humain',
     description:
-      'AI Done Right 2.0 est une norme ouverte, centrée sur l’humain, pour utiliser l’IA avec un but et une responsabilité clairs : 13 engagements vérifiables, un engagement public et des lignes rouges. Lisez-la et téléchargez la norme complète.',
+      'AI Done Right 2.1 est une norme ouverte, centrée sur l’humain, pour utiliser l’IA avec un but et une responsabilité clairs : 13 engagements vérifiables, un engagement public et des lignes rouges. Lisez-la et téléchargez la norme complète.',
   },
   pdf: {
-    href: '/docs/AI-Done-Right-v2.0.pdf',
-    file: 'AI-Done-Right-v2.0.pdf',
-    meta: 'PDF · 59 pages · en anglais',
+    href: ADR_PDF.href,
+    file: ADR_PDF.file,
+    meta: `PDF · ${ADR_PDF.pages} pages · en anglais`,
   },
   hero: {
     tag: '#AIDoneRight',
@@ -19,7 +21,7 @@ export default {
     download: 'Télécharger la norme',
     explore: 'La lire en langage clair',
     status:
-      'Version 2.0, « The Verifiable Edition » · Publiée le 13 août 2026 · Proposée pour consultation publique',
+      'Version 2.1 de « The Verifiable Edition » · Publiée le 31 octobre 2026 · Révisée tous les six mois',
   },
   worry: {
     eyebrow: 'Si l’IA vous inquiète',
@@ -48,14 +50,15 @@ export default {
       ],
     ],
     source:
-      'Chiffres tels que cités dans AI Done Right 2.0, partie 1, avec les attributions qu’elle donne.',
+      'Chiffres tels que cités dans AI Done Right 2.1, partie 1, avec les attributions qu’elle donne.',
   },
   idea: {
     eyebrow: 'L’idée en une phrase',
     quote: 'Un principe que l’on ne peut pas prouver n’est qu’une préférence.',
     body: [
-      'La première version d’AI Done Right, en 2025, était un engagement : une liste de bonnes intentions. Un engagement ne se vérifie pas, donc il ne peut pas échouer.',
-      'La version 2.0 conserve chacun de ces engagements et y rattache un document qui le prouve : qui est responsable, ce que l’IA a le droit de faire, d’où elle vient, ce qu’elle conserve et comment on l’arrête. Le fond moral n’a pas changé. Ce qui est nouveau, c’est que quelqu’un d’extérieur à l’entreprise peut vérifier.',
+      'La première version d’AI Done Right, en 2025, était un manifeste : une déclaration de principes qui se terminait par un engagement. Un engagement ne se vérifie pas, donc il ne peut pas échouer.',
+      'La version 2.0 a conservé chacun de ces engagements et y a rattaché un document qui le prouve : qui est responsable, ce que l’IA a le droit de faire, d’où elle vient, ce qu’elle conserve et comment on l’arrête. Le fond moral n’a pas changé. Ce qui est nouveau, c’est que quelqu’un d’extérieur à l’entreprise peut vérifier.',
+      'La version 2.1, publiée le 31 octobre 2026, resserre les règles pour les agents d’IA. Une consigne écrite est une orientation, pas un contrôle : ce qu’on interdit à un agent, il doit donc aussi être techniquement incapable de le faire, et son propre compte rendu de son travail ne vaut jamais preuve. Elle classe aussi les autres initiatives mondiales d’éthique de l’IA selon leur portée : peut-on en exiger le respect, et à quel point sont-elles adoptées.',
     ],
   },
   fears: {
@@ -128,7 +131,7 @@ export default {
         pillar: 'provenance',
         title: 'Provenance des données et droits',
         principle:
-          'Nous n’utilisons pas de données que nous n’avons pas le droit d’utiliser, et nous ne faisons pas des données de nos clients le modèle de quelqu’un d’autre.',
+          'Nous n’utilisons pas de données que nous n’avons pas le droit d’utiliser, et nous ne transformons pas les données de nos clients en modèle pour quelqu’un d’autre.',
         means:
           'Vos données ne servent pas à entraîner une IA sans votre permission écrite et distincte, et l’entreprise sait d’où viennent ses modèles.',
       },
@@ -137,7 +140,7 @@ export default {
         pillar: 'provenance',
         title: 'Garde, conservation et archives',
         principle:
-          'Les requêtes et les réponses sont des archives. Nous décidons avant qu’on nous les demande.',
+          'Les requêtes et les réponses sont des archives. … Nous décidons avant qu’on nous les demande.',
         means:
           'L’entreprise sait exactement ce que l’IA conserve, combien de temps et qui peut le lire, au lieu de s’en remettre au réglage par défaut d’un fournisseur.',
       },
@@ -154,7 +157,7 @@ export default {
         pillar: 'control',
         title: 'Autonomie encadrée',
         principle:
-          'Un système d’IA ne peut agir que dans des limites fixées d’avance par un humain, et on peut toujours l’arrêter. Pouvoir n’est pas permission.',
+          'Un système d’IA ne peut agir que dans des limites fixées d’avance par un humain, avec des accès qu’un humain lui a accordés à cette fin, et on peut toujours l’arrêter. Pouvoir n’est pas permission.',
         means:
           'L’IA ne peut rien envoyer, supprimer, payer, publier ou modifier d’important sans l’approbation d’un humain, et il existe un moyen testé de l’arrêter.',
       },
@@ -164,7 +167,7 @@ export default {
         title: 'Sécurité dès la conception',
         principle: 'La sécurité fait partie de la sûreté.',
         means:
-          'Les systèmes sont conçus en supposant que l’IA peut être trompée, pour que rien d’important ne casse quand elle l’est.',
+          'Les systèmes sont conçus en supposant que l’IA peut être trompée, pour que rien d’important ne casse quand elle l’est. Ce qu’on interdit à un agent d’IA, il est aussi techniquement incapable de le faire.',
       },
       {
         n: 10,
@@ -180,7 +183,7 @@ export default {
         pillar: 'trust',
         title: 'Transparence et divulgation',
         principle:
-          'L’IA ne devrait pas être une boîte noire à laquelle on demande simplement de faire confiance.',
+          'L’IA ne devrait pas être une boîte scellée à laquelle on demande aux gens de simplement faire confiance.',
         means:
           'On vous dit quand vous avez affaire à une IA, les contenus générés sont marqués, et les limites sont divulguées d’emblée.',
       },
@@ -189,7 +192,7 @@ export default {
         pillar: 'trust',
         title: 'Évaluation et surveillance',
         principle:
-          'Des modèles puissants ne remplacent pas la rigueur d’ingénierie. Le déploiement est le début de la responsabilité.',
+          'Des modèles puissants ne remplacent pas la rigueur d’ingénierie. … Le déploiement est le début de la responsabilité.',
         means:
           'L’exactitude est mesurée régulièrement après le lancement, et les faits, chiffres et citations sont vérifiés par une personne avant de vous parvenir.',
       },
@@ -274,7 +277,11 @@ export default {
       ],
       [
         'Version et statut',
-        'Version 2.0, « The Verifiable Edition », publiée le 13 août 2026 comme ébauche soumise à consultation. Elle remplace la version 1.0 (2025).',
+        'Version 2.1, publiée le 31 octobre 2026 : une révision de la version 2.0, « The Verifiable Edition » (août 2026), qui remplaçait le manifeste de la version 1.0 (2025). Révisée tous les six mois tant que la réglementation de l’IA reste instable.',
+      ],
+      [
+        'Nouveautés de la 2.1',
+        'Une formulation plus simple partout; une règle plus ferme pour les agents d’IA (ce qu’on leur interdit, ils doivent être techniquement incapables de le faire, et leurs propres comptes rendus ne valent jamais preuve); un quatrième écart urgent dans le plan de 90 jours, la conservation des archives d’IA quand un litige l’exige; et une nouvelle annexe qui classe 11 initiatives mondiales d’éthique de l’IA selon leur portée.',
       ],
       [
         'Pour qui',
@@ -292,7 +299,7 @@ export default {
       'Un principe que l’on ne peut pas prouver n’est qu’une préférence.',
       'La responsabilité ne peut pas être déléguée à un modèle.',
       'Pouvoir n’est pas permission.',
-      'Un label auquel rien ne peut échouer n’est qu’une décoration.',
+      'Une consigne écrite est une orientation, pas un contrôle.',
       'Une éthique qui ne peut pas être vérifiée ne protège personne d’autre que ceux qui la professent.',
     ],
     contact: 'Demandes des médias',
@@ -310,8 +317,8 @@ export default {
       ],
       [
         'Jours 16 à 45',
-        'Combler les écarts urgents',
-        'Écrire et tester le bouton d’arrêt, exiger une approbation humaine pour les actions risquées, et nommer un responsable pour chaque système.',
+        'Combler les quatre écarts urgents',
+        'Écrire et tester le bouton d’arrêt, exiger une approbation humaine pour les actions risquées, pouvoir conserver les archives de l’IA quand un tribunal les exige, et nommer un responsable pour chaque système.',
       ],
       [
         'Jours 46 à 75',
@@ -328,10 +335,10 @@ export default {
   cta: {
     eyebrow: '#AIDoneRight',
     title: 'Exigez une norme pour l’IA. Commencez par celle-ci.',
-    body: 'Lisez-la, utilisez-la, débattez-en. La version 2.0 est proposée à la consultation publique, parce qu’une norme de responsabilité doit elle-même rendre des comptes.',
-    download: 'Télécharger AI Done Right 2.0',
+    body: 'Lisez-la, utilisez-la, débattez-en. La norme est révisée tous les six mois, parce qu’une norme de responsabilité doit elle-même rendre des comptes.',
+    download: 'Télécharger AI Done Right 2.1',
     shareLabel: 'Partager',
     shareText:
-      'AI Done Right 2.0 : une norme ouverte, centrée sur l’humain, pour une IA responsable. #AIDoneRight',
+      'AI Done Right 2.1 : une norme ouverte, centrée sur l’humain, pour une IA responsable. #AIDoneRight',
   },
 };
