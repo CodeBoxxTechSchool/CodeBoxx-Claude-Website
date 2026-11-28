@@ -1,8 +1,8 @@
 // /ai-done-right — the #AIDoneRight standard landing page. Written for journalists
 // and for readers who are afraid of AI or skeptical of it: plain language first,
 // the standard's own wording quoted where it matters. Source: "AI Done Right
-// v2.1" (CodeBoxx, October 31, 2026), the revision of v2.0 "The Verifiable
-// Edition" (August 2026), served at ADR_PDF (src/lib/aiDoneRight.js). Quotes
+// v2.1 — The Verifiable Edition" (CodeBoxx, October 31, 2026), the revision of
+// v2.0 (August 2026), served at ADR_PDF (src/lib/aiDoneRight.js). Quotes
 // follow v2.1's wording and American spelling. Every figure below is one the
 // standard itself cites, with its attribution; the contested figures it flags are
 // left out. The landscape section is its Annex E, as of October 31, 2026.
@@ -26,7 +26,7 @@ export default {
     download: 'Download the standard',
     explore: 'Read it in plain language',
     status:
-      'Version 2.1 of “The Verifiable Edition” · Issued October 31, 2026 · Reviewed every six months',
+      'Version 2.1, “The Verifiable Edition” · Issued October 31, 2026 · Reviewed every six months',
   },
   worry: {
     eyebrow: 'If you are worried about AI',
@@ -357,7 +357,7 @@ export default {
       ['Who wrote it', 'Nicolas Genest, founder and CEO of CodeBoxx Technology Corporation.'],
       [
         'Version and status',
-        'Version 2.1, issued October 31, 2026: a revision of Version 2.0, “The Verifiable Edition” (August 2026), which replaced the Version 1.0 manifesto (2025). Reviewed every six months while AI regulation remains unsettled.',
+        'Version 2.1, “The Verifiable Edition”, issued October 31, 2026. It revises Version 2.0 (August 2026), which replaced the Version 1.0 manifesto (2025). Reviewed every six months while AI regulation remains unsettled.',
       ],
       [
         'What is new in 2.1',

@@ -21,7 +21,7 @@ export default {
     download: 'Télécharger la norme',
     explore: 'La lire en langage clair',
     status:
-      'Version 2.1 de « The Verifiable Edition » · Publiée le 31 octobre 2026 · Révisée tous les six mois',
+      'Version 2.1, « The Verifiable Edition » · Publiée le 31 octobre 2026 · Révisée tous les six mois',
   },
   worry: {
     eyebrow: 'Si l’IA vous inquiète',
@@ -359,7 +359,7 @@ export default {
       ],
       [
         'Version et statut',
-        'Version 2.1, publiée le 31 octobre 2026 : une révision de la version 2.0, « The Verifiable Edition » (août 2026), qui remplaçait le manifeste de la version 1.0 (2025). Révisée tous les six mois tant que la réglementation de l’IA reste instable.',
+        'Version 2.1, « The Verifiable Edition », publiée le 31 octobre 2026. Elle révise la version 2.0 (août 2026), qui remplaçait le manifeste de la version 1.0 (2025). Révisée tous les six mois tant que la réglementation de l’IA reste instable.',
       ],
       [
         'Nouveautés de la 2.1',
