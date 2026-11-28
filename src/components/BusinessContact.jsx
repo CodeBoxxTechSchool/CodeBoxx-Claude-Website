@@ -61,7 +61,13 @@ export default function BusinessContact({ t, home, lang, defaultTopic = 'project
       pageUrl: pageUrl(),
     };
     if (await submit(fields)) {
-      trackLead({ formId: 'contact', language: lang });
+      trackLead({
+        formId: 'contact',
+        language: lang,
+        email: f.email,
+        phone: f.phone,
+        country: f.country,
+      });
       setF(BLANK);
       setConsent(false);
     }

@@ -58,7 +58,7 @@ export default function PitchWidget({ ventures, lang, closeLabel }) {
   const send = async () => {
     // Blank again after a success, so a second click can't send the same pitch twice.
     if (await submit({ ...form, consent, lang, pageUrl: pageUrl() })) {
-      trackLead({ formId: 'pitch', language: lang });
+      trackLead({ formId: 'pitch', language: lang, email: form.email, phone: form.phone });
       setForm(PITCH_BLANK);
       setConsent(false);
     }

@@ -59,7 +59,7 @@
   {"type": "list", "items": [
    "Strictement nécessaires : CookieYes, qui conserve vos choix en matière de témoins.",
    "Analyse (seulement avec votre consentement) : Google Analytics, chargé directement et au moyen de Google Tag Manager, pour comprendre comment les visiteurs utilisent nos sites.",
-   "Publicité (seulement avec votre consentement) : le suivi des conversions de Google Ads, la balise LinkedIn Insight et la balise Universal Event Tracking (UET) de Microsoft Advertising, pour mesurer les résultats de nos campagnes publicitaires."
+   "Publicité (seulement avec votre consentement) : le suivi des conversions de Google Ads, la balise LinkedIn Insight et la balise Universal Event Tracking (UET) de Microsoft Advertising, pour mesurer les résultats de nos campagnes publicitaires. Si vous avez accepté ces témoins et nous envoyez un formulaire, la balise de Microsoft reçoit aussi l’adresse courriel et le numéro de téléphone que vous avez saisis, qu’elle transforme dans votre navigateur en un code irréversible (un hachage) avant de les envoyer, afin que Microsoft puisse savoir laquelle de ses publicités a mené à votre demande."
   ]},
 
   {"type": "h2", "content": "6. Avec qui nous communiquons vos renseignements"},

@@ -235,7 +235,14 @@ export default function EnrollDrawer({ course, onClose, home, common, lang: page
               const fields = { ...form, lang, program };
               if (contactBy) fields.contactBy = contactBy;
               if (await submit(fields))
-                trackLead({ formId: 'enroll', program, language: pageLang });
+                trackLead({
+                  formId: 'enroll',
+                  program,
+                  language: pageLang,
+                  email: form.email,
+                  phone: form.phone,
+                  dial: form.dial,
+                });
             }}
           >
             {sending && <Spinner size="sm" aria-hidden="true" />}
