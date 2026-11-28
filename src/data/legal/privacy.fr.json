@@ -1,7 +1,7 @@
 {
  "source": "FR twin of privacy.json (rédigée le 2026-09-28 pour la Loi 25; à faire réviser par un conseiller juridique).",
  "blocks": [
-  {"type": "p", "content": "Dernière mise à jour : 28 septembre 2026"},
+  {"type": "p", "content": "Dernière mise à jour : 28 novembre 2026"},
   {"type": "p", "content": "La présente politique de confidentialité explique quels renseignements personnels CodeBoxx recueille, pourquoi nous les recueillons, avec qui nous les communiquons, combien de temps nous les conservons et quels sont vos droits. Elle est rédigée pour répondre aux exigences de la Loi sur la protection des renseignements personnels dans le secteur privé du Québec (telle que modifiée par la Loi 25), et pour informer les résidents d'autres provinces, États et pays de la façon dont nous traitons leurs renseignements."},
 
   {"type": "h2", "content": "1. Qui nous sommes"},
@@ -59,13 +59,13 @@
   {"type": "list", "items": [
    "Strictement nécessaires : CookieYes, qui conserve vos choix en matière de témoins.",
    "Analyse (seulement avec votre consentement) : Google Analytics, chargé directement et au moyen de Google Tag Manager, pour comprendre comment les visiteurs utilisent nos sites.",
-   "Publicité (seulement avec votre consentement) : le suivi des conversions de Google Ads et la balise LinkedIn Insight, pour mesurer les résultats de nos campagnes publicitaires."
+   "Publicité (seulement avec votre consentement) : le suivi des conversions de Google Ads, la balise LinkedIn Insight et la balise Universal Event Tracking (UET) de Microsoft Advertising, pour mesurer les résultats de nos campagnes publicitaires."
   ]},
 
   {"type": "h2", "content": "6. Avec qui nous communiquons vos renseignements"},
   {"type": "p", "content": "Vos renseignements ne sont accessibles qu'aux employés de CodeBoxx qui en ont besoin dans l'exercice de leurs fonctions. Nous communiquons des renseignements personnels à l'extérieur de CodeBoxx seulement dans les cas suivants :"},
   {"type": "list", "items": [
-   "Fournisseurs de services qui agissent en notre nom, en vertu de contrats qui les obligent à protéger vos renseignements et à ne les utiliser que pour nous fournir leurs services : hébergement des sites Web (DigitalOcean), diffusion du contenu des sites (Sanity), gestion du consentement aux témoins (CookieYes) et, seulement avec votre consentement, analyse et mesure publicitaire (Google et LinkedIn).",
+   "Fournisseurs de services qui agissent en notre nom, en vertu de contrats qui les obligent à protéger vos renseignements et à ne les utiliser que pour nous fournir leurs services : hébergement des sites Web (DigitalOcean), diffusion du contenu des sites (Sanity), gestion du consentement aux témoins (CookieYes) et, seulement avec votre consentement, analyse et mesure publicitaire (Google, LinkedIn et Microsoft).",
    "Employeurs et clients : avec votre consentement, par exemple lorsque nous présentons un diplômé à un employeur, ou lorsqu'un employeur parraine votre formation et reçoit les renseignements sur votre progression et la réussite du programme.",
    "Partenaires de financement : avec votre consentement, les renseignements nécessaires pour confirmer votre financement et votre inscription.",
    "Lorsque la loi l'exige ou le permet, par exemple en réponse à une ordonnance d'un tribunal, ou dans le cadre de la vente ou de la réorganisation de tout ou partie de notre entreprise."

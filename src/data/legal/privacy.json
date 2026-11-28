@@ -1,7 +1,7 @@
 {
  "source": "Rewritten 2026-09-28 (replaces the July 2020 policy migrated from codeboxx.com). Drafted to address Québec's Law 25; to be reviewed by counsel.",
  "blocks": [
-  {"type": "p", "content": "Last updated: September 28, 2026"},
+  {"type": "p", "content": "Last updated: November 28, 2026"},
   {"type": "p", "content": "This Privacy Policy explains what personal information CodeBoxx collects, why we collect it, who we share it with, how long we keep it and what rights you have. It is written to meet the requirements of Québec's Act respecting the protection of personal information in the private sector (as amended by Law 25), and to inform residents of other provinces, states and countries of how we handle their information."},
 
   {"type": "h2", "content": "1. Who we are"},
@@ -59,13 +59,13 @@
   {"type": "list", "items": [
    "Strictly necessary: CookieYes, which stores your cookie choices.",
    "Analytics (only with your consent): Google Analytics, loaded directly and through Google Tag Manager, to understand how visitors use our websites.",
-   "Advertising (only with your consent): Google Ads conversion tracking and the LinkedIn Insight Tag, to measure the results of our advertising campaigns."
+   "Advertising (only with your consent): Google Ads conversion tracking, the LinkedIn Insight Tag and the Microsoft Advertising Universal Event Tracking (UET) tag, to measure the results of our advertising campaigns."
   ]},
 
   {"type": "h2", "content": "6. Who we share your information with"},
   {"type": "p", "content": "Your information is accessible only to CodeBoxx employees who need it to do their jobs. We share personal information outside CodeBoxx only in these cases:"},
   {"type": "list", "items": [
-   "Service providers that act on our behalf, under contracts that require them to protect your information and use it only to provide their services to us: website hosting (DigitalOcean), website content delivery (Sanity), cookie consent management (CookieYes), and, only if you consent, analytics and advertising measurement (Google and LinkedIn).",
+   "Service providers that act on our behalf, under contracts that require them to protect your information and use it only to provide their services to us: website hosting (DigitalOcean), website content delivery (Sanity), cookie consent management (CookieYes), and, only if you consent, analytics and advertising measurement (Google, LinkedIn and Microsoft).",
    "Employers and clients: with your consent, for example when we introduce a graduate to an employer, or when an employer sponsors your training and receives your progress and completion information.",
    "Financing partners: with your consent, the information needed to confirm your financing and enrollment.",
    "When required or permitted by law, for example in response to a court order, or in connection with the sale or reorganization of all or part of our business."
