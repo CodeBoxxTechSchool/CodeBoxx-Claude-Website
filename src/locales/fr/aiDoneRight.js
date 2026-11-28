@@ -61,7 +61,7 @@ export default {
     ],
     update: {
       label: 'Nouveau dans la 2.1',
-      text: 'Publiée le 31 octobre 2026, la version 2.1 resserre les règles pour les agents d’IA. Une consigne écrite est une orientation, pas un contrôle : ce qu’on interdit à un agent, il doit donc aussi être techniquement incapable de le faire, et son propre compte rendu de son travail ne vaut jamais preuve. Elle classe aussi les autres initiatives mondiales d’éthique de l’IA selon leur portée : la possibilité d’en exiger le respect et l’ampleur de leur adoption.',
+      text: 'Publiée le 31 octobre 2026, la version 2.1 précise ses consignes pour les agents d’IA. Une consigne écrite est une orientation, pas un contrôle : ce qu’on interdit à un agent, il doit donc aussi être techniquement incapable de le faire, et son propre compte rendu de son travail ne vaut jamais preuve. Elle classe aussi les autres initiatives mondiales d’éthique de l’IA selon leur portée : la possibilité d’en exiger le respect et l’ampleur de leur adoption.',
     },
   },
   fears: {
@@ -363,7 +363,7 @@ export default {
       ],
       [
         'Nouveautés de la 2.1',
-        'Une formulation plus simple partout; une règle plus ferme pour les agents d’IA (ce qu’on leur interdit, ils doivent être techniquement incapables de le faire, et leurs propres comptes rendus ne valent jamais preuve); un quatrième écart urgent dans le plan de 90 jours, la conservation des archives d’IA quand un litige l’exige; et une nouvelle annexe qui classe 11 initiatives mondiales d’éthique de l’IA selon leur portée.',
+        'Une formulation plus simple partout; des consignes plus précises pour les agents d’IA (ce qu’on leur interdit, ils doivent être techniquement incapables de le faire, et leurs propres comptes rendus ne valent jamais preuve); et une nouvelle annexe qui classe 11 initiatives mondiales d’éthique de l’IA selon leur portée.',
       ],
       [
         'Pour qui',

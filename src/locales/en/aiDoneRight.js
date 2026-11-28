@@ -65,7 +65,7 @@ export default {
     ],
     update: {
       label: 'New in 2.1',
-      text: 'Issued October 31, 2026, Version 2.1 tightens the rules for AI agents. A written instruction is guidance, not a control, so anything an agent is told not to do, it must also be technically unable to do, and its own account of its work never counts as proof. It also ranks the world’s other AI ethics initiatives by traction: whether anyone can be held to them, and how widely they are adopted.',
+      text: 'Issued October 31, 2026, Version 2.1 sharpens its guidance for AI agents. A written instruction is guidance, not a control, so anything an agent is told not to do, it must also be technically unable to do, and its own account of its work never counts as proof. It also ranks the world’s other AI ethics initiatives by traction: whether anyone can be held to them, and how widely they are adopted.',
     },
   },
   fears: {
@@ -361,7 +361,7 @@ export default {
       ],
       [
         'What is new in 2.1',
-        'Plainer wording throughout; a firmer rule for AI agents (what they are told not to do, they must be technically unable to do, and their own reports never count as evidence); a fourth urgent gap in the 90-day plan, keeping AI records when a legal hold applies; and a new annex ranking 11 global AI ethics initiatives by traction.',
+        'Plainer wording throughout; sharper guidance for AI agents (what they are told not to do, they must be technically unable to do, and their own reports never count as evidence); and a new annex ranking 11 global AI ethics initiatives by traction.',
       ],
       [
         'Who it is for',
