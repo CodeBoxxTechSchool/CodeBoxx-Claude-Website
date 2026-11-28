@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { afterEach, test } from 'node:test';
-import { trackLead } from '../trackLead.js';
+import { e164, trackLead } from '../trackLead.js';
 
 // A page where CookieYes recorded `categories`, gtag records every call, and the UET queue
 // (window.uetq, there for every visitor) holds what was pushed to it.
@@ -115,4 +115,52 @@ test('never throws when gtag, UET or CookieYes does', () => {
     throw new Error('not ready');
   };
   assert.doesNotThrow(() => trackLead({ formId: 'pitch', language: 'en' }));
+});
+
+const SET = (em, ph) => ['set', { pid: { em, ph } }];
+
+test('gives Microsoft the email and the E.164 phone, set ahead of the lead event', () => {
+  page();
+  trackLead({
+    formId: 'enroll',
+    program: 'fsd',
+    language: 'en',
+    email: ' Jane.Doe@Example.com ',
+    phone: '(418) 555-0199',
+    dial: '+1',
+  });
+  assert.deepEqual(uet(), [...SET('jane.doe@example.com', '+14185550199'), ...UET_LEAD('enroll')]);
+});
+
+test('sends an empty phone it cannot place, and no set without email or phone', () => {
+  page();
+  trackLead({ formId: 'pitch', language: 'fr', email: 'a@b.co', phone: '06 12 34 56 78' });
+  assert.deepEqual(uet(), [...SET('a@b.co', ''), ...UET_LEAD('pitch')]);
+  page();
+  trackLead({ formId: 'contact', language: 'en' });
+  assert.deepEqual(uet(), UET_LEAD('contact'));
+});
+
+test('gives Microsoft nothing about the visitor without advertising consent', () => {
+  page({ analytics: true, advertisement: false });
+  trackLead({ formId: 'contact', language: 'en', email: 'a@b.co', phone: '+1 418 555 0199' });
+  assert.deepEqual(uet(), []);
+});
+
+test('e164: a typed +, the enroll dial code, or a US/Canadian number; else empty', () => {
+  assert.equal(e164({ phone: '+33 6 12 34 56 78' }), '+33612345678');
+  assert.equal(e164({ phone: '0033 6 12 34 56 78' }), '+33612345678');
+  assert.equal(e164({ phone: '418-555-0199', dial: '+1' }), '+14185550199');
+  assert.equal(e164({ phone: '1 418 555 0199', dial: '+1' }), '+14185550199');
+  assert.equal(e164({ phone: '555-0199', dial: '+1' }), '');
+  assert.equal(e164({ phone: '06 12 34 56 78', dial: '+33' }), '+33612345678');
+  assert.equal(e164({ phone: '07700 900123', dial: '+44' }), '+447700900123');
+  assert.equal(e164({ phone: '(813) 555-0142', country: 'US' }), '+18135550142');
+  assert.equal(e164({ phone: '514 555 0142', country: 'CA' }), '+15145550142');
+  assert.equal(e164({ phone: '06 12 34 56 78', country: 'FR' }), '');
+  assert.equal(e164({ phone: '06 12 34 56 78' }), '');
+  assert.equal(e164({ phone: '+1 234' }), '');
+  assert.equal(e164({ phone: '+1234567890123456' }), '');
+  assert.equal(e164({}), '');
+  assert.equal(e164(), '');
 });

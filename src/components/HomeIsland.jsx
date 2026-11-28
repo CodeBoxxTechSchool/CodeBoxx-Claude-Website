@@ -1275,7 +1275,13 @@ function Contact() {
     const fields = { ...f, division, mobile, lang: lg, consent, pageUrl: pageUrl() };
     // Blank again after a success, so a second click can't send the same message twice.
     if (await submit(fields)) {
-      trackLead({ formId: 'contact', language: lang });
+      trackLead({
+        formId: 'contact',
+        language: lang,
+        email: f.email,
+        phone: f.phone,
+        country: f.country,
+      });
       setF(CONTACT_BLANK);
       setConsent(false);
     }
