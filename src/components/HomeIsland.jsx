@@ -12,6 +12,7 @@ import { trackLead } from '../lib/trackLead';
 import { ENROLL_OPEN_EVENT } from '../lib/enrollDrawer';
 import { PORTFOLIO } from '../lib/forgeEvidence';
 import { money } from '../lib/forgeFormat';
+import { ADR_PDF } from '../lib/aiDoneRight';
 
 // The homepage (replaced the old react-router Home.jsx).
 //
@@ -1607,11 +1608,7 @@ function Gateway() {
               >
                 {g.adr.cta} →
               </a>
-              <a
-                className="gw-secondary"
-                href="/docs/AI-Done-Right-v2.0.pdf"
-                download="AI-Done-Right-v2.0.pdf"
-              >
+              <a className="gw-secondary" href={ADR_PDF.href} download={ADR_PDF.file}>
                 {g.adr.download}
               </a>
             </div>

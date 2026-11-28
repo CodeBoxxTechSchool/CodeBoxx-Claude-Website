@@ -20,4 +20,7 @@ export const SITE_REDIRECTS = {
   '/launch': '/#launch',
   '/fr/contact': '/fr/#contact',
   '/fr/launch': '/fr/#launch',
+  // The #AIDoneRight standard's previous edition, linked from press and shares: the current one
+  // (ADR_PDF in aiDoneRight.js).
+  '/docs/AI-Done-Right-v2.0.pdf': '/docs/AI-Done-Right-v2.1.pdf',
 };

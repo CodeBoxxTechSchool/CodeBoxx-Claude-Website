@@ -2,7 +2,7 @@
 
 // #AIDoneRight standard page (src/components/AdrLanding.astro + AdrExplorer.jsx).
 // Site navy and blue, plus the standard's own warm gold (the rule colour of the
-// AI Done Right v2.0 PDF) as its editorial accent: rules, marks and the pledge,
+// AI Done Right PDF) as its editorial accent: rules, marks and the pledge,
 // never body text on white (it is too light for that; $adr-gold-ink is the
 // text-safe step). All classes are prefixed adr-.
 
@@ -170,6 +170,21 @@ $adr-paper: #fbf9f5;
     font-size: 16px;
     line-height: 26px;
     color: rgba(255, 255, 255, 0.78);
+  }
+}
+.adr-idea-update {
+  max-width: 1040px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(201, 164, 107, 0.45);
+
+  .adr-label {
+    color: $adr-gold;
+  }
+  p {
+    margin: 0;
+    font-size: 16px;
+    line-height: 26px;
+    color: rgba(255, 255, 255, 0.9);
   }
 }
 
@@ -495,6 +510,80 @@ $adr-paper: #fbf9f5;
   color: v.$navy-500;
 }
 
+// ---- Landscape (the standard's Annex E) ----
+.adr-landscape {
+  background: $adr-ink;
+}
+// A ranking reads down: the first column, then the second (CSS columns, balanced by height).
+.adr-inits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: 48px;
+}
+.adr-init {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  padding: 18px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  break-inside: avoid;
+}
+.adr-init-rank {
+  font-size: 20px;
+  font-weight: v.$weight-black;
+  line-height: 26px;
+  color: $adr-gold;
+}
+.adr-init-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.adr-init-name {
+  margin: 0;
+  font-size: 17px;
+  font-weight: v.$weight-bold;
+  line-height: 26px;
+  color: v.$neutral-0;
+}
+.adr-init-type {
+  margin: 0;
+  font-size: v.$text-micro;
+  font-weight: v.$weight-semibold;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: $adr-gold;
+}
+.adr-init-pos {
+  margin: 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: rgba(255, 255, 255, 0.72);
+}
+.adr-init-move {
+  font-size: 12px;
+  font-weight: v.$weight-bold;
+  line-height: 26px;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.55);
+
+  &.is-up {
+    color: v.$green-400;
+  }
+}
+.adr-landscape-note {
+  margin: 0;
+  max-width: 760px;
+  padding-left: 16px;
+  border-left: 3px solid $adr-gold;
+  font-size: 15px;
+  line-height: 24px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
 // ---- Press ----
 .adr-press {
   background: $adr-paper;
@@ -699,6 +788,9 @@ $adr-paper: #fbf9f5;
   }
   .adr-articles {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .adr-inits {
+    columns: 1;
   }
   .adr-rung {
     grid-template-columns: 48px minmax(0, 1fr);
