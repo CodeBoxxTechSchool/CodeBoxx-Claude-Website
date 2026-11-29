@@ -11,7 +11,8 @@ export default {
     pill: 'CodeBoxx avec CrewKit Forge 20',
     title: 'Reprenez le contrôle de vos logiciels d’entreprise.',
     lede: 'Une usine logicielle. Un mètre cube. La vôtre. Le Forge 20 exécute votre code, vos modèles et vos dépôts dans vos propres locaux, sans demander la permission au nuage de qui que ce soit.',
-    ctaPrimary: 'Réservez votre usine',
+    ctaPrimary: 'Planifions une conversation',
+    ctaReserve: 'Réservez votre usine',
     ctaSecondary: 'Voir ce qu’il y a dedans',
     note: 'Dépôt de 2 500 $ entièrement remboursable · Livraison aux États-Unis et au Canada',
   },
@@ -169,7 +170,7 @@ export default {
     kicker: 'Laissez les économies payer l’usine.',
     body: 'Achetez-la comptant à la livraison, ou regroupez-la en un seul paiement mensuel et laissez vos économies d’infonuagique et de jetons le couvrir. Chaque prix est détaillé avant que vous vous engagiez, y compris le coût total du financement. Un dépôt de 2 500 $ entièrement remboursable réserve votre configuration et votre place dans la file de déploiement.',
     primary: 'Configurer et réserver',
-    secondary: 'Parler à notre équipe',
+    secondary: 'Planifions une conversation',
     note: 'Livraison offerte aux États-Unis et au Canada.',
   },
 };

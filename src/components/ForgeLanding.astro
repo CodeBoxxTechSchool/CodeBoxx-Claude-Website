@@ -2,7 +2,8 @@
 // Body of the CodeBoxx w/ CrewKit Forge 20 landing page, shared by
 // src/pages/crewkit-forge-20.astro (EN) and src/pages/fr/crewkit-forge-20.astro
 // (FR) — the two pages only pick the locale and the contact link. Static HTML, no
-// islands: every call to action is a plain link, most of them to the public order
+// islands: every call to action is a plain link, either to the page's contact form
+// ("Book a conversation", the Google Ads landing goal) or to the public order
 // configurator at buildorder.codeboxx.com. Styles in src/styles/_forge.scss.
 import HeroVideo from './HeroVideo.astro';
 import ForgeCube from './ForgeCube.astro';
@@ -24,8 +25,11 @@ const order = { href: t.buildOrderUrl, target: '_blank', rel: 'noopener' };
     <h1 class="fg-hero-title">{t.hero.title}</h1>
     <p class="fg-hero-lede">{t.hero.lede}</p>
     <div class="fg-actions">
-      <a class="btn btn-primary btn-lg" {...order}>
+      <a class="btn btn-primary btn-lg" href={contactHref} data-contact-topic="factory">
         {t.hero.ctaPrimary}
+      </a>
+      <a class="btn btn-outline-light btn-lg" {...order}>
+        {t.hero.ctaReserve}
       </a>
       <a class="btn btn-outline-light btn-lg" href="#inside">
         {t.hero.ctaSecondary}
