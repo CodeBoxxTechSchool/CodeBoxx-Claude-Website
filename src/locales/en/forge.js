@@ -15,7 +15,8 @@ export default {
     pill: 'CodeBoxx w/ CrewKit Forge 20',
     title: 'Take back control of your enterprise software.',
     lede: 'A software factory. One cubic meter. Yours. Forge 20 runs your code, your models and your repos in your own building, without asking anyone’s cloud for permission.',
-    ctaPrimary: 'Reserve your Factory',
+    ctaPrimary: 'Book a conversation',
+    ctaReserve: 'Reserve your Factory',
     ctaSecondary: 'See what’s inside',
     note: 'Fully refundable $2,500 deposit · Delivery in the United States and Canada',
   },
@@ -169,7 +170,7 @@ export default {
     kicker: 'Let the savings buy the factory.',
     body: 'Own it outright on delivery, or roll it into one monthly payment and let your cloud and token savings cover it. Every price is itemized before you commit, including the full cost of financing. A fully refundable $2,500 deposit holds your configuration and your place in the deployment queue.',
     primary: 'Configure and reserve',
-    secondary: 'Talk to our team',
+    secondary: 'Book a conversation',
     note: 'Delivery available in the United States and Canada.',
   },
 };
