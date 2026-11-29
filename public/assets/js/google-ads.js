@@ -7,5 +7,8 @@ function gtag() {
 }
 window.gtag = window.gtag || gtag;
 gtag('js', new Date());
+// The Forge 20 order configurator, on another domain: carry the visitor's Google IDs (click
+// ID, Analytics client ID) to it in a _gl parameter. See src/lib/crossDomain.js.
+gtag('set', 'linker', { domains: ['buildorder.codeboxx.com'] });
 gtag('config', 'AW-11226981671');
 gtag('config', 'AW-16665523741');
