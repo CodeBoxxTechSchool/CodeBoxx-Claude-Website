@@ -1,5 +1,6 @@
 ---
 import { consentModes, enableConsentedTags } from '../lib/consentedTags.js';
+import { carryMsclkid } from '../lib/crossDomain.js';
 
 // Analytics and marketing tags, rendered at the top of every page's <head> via
 // SeoHead.astro. IDs match what codeboxx.com (Wix) loads today:
@@ -29,6 +30,9 @@ import { consentModes, enableConsentedTags } from '../lib/consentedTags.js';
 //   src/lib/consentedTags.js switches on the accepted ones.
 //   CookieYes only re-enables blocked scripts that have a src, not inline
 //   ones, so the Ads config and LinkedIn loader live in public/assets/js/.
+// - Cross-domain to the Forge 20 configurator (buildorder.codeboxx.com): gtag's
+//   linker (google-ads.js, google-analytics.js) and CARRY_MSCLKID add the ad
+//   click IDs to links there, so a deposit paid there counts for the campaign.
 const GTM_ID = 'GTM-K83Z8XD';
 const GTM_GOOGLE_TAG_ID = 'GTM-MB4RNSWK';
 const GA4_ID = 'G-7L7VBFGNTF'; // also in public/assets/js/google-analytics.js
@@ -42,11 +46,16 @@ const COOKIEYES_SRC = 'https://cdn-cookieyes.com/client_data/728b9c1a29fbe2d7dfd
 const ENABLE_CONSENTED_TAGS = `for (const type of ['cookieyes_banner_load', 'cookieyes_consent_update'])
   document.addEventListener(type, ${enableConsentedTags});`;
 const CONSENT_MODES = `(${consentModes})();`;
+// Links to the Forge 20 configurator (buildorder.codeboxx.com) carry the Microsoft click ID; see
+// src/lib/crossDomain.js. Google's IDs go with gtag's linker, in google-ads.js and
+// google-analytics.js.
+const CARRY_MSCLKID = `(${carryMsclkid})();`;
 ---
 
 <script is:inline id="cookieyes" type="text/javascript" src={COOKIEYES_SRC}></script>
 <script is:inline set:html={CONSENT_MODES}></script>
 <script is:inline set:html={ENABLE_CONSENTED_TAGS}></script>
+<script is:inline set:html={CARRY_MSCLKID}></script>
 
 <script is:inline define:vars={{ GTM_ID }}>
   (function (w, d, s, l, i) {
