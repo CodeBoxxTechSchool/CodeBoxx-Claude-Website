@@ -1,0 +1,108 @@
+---
+// A landing page's "Standard Text" section (sectionText in Sanity), built like the homepage
+// Pipeline section (Platform in HomeIsland.jsx, styles in _pipeline.scss): a numbered pill, a big
+// title, a subtitle, then up to three cards joined by a numbered rail (picture, title, text, tags
+// under a line, a button), then the editor's optional text blocks (title, subtitle, formatted
+// text). Static: hovering a card lights its rail node with CSS only (_static-pages.scss, .lp-text).
+//
+// `index` is the pill's number, the section's place on the page (LandingSections.astro).
+import { pickLocale } from '../../lib/sanity';
+import { sanityPicture } from '../../lib/landingImage';
+import { portableTextToHtml } from '../../lib/portableText';
+import { ScriptTitle } from './shared';
+
+const { data, lang, index = 1 } = Astro.props;
+const t = (field) => pickLocale(field, lang).trim();
+// Formatted text: the French when there is some, else the English.
+const rich = (field) =>
+  portableTextToHtml((lang !== 'en' && field?.[lang]?.length ? field[lang] : field?.en) || []);
+// Other websites open in a new tab; this site's pages and sections don't.
+const external = (href) =>
+  /^https?:\/\//.test(href) && !/^https?:\/\/(www\.)?codeboxx\.(ai|com)(\/|$)/.test(href);
+const linkAttrs = (href) => (external(href) ? { target: '_blank', rel: 'noopener' } : {});
+
+const pill = t(data.pill);
+const title = t(data.title);
+const subtitle = t(data.subtitle);
+const boxes = (data.boxes || []).slice(0, 3).map((b) => ({
+  picture: sanityPicture(b.imageUrl, b.imageDimensions, b.image, [480, 720, 960, 1280]),
+  alt: (b.image?.alt || '').trim(),
+  title: t(b.title),
+  text: t(b.text),
+  tags: (b.tags || []).map(t).filter(Boolean),
+  label: t(b.buttonLabel),
+  href: (b.buttonLink || '').trim(),
+}));
+const blocks = (data.blocks || [])
+  .map((b) => ({ title: t(b.title), subtitle: t(b.subtitle), html: rich(b.body) }))
+  .filter((b) => b.title || b.subtitle || b.html);
+const num = (i) => String(i).padStart(2, '0');
+---
+
+<section class="sect pipe-sect lp-text" style={`--lp-boxes: ${Math.max(boxes.length, 1)};`}>
+  <div class="wrap pipe">
+    {(pill || title || subtitle) && (
+      <div class="pipe-head">
+        {pill && <ScriptTitle index={num(index)}>{pill}</ScriptTitle>}
+        {title && <h2 class="pipe-title">{title}</h2>}
+        {subtitle && <p class="lede lede-640">{subtitle}</p>}
+      </div>
+    )}
+    {boxes.length > 1 && (
+      <ol class="pipe-rail" aria-hidden="true">
+        {boxes.map((_, i) => (
+          <li>
+            <span class="pipe-node">{num(i + 1)}</span>
+          </li>
+        ))}
+      </ol>
+    )}
+    {boxes.length > 0 && (
+      <div class="pipe-grid">
+        {boxes.map((b, i) => (
+          <article class="pipe-card">
+            {b.picture && (
+              <div class="pipe-media">
+                <img
+                  src={b.picture.src}
+                  srcset={b.picture.srcset}
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  alt={b.alt}
+                  style={`object-position: ${b.picture.position};`}
+                  loading="lazy"
+                  decoding="async"
+                />
+                {boxes.length > 1 && <span class="pipe-media-index">{num(i + 1)}</span>}
+              </div>
+            )}
+            <div class="pipe-body">
+              {b.title && <h3 class="pipe-name">{b.title}</h3>}
+              {b.text && <p class="pbody">{b.text}</p>}
+              {b.tags.length > 0 && (
+                <ul class="pipe-links lp-text-tags">
+                  {b.tags.map((tag) => (
+                    <li>
+                      <span>{tag}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {b.label && b.href && (
+                <a class="btn btn-primary pipe-cta" href={b.href} {...linkAttrs(b.href)}>
+                  {b.label} <span aria-hidden="true">→</span>
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
+    )}
+    {blocks.map((b) => (
+      <div class="lp-text-block">
+        {b.title && <h3 class="lp-text-block-title">{b.title}</h3>}
+        {b.subtitle && <p class="lede lede-640">{b.subtitle}</p>}
+        {b.html && <div class="lp-html" set:html={b.html} />}
+      </div>
+    ))}
+  </div>
+</section>

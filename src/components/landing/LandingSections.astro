@@ -1,10 +1,12 @@
 ---
-// A landingPage document's `sections`, in the editor's order, each by its renderer. The hero and
-// HTML content sections are static Astro; the other sections are React: Platform and Crewkit render at build time only,
-// while WSJ (its button) and Stats (the count-up) hydrate when scrolled into view. The page's
-// first hero carries its <h1>.
+// A landingPage document's `sections`, in the editor's order, each by its renderer. The hero,
+// Standard Text and HTML content sections are static Astro; the other sections are React:
+// Platform and Crewkit render at build time only, while WSJ (its button) and Stats (the
+// count-up) hydrate when scrolled into view. The page's first hero carries its <h1>. A Standard
+// Text pill is numbered by the section's place on the page, heroes not counted ("01 — …").
 import LandingHero from './LandingHero.astro';
 import LandingHtml from './LandingHtml.astro';
+import LandingText from './LandingText.astro';
 import LandingPlatform from './LandingPlatform';
 import LandingWsjAd from './LandingWsjAd';
 import LandingCrewkitAd from './LandingCrewkitAd';
@@ -12,11 +14,14 @@ import LandingStats from './LandingStats';
 
 const { sections = [], lang } = Astro.props;
 const firstHero = sections.findIndex((s) => s._type === 'sectionHero');
+const number = (i) => sections.slice(0, i + 1).filter((s) => s._type !== 'sectionHero').length;
 ---
 
 {sections.map((s, i) =>
   s._type === 'sectionHero' ? (
     <LandingHero data={s} lang={lang} first={i === firstHero} />
+  ) : s._type === 'sectionText' ? (
+    <LandingText data={s} lang={lang} index={number(i)} />
   ) : s._type === 'sectionHtml' ? (
     <LandingHtml data={s} lang={lang} />
   ) : s._type === 'sectionPlatform' ? (

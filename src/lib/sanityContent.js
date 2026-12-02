@@ -225,7 +225,9 @@ function toLandingPage(entry) {
 const LANDING_PROJECTION =
   '[!(_id in path("drafts.**"))]{..., sections[]{..., _type == "sectionHero" => {' +
   '"imageUrl": image.asset->url, "imageDimensions": image.asset->metadata.dimensions, ' +
-  '"videoUrl": video.asset->url, "videoId": video.asset->_id, "videoMime": video.asset->mimeType}}}';
+  '"videoUrl": video.asset->url, "videoId": video.asset->_id, "videoMime": video.asset->mimeType}, ' +
+  '_type == "sectionText" => {boxes[]{..., "imageUrl": image.asset->url, ' +
+  '"imageDimensions": image.asset->metadata.dimensions}}}}';
 
 // All landingPage documents, for getStaticPaths in pages/lp/[slug].astro and
 // pages/fr/lp/[slug].astro — one real prebuilt page per document per language
