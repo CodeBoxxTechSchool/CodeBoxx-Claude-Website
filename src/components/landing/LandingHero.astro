@@ -9,10 +9,11 @@
 //
 // Background: the picture through Sanity's image CDN (resized per screen, WebP/AVIF, the editor's
 // crop and hotspot); the video's build-time web copy (src/lib/landingMedia.js), else the uploaded
-// file; with neither, the site's default hero clip. Phones and reduced-motion visitors get the picture, or the video's poster frame, never
-// the video (_components.scss hides .hero-video there).
+// file; with neither, the site's default hero clip. Phones and reduced-motion visitors get the
+// picture, or the video's poster frame, never the video (_components.scss hides .hero-video there).
 import { pickLocale } from '../../lib/sanity';
 import { optimizedVideo } from '../../lib/landingMedia';
+import { sanityPicture } from '../../lib/landingImage';
 
 const { data, lang, first = false } = Astro.props;
 const t = (field) => pickLocale(field, lang).trim();
@@ -35,30 +36,7 @@ const buttons = (data.buttons || [])
 const external = (href) =>
   /^https?:\/\//.test(href) && !/^https?:\/\/(www\.)?codeboxx\.(ai|com)(\/|$)/.test(href);
 
-// The picture: the editor's crop (rect, in source pixels), then widths for each screen.
-const img = data.imageUrl
-  ? (() => {
-      const { width: w, height: h } = data.imageDimensions || {};
-      const c = data.image?.crop;
-      const rect =
-        c && w && h
-          ? '&rect=' +
-            [
-              Math.round(c.left * w),
-              Math.round(c.top * h),
-              Math.round((1 - c.left - c.right) * w),
-              Math.round((1 - c.top - c.bottom) * h),
-            ].join(',')
-          : '';
-      const src = (width) => data.imageUrl + '?w=' + width + '&q=70&auto=format&fit=max' + rect;
-      const hs = data.image?.hotspot;
-      return {
-        src: src(1920),
-        srcset: [640, 960, 1280, 1920, 2560].map((x) => src(x) + ' ' + x + 'w').join(', '),
-        position: hs ? `${(hs.x * 100).toFixed(1)}% ${(hs.y * 100).toFixed(1)}%` : '50% 50%',
-      };
-    })()
-  : null;
+const img = sanityPicture(data.imageUrl, data.imageDimensions, data.image);
 
 const web = optimizedVideo(data.videoId);
 let video = web

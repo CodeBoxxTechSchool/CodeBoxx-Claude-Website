@@ -480,3 +480,94 @@
     box-shadow: none;
   }
 }
+
+// ---- Landing-page Standard Text (LandingText.astro): the homepage Pipeline (_pipeline.scss) for
+// one to three boxes with the editor's pictures, tags as plain chips, and text blocks below.
+// Hovering or tabbing into a box lights it and its rail node, in CSS (the homepage uses JS). ----
+.lp-text {
+  .pipe-rail,
+  .pipe-grid {
+    grid-template-columns: repeat(var(--lp-boxes), minmax(0, 1fr));
+  }
+  // From the first node's center to the last one's, for 2 or 3 columns 32px apart.
+  .pipe-rail::before {
+    left: calc((100% - (var(--lp-boxes) - 1) * 32px) / (2 * var(--lp-boxes)));
+    right: calc((100% - (var(--lp-boxes) - 1) * 32px) / (2 * var(--lp-boxes)));
+  }
+  .pipe-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .pipe-card:is(:hover, :focus-within) {
+    transform: translateY(-6px);
+    box-shadow:
+      inset 0 0 0 1px v.$blue-500,
+      0 32px 64px -32px rgba(0, 47, 67, 0.45);
+
+    .pipe-media img {
+      transform: scale(1.05);
+    }
+  }
+  @for $i from 1 through 3 {
+    &:has(.pipe-card:nth-child(#{$i}):is(:hover, :focus-within))
+      .pipe-rail
+      li:nth-child(#{$i})
+      .pipe-node {
+      background: v.$blue-500;
+      color: v.$neutral-0;
+      box-shadow: 0 0 0 8px rgba(67, 180, 240, 0.2);
+      transform: scale(1.08);
+    }
+  }
+}
+// Tags: the Pipeline's link chips, as plain labels.
+.lp-text-tags span {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: v.$radius-full;
+  background: rgba(67, 180, 240, 0.1);
+  font-size: v.$text-caption;
+  font-weight: v.$weight-semibold;
+  color: v.$navy-500;
+}
+.lp-text-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 64px;
+
+  .pipe-head + & {
+    margin-top: 0;
+  }
+}
+.lp-text-block-title {
+  margin: 0;
+  max-width: 24ch;
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: v.$weight-black;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: v.$navy-500;
+  text-wrap: balance;
+}
+@media (max-width: v.$breakpoint-md) {
+  .lp-text .pipe-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lp-text-block {
+    margin-top: 48px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-text .pipe-card,
+  .lp-text .pipe-media img {
+    transition: none;
+  }
+  .lp-text .pipe-card:is(:hover, :focus-within),
+  .lp-text .pipe-card:is(:hover, :focus-within) .pipe-media img {
+    transform: none;
+  }
+}
