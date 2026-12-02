@@ -350,6 +350,16 @@
   > * {
     margin: 0;
   }
+  // Pasted wrappers (<div>, <section>…) space their content like the section does.
+  :is(div, section, article, aside, header, footer):not(.post-table-wrap, .lp-html-video) {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    > * {
+      margin: 0;
+    }
+  }
   .h2:not(:first-child),
   .ptitle:not(:first-child) {
     margin-top: 16px;
@@ -440,7 +450,14 @@
 }
 
 // Dark theme (the homepage CodeBlog band, .sect-steel): light text on steel blue.
+// Pasted eyebrows and pills, as the site's pill (cleanHtml); the flex gap spaces them.
+.lp-html .script-title {
+  margin: 0;
+}
 .lp-html-dark .lp-html {
+  .script-title {
+    color: v.$neutral-0;
+  }
   color: rgba(255, 255, 255, 0.88);
 
   .h2,

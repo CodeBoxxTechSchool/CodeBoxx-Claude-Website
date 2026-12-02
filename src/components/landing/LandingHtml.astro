@@ -3,13 +3,15 @@
 // to the site's design by cleanHtml() (src/lib/htmlContent.js), on one of three themes from the
 // homepage: dark (the CodeBlog band), light (the Pipeline band's glow), mid (the About us band,
 // the plain page background). The French page shows the English HTML when the French is empty.
+// Pasted eyebrows and pills become the site's pill, the first one numbered `index`
+// (LandingSections.astro); white on the dark theme, like the CodeBlog band's.
 import { pickLocale } from '../../lib/sanity';
 import { cleanHtml } from '../../lib/htmlContent';
 
-const { data, lang } = Astro.props;
+const { data, lang, index = 1 } = Astro.props;
 const THEMES = { dark: 'sect-steel lp-html-dark', light: 'pipe-sect', mid: '' };
 const theme = THEMES[data.theme] ?? THEMES.light;
-const html = cleanHtml(pickLocale(data.html, lang));
+const html = cleanHtml(pickLocale(data.html, lang), { index: String(index).padStart(2, '0') });
 ---
 
 {html && (

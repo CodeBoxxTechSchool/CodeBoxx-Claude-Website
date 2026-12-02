@@ -116,3 +116,24 @@ test('a whole pasted page keeps only its body content', () => {
     '<p class="pbody">Body</p>'
   );
 });
+
+test("pasted eyebrows and pills become the site's pill, the first one numbered", () => {
+  const pillHtml = (n, label) =>
+    '<p class="script-title"><span class="script-title-index">' +
+    (n ? `<span>${n}</span><span>&mdash;</span>` : '') +
+    `<span class="script-title-label">${label}</span></span></p>`;
+  assert.equal(
+    cleanHtml('<p class="eyebrow eyebrow-brand">Banana</p><h1 class="band-title">T</h1>', {
+      index: '02',
+    }),
+    pillHtml('02', 'Banana') + '<h2 class="h2">T</h2>'
+  );
+  assert.equal(
+    cleanHtml('<span class="pill">A</span><div class="badge">B <b>b</b></div>', { index: '01' }),
+    pillHtml('01', 'A') + pillHtml('', 'B <b>b</b>')
+  );
+  assert.equal(cleanHtml('<p class="eyebrow">E</p>'), pillHtml('', 'E'));
+  assert.equal(cleanHtml('<p class="tag-cloud">x</p>'), '<p class="pbody">x</p>');
+  // An empty eyebrow is no pill.
+  assert.equal(cleanHtml('<p class="eyebrow"></p>ok'), '<p class="pbody"></p>ok');
+});

@@ -8,6 +8,10 @@
 //   Vimeo players), with the site's classes added (CLASSES); h1 becomes h2 (the page's hero has
 //   the h1).
 // - Unwrapped (the content stays, the tag goes): every other tag, e.g. <span>, <font>, <center>.
+// - Pills: an element whose class names it an eyebrow, pill, badge, kicker or overline (e.g.
+//   <p class="eyebrow">, pasted from one of the site's own pages) becomes the site's pill,
+//   "01 — LABEL" (ScriptTitle in landing/shared.jsx). The first one carries the section's number
+//   (`index`), the next ones their label only.
 // - Text: a stray < or > is escaped, so no text can turn into a tag in the browser.
 // - Attributes: only the ones in ATTRS survive, never class or style. Links keep http(s), mailto,
 //   tel, site paths and #anchors; pictures only https; an id stays (for #anchor links) when it is
@@ -54,6 +58,8 @@ const CLASSES = {
   table: 'post-table',
 };
 
+const PILL_CLASS = /(^|\s)(eyebrow|pill|badge|kicker|overline|script-title)(\s|-|$)/i;
+
 const SAFE_HREF = /^(https?:\/\/|mailto:|tel:|\/(?!\/)|#)/i;
 const VIDEO_PLAYER =
   /^https:\/\/(www\.youtube(-nocookie)?\.com\/embed\/|player\.vimeo\.com\/video\/)/;
@@ -78,8 +84,29 @@ function cleanAttributes(name, attributes) {
   return out;
 }
 
+const el = (name, cls, children) => ({
+  type: ELEMENT_NODE,
+  name,
+  attributes: cls ? { class: cls } : {},
+  children,
+});
+const text = (value) => ({ type: TEXT_NODE, value });
+
+const hasText = (nodes) =>
+  nodes.some((n) => (n.type === TEXT_NODE ? n.value.trim() : hasText(n.children || [])));
+
+// The site's pill around `children`, numbered when `index` is given.
+function pill(children, index) {
+  const label = el('span', 'script-title-label', children);
+  const parts = index
+    ? [el('span', '', [text(index)]), el('span', '', [text('&mdash;')]), label]
+    : [label];
+  return el('p', 'script-title', [el('span', 'script-title-index', parts)]);
+}
+
 // Returns the cleaned children of `node` as a list (an unwrapped tag contributes its children).
-function cleanChildren(node) {
+// `state.index` is the number for the next pill, used once.
+function cleanChildren(node, state) {
   const out = [];
   for (const child of node.children || []) {
     if (child.type === TEXT_NODE) {
@@ -92,7 +119,12 @@ function cleanChildren(node) {
     let name = child.name.toLowerCase();
     if (DROP.has(name)) continue;
     if (name === 'h1') name = 'h2';
-    const children = cleanChildren(child);
+    const children = cleanChildren(child, state);
+    if (PILL_CLASS.test(child.attributes?.class || '') && hasText(children)) {
+      out.push(pill(children, state.index));
+      state.index = '';
+      continue;
+    }
     if (!KEEP.has(name)) {
       out.push(...children);
       continue;
@@ -118,11 +150,11 @@ function cleanChildren(node) {
       attributes.allow = 'fullscreen; picture-in-picture';
       attributes.title ||= 'Video';
     }
-    let el = { type: ELEMENT_NODE, name, attributes, children };
+    let node = { type: ELEMENT_NODE, name, attributes, children };
     // Wide content scrolls on its own instead of widening the page.
-    if (name === 'table') el = wrap('post-table-wrap', el);
-    if (name === 'iframe') el = wrap('lp-html-video', el);
-    out.push(el);
+    if (name === 'table') node = wrap('post-table-wrap', node);
+    if (name === 'iframe') node = wrap('lp-html-video', node);
+    out.push(node);
   }
   return out;
 }
@@ -134,9 +166,10 @@ const wrap = (cls, child) => ({
   children: [child],
 });
 
-export function cleanHtml(input) {
+// `index`: the section's number, shown in its first pill ("01"); none by default.
+export function cleanHtml(input, { index = '' } = {}) {
   if (!input || !String(input).trim()) return '';
   const doc = parse(String(input));
-  const children = cleanChildren(doc);
+  const children = cleanChildren(doc, { index });
   return renderSync({ ...doc, children }).trim();
 }
