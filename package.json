@@ -27,6 +27,7 @@
     "astro": "^7.3.3",
     "prettier": "^3.9.6",
     "prettier-plugin-astro": "^1.0.0",
-    "sass": "^1.79.3"
+    "sass": "^1.79.3",
+    "ultrahtml": "1.7.0"
   }
 }

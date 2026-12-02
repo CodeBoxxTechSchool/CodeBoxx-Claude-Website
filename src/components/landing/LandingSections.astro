@@ -1,9 +1,10 @@
 ---
-// A landingPage document's `sections`, in the editor's order, each by its renderer. The hero is
-// static Astro; the other sections are React: Platform and Crewkit render at build time only,
+// A landingPage document's `sections`, in the editor's order, each by its renderer. The hero and
+// HTML content sections are static Astro; the other sections are React: Platform and Crewkit render at build time only,
 // while WSJ (its button) and Stats (the count-up) hydrate when scrolled into view. The page's
 // first hero carries its <h1>.
 import LandingHero from './LandingHero.astro';
+import LandingHtml from './LandingHtml.astro';
 import LandingPlatform from './LandingPlatform';
 import LandingWsjAd from './LandingWsjAd';
 import LandingCrewkitAd from './LandingCrewkitAd';
@@ -16,6 +17,8 @@ const firstHero = sections.findIndex((s) => s._type === 'sectionHero');
 {sections.map((s, i) =>
   s._type === 'sectionHero' ? (
     <LandingHero data={s} lang={lang} first={i === firstHero} />
+  ) : s._type === 'sectionHtml' ? (
+    <LandingHtml data={s} lang={lang} />
   ) : s._type === 'sectionPlatform' ? (
     <LandingPlatform data={s} lang={lang} />
   ) : s._type === 'sectionWsjAd' ? (

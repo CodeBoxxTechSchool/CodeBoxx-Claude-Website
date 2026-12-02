@@ -333,3 +333,150 @@
 .lp-hero > .wrap {
   width: 100%;
 }
+
+// ---- Landing-page HTML content (LandingHtml.astro). cleanHtml() (src/lib/htmlContent.js) puts
+// the site's classes on headings, paragraphs, lists, quotes and tables; these rules cover the
+// rest, and the dark theme's colors. ----
+.lp-html {
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: v.$text-body;
+  line-height: v.$leading-body;
+  color: v.$color-text-secondary;
+  overflow-wrap: anywhere;
+
+  > * {
+    margin: 0;
+  }
+  .h2:not(:first-child),
+  .ptitle:not(:first-child) {
+    margin-top: 16px;
+  }
+  .ptitle {
+    color: v.$ui-slate-900;
+  }
+  h4,
+  h5,
+  h6 {
+    margin: 8px 0 0;
+    font-size: v.$text-body;
+    font-weight: v.$weight-bold;
+    color: v.$ui-slate-900;
+  }
+  li > .post-list {
+    margin-top: 8px;
+  }
+  a {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: v.$radius-lg;
+  }
+  figure {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  figcaption {
+    font-size: v.$text-caption;
+    color: v.$color-text-tertiary;
+  }
+  hr {
+    width: 100%;
+    border: 0;
+    border-top: 1px solid v.$ui-slate-200;
+    opacity: 1;
+  }
+  pre,
+  code,
+  kbd {
+    font-size: 0.9em;
+  }
+  pre {
+    padding: 16px;
+    border-radius: v.$radius-lg;
+    background: v.$neutral-100;
+    overflow-x: auto;
+  }
+  dt {
+    font-weight: v.$weight-semibold;
+    color: v.$ui-slate-900;
+  }
+  dd {
+    margin: 0 0 8px;
+  }
+  details {
+    border-radius: v.$radius-lg;
+    background: v.$neutral-0;
+    box-shadow: inset 0 0 0 1px v.$ui-slate-200;
+    padding: 16px 20px;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: v.$weight-semibold;
+    color: v.$ui-slate-900;
+  }
+}
+.lp-html-video {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: v.$radius-lg;
+  overflow: hidden;
+  background: v.$ui-slate-900;
+
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+
+// Dark theme (the homepage CodeBlog band, .sect-steel): light text on steel blue.
+.lp-html-dark .lp-html {
+  color: rgba(255, 255, 255, 0.88);
+
+  .h2,
+  .ptitle,
+  h4,
+  h5,
+  h6,
+  dt,
+  summary,
+  .post-blockquote {
+    color: v.$neutral-0;
+  }
+  .pbody,
+  .post-list,
+  .post-table,
+  figcaption {
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .post-table th,
+  .post-table td {
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+  .post-table thead th {
+    background: rgba(255, 255, 255, 0.1);
+    color: v.$neutral-0;
+  }
+  a,
+  a:hover {
+    color: v.$neutral-0;
+  }
+  hr {
+    border-top-color: rgba(255, 255, 255, 0.25);
+  }
+  pre,
+  details {
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: none;
+  }
+}
