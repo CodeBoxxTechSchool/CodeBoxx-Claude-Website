@@ -10,6 +10,8 @@ import HeroVideo from './HeroVideo.astro';
 import FaqAccordion from './FaqAccordion.astro';
 import AcademyApply from './AcademyApply';
 import CodiChat from './CodiChat';
+// The homepage's numbered outline pill ("01 — Placement"), rendered at build time: no JS.
+import { ScriptTitle } from './landing/shared';
 import { fetchGraduateTestimonials, fetchTeam, sanityImageUrl } from '../lib/sanityContent';
 import { faqSchema } from '../lib/faqSchema';
 import { courseSchemas } from '../lib/schemaOrg';
@@ -83,7 +85,12 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
     <HeroVideo />
     <div class="wrap d-flex flex-column gap-4 align-items-start">
       <span class="pill">{a.pill}</span>
-      <h1 class="band-title">{a.title}</h1>
+      <h1 class="band-title academy-hero-title">
+        {a.headline.before}
+        <span class="text-brand">{a.headline.highlight}</span>
+        {a.headline.after}
+      </h1>
+      <p class="academy-hero-lede">{a.title}</p>
       <div class="d-flex gap-3 flex-wrap">
         <a class="btn btn-primary" href="#apply">
           {a.applyCta}
@@ -97,10 +104,10 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
   </section>
 
   {/* 2. The hero fact, with its source. */}
-  <section class="sect">
+  <section class="sect pipe-sect">
     <div class="wrap d-flex flex-column gap-3">
-      <p class="eyebrow">{a.proof.eyebrow}</p>
-      <h2 class="h2">{a.proof.fact}</h2>
+      <ScriptTitle index="01">{a.proof.eyebrow}</ScriptTitle>
+      <h2 class="academy-fact">{a.proof.fact}</h2>
       <p class="pbody">
         <a class="link-tag" href={a.proof.sourceHref} target="_blank" rel="noopener">
           {a.proof.sourceLabel}
@@ -112,7 +119,7 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
   {/* 3. Who runs it. */}
   <section class="sect sect-alt">
     <div class="wrap d-flex flex-column gap-4">
-      <p class="eyebrow">{a.director.eyebrow}</p>
+      <ScriptTitle index="02">{a.director.eyebrow}</ScriptTitle>
       <div class="person academy-director">
         {directorPhoto && (
           <div class="person-photo person-photo-gray">
@@ -137,10 +144,12 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
 
   {/* 4. The offer. */}
   <section class="sect sect-navy">
-    <div class="wrap band-dark-left">
-      <p class="eyebrow eyebrow-brand">{a.offer.eyebrow}</p>
-      <h2 class="h2 h2-inverse">{a.offer.title}</h2>
-      <p class="band-body">{a.offer.contrast}</p>
+    <div class="wrap d-flex flex-column gap-3">
+      <ScriptTitle index="03" dark>
+        {a.offer.eyebrow}
+      </ScriptTitle>
+      <h2 class="h2 h2-inverse academy-offer-title">{a.offer.title}</h2>
+      <p class="lede lede-640 lede-inverse">{a.offer.contrast}</p>
     </div>
   </section>
 
@@ -148,7 +157,7 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
   <section id="programs" class="sect">
     <div class="wrap d-flex flex-column gap-5">
       <div class="d-flex flex-column gap-3">
-        <p class="eyebrow">{a.programs.eyebrow}</p>
+        <ScriptTitle index="04">{a.programs.eyebrow}</ScriptTitle>
         <h2 class="h2">{a.programs.title}</h2>
       </div>
       <div id="dates" class="grid2">
@@ -217,7 +226,7 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
 
   <section id="apply" class="sect sect-contact">
     <div class="wrap d-flex flex-column gap-4 align-items-start">
-      <p class="eyebrow">{a.apply.eyebrow}</p>
+      <ScriptTitle index="05">{a.apply.eyebrow}</ScriptTitle>
       <h2 class="h2">{a.apply.title}</h2>
       <p class="lede lede-640">{a.apply.body}</p>
       <AcademyApply
@@ -240,7 +249,7 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
   <section id="stories" class="sect sect-alt">
     <div class="wrap d-flex flex-column gap-5">
       <div class="d-flex flex-column gap-3">
-        <p class="eyebrow">{a.stories.eyebrow}</p>
+        <ScriptTitle index="06">{a.stories.eyebrow}</ScriptTitle>
         <h2 class="h2">{a.stories.title}</h2>
       </div>
       <div class="grid3">
@@ -282,7 +291,7 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
   <section id="employers" class="sect">
     <div class="wrap d-flex flex-column gap-5">
       <div class="d-flex flex-column gap-3">
-        <p class="eyebrow">{a.employers.eyebrow}</p>
+        <ScriptTitle index="07">{a.employers.eyebrow}</ScriptTitle>
         <h2 class="h2">{a.employers.title}</h2>
       </div>
       <div class="grid4 employers-grid">
@@ -301,7 +310,7 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
   <section id="faq" class="sect sect-alt">
     <div class="wrap d-flex flex-column gap-5">
       <div class="d-flex flex-column gap-3">
-        <p class="eyebrow">{a.faq.eyebrow}</p>
+        <ScriptTitle index="08">{a.faq.eyebrow}</ScriptTitle>
         <h2 class="h2">{a.faq.title}</h2>
       </div>
       <FaqAccordion items={a.faq.items} lang={lang} />
@@ -311,7 +320,7 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
   <section id="funding" class="sect">
     <div class="wrap d-flex flex-column gap-5">
       <div class="d-flex flex-column gap-3">
-        <p class="eyebrow">{a.funding.eyebrow}</p>
+        <ScriptTitle index="09">{a.funding.eyebrow}</ScriptTitle>
         <h2 class="h2">{a.funding.title}</h2>
       </div>
       <div class="grid2">

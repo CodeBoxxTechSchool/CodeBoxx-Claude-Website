@@ -11,6 +11,11 @@ export default {
       'Bootcamp en IA agréé à St. Petersburg (Floride), sur place, en ligne ou hybride. Plus de 340 diplômés placés en techno. Full-stack en 16 semaines ou volet IA.',
   },
   pill: 'CodeBoxx Académie · Bootcamp en IA',
+  headline: {
+    before: 'Bâtissez votre carrière en techno. Devenez ',
+    highlight: 'Technologue en IA',
+    after: '.',
+  },
   title:
     'Une école agréée qui enseigne l’IA et la technologie au service des affaires. Plus de 340 diplômés, forts d’une nouvelle forme d’intelligence, déjà placés dans des emplois en technologie.',
   applyCta: 'Postuler',
