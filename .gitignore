@@ -4,6 +4,10 @@ dist/
 .env
 public/sitemap.xml
 .astro/
+# Landing-page hero videos compressed at build time (src/lib/landingMedia.js): the cache and the
+# copies the build publishes.
+.cache/
+public/lp-media/
 # Personal Claude Code settings (local permission rules).
 .claude/settings.local.json
 # Lead exports and the generated leads DB (personal data): never commit, never

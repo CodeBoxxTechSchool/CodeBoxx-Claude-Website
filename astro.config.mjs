@@ -6,6 +6,7 @@ import { fetchPostIndex, makeSerialize, makeFilter } from './src/lib/sitemap.js'
 import { frTypographyPlugin } from './src/lib/frTypography.js';
 import { stripNulBytes } from './src/lib/stripNul.js';
 import { SITE_REDIRECTS } from './src/lib/siteRedirects.js';
+import { prepareLandingMedia } from './src/lib/landingMedia.js';
 
 // Blog post dates for the sitemap's <lastmod>, and which posts are translated (their French page
 // is listed and paired with hreflang; see src/lib/sitemap.js). Same
@@ -16,6 +17,17 @@ const { dates: postDates, translated } = await fetchPostIndex({
   dataset: env.VITE_SANITY_DATASET || 'production',
   apiVersion: env.VITE_SANITY_API_VERSION || '2024-01-01',
 });
+
+// The landing pages' hero videos, compressed for the web into public/lp-media/ before the build
+// (src/lib/landingMedia.js). Builds only: `astro dev` uses the uploaded files.
+if (process.argv.includes('build')) {
+  await prepareLandingMedia({
+    projectId: env.VITE_SANITY_PROJECT_ID,
+    dataset: env.VITE_SANITY_DATASET || 'production',
+    apiVersion: env.VITE_SANITY_API_VERSION || '2024-01-01',
+    token: env.VITE_SANITY_TOKEN,
+  });
+}
 
 // Static output: every route is prerendered to plain files in dist/. No
 // adapter/server needed, so the rsync-dist-to-nginx deploy pipeline

@@ -1,0 +1,124 @@
+---
+// A landing page's hero (sectionHero in Sanity), built like the /academy hero: pill, a big title
+// with one part in brand blue, a subtitle, up to two buttons, on a background picture and/or
+// video under a navy tint. Static: no JS beyond DeferredVideos.astro, which starts the video.
+//
+// The title's blue part is the `highlight` the editor retyped, found in the title as typed.
+// Heroes saved before the `title` field have it in three parts (titleBefore, titleHighlight,
+// titleAfter): those still render.
+//
+// Background: the picture through Sanity's image CDN (resized per screen, WebP/AVIF, the editor's
+// crop and hotspot); the video's build-time web copy (src/lib/landingMedia.js), else the uploaded
+// file. Phones and reduced-motion visitors get the picture, or the video's poster frame, never
+// the video (_components.scss hides .hero-video there).
+import { pickLocale } from '../../lib/sanity';
+import { optimizedVideo } from '../../lib/landingMedia';
+
+const { data, lang, first = false } = Astro.props;
+const t = (field) => pickLocale(field, lang).trim();
+
+const title = data.title
+  ? t(data.title)
+  : t(data.titleBefore) + t(data.titleHighlight) + t(data.titleAfter);
+const highlight = data.title ? t(data.highlight) : t(data.titleHighlight);
+const at = highlight ? title.indexOf(highlight) : -1;
+const [before, blue, after] =
+  at >= 0 ? [title.slice(0, at), highlight, title.slice(at + highlight.length)] : [title, '', ''];
+
+const subtitle = t(data.subtitle);
+const pill = t(data.pill);
+const buttons = (data.buttons || [])
+  .slice(0, 2)
+  .map((b) => ({ label: t(b.label), href: (b.href || '').trim() }))
+  .filter((b) => b.label && b.href);
+// Other websites open in a new tab; this site's pages and sections don't.
+const external = (href) =>
+  /^https?:\/\//.test(href) && !/^https?:\/\/(www\.)?codeboxx\.(ai|com)(\/|$)/.test(href);
+
+// The picture: the editor's crop (rect, in source pixels), then widths for each screen.
+const img = data.imageUrl
+  ? (() => {
+      const { width: w, height: h } = data.imageDimensions || {};
+      const c = data.image?.crop;
+      const rect =
+        c && w && h
+          ? '&rect=' +
+            [
+              Math.round(c.left * w),
+              Math.round(c.top * h),
+              Math.round((1 - c.left - c.right) * w),
+              Math.round((1 - c.top - c.bottom) * h),
+            ].join(',')
+          : '';
+      const src = (width) => data.imageUrl + '?w=' + width + '&q=70&auto=format&fit=max' + rect;
+      const hs = data.image?.hotspot;
+      return {
+        src: src(1920),
+        srcset: [640, 960, 1280, 1920, 2560].map((x) => src(x) + ' ' + x + 'w').join(', '),
+        position: hs ? `${(hs.x * 100).toFixed(1)}% ${(hs.y * 100).toFixed(1)}%` : '50% 50%',
+      };
+    })()
+  : null;
+
+const web = optimizedVideo(data.videoId);
+const video = web
+  ? { src: web.mp4, type: 'video/mp4', poster: img ? img.src : web.poster }
+  : data.videoUrl
+    ? { src: data.videoUrl, type: data.videoMime || 'video/mp4', poster: img?.src }
+    : null;
+// Without a picture, the video's poster frame stands in for it on phones.
+const still = img || (web ? { src: web.poster, srcset: undefined, position: '50% 50%' } : null);
+const Heading = first ? 'h1' : 'h2';
+---
+
+<section class="band-dark lp-hero">
+  {still && (
+    <img
+      class="lp-hero-media"
+      src={still.src}
+      srcset={still.srcset}
+      sizes="100vw"
+      alt=""
+      style={`object-position: ${still.position};`}
+      loading={first ? 'eager' : 'lazy'}
+      fetchpriority={first ? 'high' : undefined}
+      decoding="async"
+    />
+  )}
+  {video && (
+    <video
+      class="hero-video"
+      muted
+      loop
+      playsinline
+      preload="none"
+      poster={video.poster}
+      aria-hidden="true"
+    >
+      <source src={video.src} type={video.type} />
+    </video>
+  )}
+  {(still || video) && <div class="lp-hero-scrim" aria-hidden="true" />}
+  <div class="wrap d-flex flex-column gap-4 align-items-start">
+    {pill && <span class="pill">{pill}</span>}
+    <Heading class="band-title page-hero-title">
+      {before}
+      {blue && <span class="text-brand">{blue}</span>}
+      {after}
+    </Heading>
+    {subtitle && <p class="page-hero-lede">{subtitle}</p>}
+    {buttons.length > 0 && (
+      <div class="d-flex gap-3 flex-wrap">
+        {buttons.map((b, i) => (
+          <a
+            class={i === 0 ? 'btn btn-primary' : 'btn btn-outline-light'}
+            href={b.href}
+            {...(external(b.href) ? { target: '_blank', rel: 'noopener' } : {})}
+          >
+            {b.label}
+          </a>
+        ))}
+      </div>
+    )}
+  </div>
+</section>

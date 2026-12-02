@@ -83,6 +83,19 @@ jobs:
           target="${{ secrets.DROPLET_USER }}@${{ secrets.DROPLET_HOST }}"
           ssh "$target" 'curl -fsS --max-time 15 http://127.0.0.1:8787/api/cohorts' > "$RUNNER_TEMP/cohorts.json"
 
+      # The landing pages' hero videos are compressed with ffmpeg during the build
+      # (src/lib/landingMedia.js). Each video is converted once: .cache/lp-media/ carries the
+      # copies from run to run (a new cache entry each run, restored from the latest).
+      - name: Install ffmpeg
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+
+      - name: Restore the hero video cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/lp-media
+          key: lp-media-${{ github.run_id }}
+          restore-keys: lp-media-
+
       # Fails without valid start dates, before dist/ is deployed.
       - name: Build
         run: npm run build

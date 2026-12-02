@@ -5,13 +5,15 @@
 // twin (keyed off `slugFr`, not the same param value, since editors can set
 // each language's slug independently).
 import Layout from '../../layouts/Layout.astro';
-import LandingSections from '../../components/landing/LandingSections';
+import LandingSections from '../../components/landing/LandingSections.astro';
 import { fetchLandingPages } from '../../lib/sanityContent';
 import common from '../../locales/en/common';
 
 export async function getStaticPaths() {
   const pages = await fetchLandingPages();
-  return pages.filter((p) => p.slug).map((page) => ({ params: { slug: page.slug }, props: { page } }));
+  return pages
+    .filter((p) => p.slug)
+    .map((page) => ({ params: { slug: page.slug }, props: { page } }));
 }
 
 const { page } = Astro.props;
@@ -26,5 +28,5 @@ const langHref = page.slugFr ? '/fr/lp/' + page.slugFr + '/' : '/fr/';
   hideFooter={!page.showFooter}
   langHref={langHref}
 >
-  <LandingSections client:load sections={page.sections} lang="en" />
+  <LandingSections sections={page.sections} lang="en" />
 </Layout>
