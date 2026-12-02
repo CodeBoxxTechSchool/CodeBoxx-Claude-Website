@@ -3,7 +3,7 @@
 // Standard Text and HTML content sections are static Astro; the other sections are React:
 // Platform and Crewkit render at build time only, while WSJ (its button) and Stats (the
 // count-up) hydrate when scrolled into view. The page's first hero carries its <h1>. A Standard
-// Text pill is numbered by the section's place on the page, heroes not counted ("01 — …").
+// Text or HTML content pill is numbered by the section's place on the page, heroes not counted ("01 — …").
 import LandingHero from './LandingHero.astro';
 import LandingHtml from './LandingHtml.astro';
 import LandingText from './LandingText.astro';
@@ -23,7 +23,7 @@ const number = (i) => sections.slice(0, i + 1).filter((s) => s._type !== 'sectio
   ) : s._type === 'sectionText' ? (
     <LandingText data={s} lang={lang} index={number(i)} />
   ) : s._type === 'sectionHtml' ? (
-    <LandingHtml data={s} lang={lang} />
+    <LandingHtml data={s} lang={lang} index={number(i)} />
   ) : s._type === 'sectionPlatform' ? (
     <LandingPlatform data={s} lang={lang} />
   ) : s._type === 'sectionWsjAd' ? (
