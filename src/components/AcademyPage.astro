@@ -85,7 +85,12 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
     <HeroVideo />
     <div class="wrap d-flex flex-column gap-4 align-items-start">
       <span class="pill">{a.pill}</span>
-      <h1 class="band-title academy-hero-title">{a.title}</h1>
+      <h1 class="band-title academy-hero-title">
+        {a.headline.before}
+        <span class="text-brand">{a.headline.highlight}</span>
+        {a.headline.after}
+      </h1>
+      <p class="academy-hero-lede">{a.title}</p>
       <div class="d-flex gap-3 flex-wrap">
         <a class="btn btn-primary" href="#apply">
           {a.applyCta}

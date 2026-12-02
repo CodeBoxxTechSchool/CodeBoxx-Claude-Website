@@ -270,10 +270,26 @@
   color: v.$ui-slate-900;
 }
 
-// ---- /academy hero: the title is a whole sentence, so it scales down on phones ----
+// ---- /academy hero: a short headline at the homepage hero's size, the school's one
+// sentence under it ----
 .academy-hero-title {
-  font-size: clamp(32px, 4.4vw, 48px);
-  max-width: 24ch;
+  font-size: clamp(40px, 5.6vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  max-width: 16ch;
+
+  // "AI-native" broke at its hyphen on phones.
+  .text-brand {
+    white-space: nowrap;
+  }
+}
+.academy-hero-lede {
+  margin: 0;
+  max-width: 640px;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.88);
+  text-wrap: pretty;
 }
 
 // ---- /academy section 01: the placement fact, in the homepage's display type
