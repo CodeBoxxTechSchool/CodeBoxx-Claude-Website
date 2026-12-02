@@ -12,9 +12,9 @@ export default {
   },
   pill: 'CodeBoxx Académie · Bootcamp en IA',
   headline: {
-    before: 'Devenez ',
-    highlight: 'natif en IA',
-    after: '. Bâtissez votre carrière en techno.',
+    before: 'Bâtissez votre carrière en techno. Devenez ',
+    highlight: 'Technologue IA',
+    after: '.',
   },
   title:
     'Une école agréée qui enseigne l’IA et la technologie au service des affaires. Plus de 340 diplômés, forts d’une nouvelle forme d’intelligence, déjà placés dans des emplois en technologie.',
