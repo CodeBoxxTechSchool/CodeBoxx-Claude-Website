@@ -13,7 +13,7 @@ export default {
   pill: 'CodeBoxx Académie · Bootcamp en IA',
   headline: {
     before: 'Bâtissez votre carrière en techno. Devenez ',
-    highlight: 'Technologue IA',
+    highlight: 'Technologue en IA',
     after: '.',
   },
   title:
