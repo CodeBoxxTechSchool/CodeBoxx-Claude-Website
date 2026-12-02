@@ -219,6 +219,12 @@ function toLandingPage(entry) {
   };
 }
 
+// The hero's picture and video, resolved to their CDN URLs (LandingHero.astro).
+const LANDING_PROJECTION =
+  '[!(_id in path("drafts.**"))]{..., sections[]{..., _type == "sectionHero" => {' +
+  '"imageUrl": image.asset->url, "imageDimensions": image.asset->metadata.dimensions, ' +
+  '"videoUrl": video.asset->url, "videoId": video.asset->_id, "videoMime": video.asset->mimeType}}}';
+
 // All landingPage documents, for getStaticPaths in pages/lp/[slug].astro and
 // pages/fr/lp/[slug].astro — one real prebuilt page per document per language
 // it has a slug for. No seed fallback: this is fully custom per-document
@@ -226,7 +232,7 @@ function toLandingPage(entry) {
 export async function fetchLandingPages() {
   if (!PROJECT_ID) return [];
   try {
-    const rows = await fetchCollection('landingPage', '{...}');
+    const rows = await fetchCollection('landingPage', LANDING_PROJECTION);
     return (rows || []).map(toLandingPage);
   } catch (err) {
     console.warn('[sanity]', err.message);

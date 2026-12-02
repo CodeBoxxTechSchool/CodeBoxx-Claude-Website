@@ -3,7 +3,7 @@
 // rationale. Keyed off each landingPage document's `slugFr`, independent of
 // its EN `slug`.
 import Layout from '../../../layouts/Layout.astro';
-import LandingSections from '../../../components/landing/LandingSections';
+import LandingSections from '../../../components/landing/LandingSections.astro';
 import { fetchLandingPages } from '../../../lib/sanityContent';
 import common from '../../../locales/fr/common';
 
@@ -26,5 +26,5 @@ const langHref = page.slug ? '/lp/' + page.slug + '/' : '/';
   hideFooter={!page.showFooter}
   langHref={langHref}
 >
-  <LandingSections client:load sections={page.sections} lang="fr" />
+  <LandingSections sections={page.sections} lang="fr" />
 </Layout>

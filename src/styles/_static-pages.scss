@@ -270,9 +270,9 @@
   color: v.$ui-slate-900;
 }
 
-// ---- /academy hero: a short headline at the homepage hero's size, the school's one
-// sentence under it ----
-.academy-hero-title {
+// ---- Page heroes (/academy, landing pages' LandingHero.astro): a short headline at the
+// homepage hero's size, a sentence under it ----
+.page-hero-title {
   font-size: clamp(40px, 5.6vw, 72px);
   line-height: 1.04;
   letter-spacing: -0.02em;
@@ -283,7 +283,7 @@
     white-space: nowrap;
   }
 }
-.academy-hero-lede {
+.page-hero-lede {
   margin: 0;
   max-width: 640px;
   font-size: clamp(18px, 1.6vw, 22px);
@@ -307,4 +307,29 @@
 .academy-offer-title {
   max-width: 32ch;
   text-wrap: balance;
+}
+
+// ---- Landing-page hero (LandingHero.astro): the editor's picture under the video, and a navy
+// tint over both that stays on phones (where .hero-video-scrim is hidden with the video) ----
+.lp-hero {
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+}
+.lp-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lp-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: rgba(0, 47, 67, 0.6);
+}
+.lp-hero > .wrap {
+  width: 100%;
 }
