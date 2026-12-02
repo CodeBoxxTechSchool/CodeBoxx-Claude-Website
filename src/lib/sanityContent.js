@@ -211,6 +211,8 @@ export async function fetchClientTestimonials() {
 function toLandingPage(entry) {
   return {
     title: entry.title,
+    // The page's <title> per language; pages saved before it have only `title`.
+    pageTitle: entry.pageTitle || null,
     slug: entry.slug?.current || '',
     slugFr: entry.slugFr?.current || '',
     showTopBar: entry.showTopBar !== false,

@@ -4,6 +4,7 @@
 // its EN `slug`.
 import Layout from '../../../layouts/Layout.astro';
 import LandingSections from '../../../components/landing/LandingSections.astro';
+import { pickLocale } from '../../../lib/sanity';
 import { fetchLandingPages } from '../../../lib/sanityContent';
 import common from '../../../locales/fr/common';
 
@@ -20,7 +21,7 @@ const langHref = page.slug ? '/lp/' + page.slug + '/' : '/';
 
 <Layout
   lang="fr"
-  title={page.title}
+  title={pickLocale(page.pageTitle, 'fr') || page.title}
   strings={common}
   hideTopBar={!page.showTopBar}
   hideFooter={!page.showFooter}
