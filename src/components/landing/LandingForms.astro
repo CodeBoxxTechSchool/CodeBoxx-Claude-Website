@@ -1,0 +1,56 @@
+---
+// A landing page's Forms section (sectionForms in Sanity), for event pages built on the fly: the
+// editor writes the pill, title and subtitle and picks one or two of the site's forms
+// (LandingForm.jsx), which work and store leads exactly as elsewhere on the site. Dark (the
+// homepage CodeBlog band) or light (the Pipeline band's glow). One form sits beside the text,
+// like the homepage's "Learn More" section; two sit side by side under it. The forms hydrate
+// when scrolled into view; they are in the page's HTML before that.
+//
+// `index` is the pill's number, the section's place on the page (LandingSections.astro).
+import { pickLocale } from '../../lib/sanity';
+import { ScriptTitle } from './shared';
+import LandingForm from './LandingForm';
+import { divisionNames } from '../ContactForm';
+import homeEn from '../../locales/en/home';
+import homeFr from '../../locales/fr/home';
+
+const { data, lang, index = 1 } = Astro.props;
+const t = (field) => pickLocale(field, lang).trim();
+const dark = data.theme === 'dark';
+const home = lang === 'fr' ? homeFr : homeEn;
+const strings = { enroll: home.enroll, contact: home.contact, divisions: divisionNames(home) };
+const FORMS = ['enrollFsd', 'enrollAi', 'learnMore'];
+const forms = (data.forms || [])
+  .map((f) => f?.form)
+  .filter((f) => FORMS.includes(f))
+  .slice(0, 2);
+const pill = t(data.pill);
+const title = t(data.title);
+const subtitle = t(data.subtitle);
+const two = forms.length > 1;
+---
+
+{forms.length > 0 && (
+  <section class={'sect lp-forms ' + (dark ? 'sect-steel' : 'pipe-sect')}>
+    <div class={'wrap ' + (two ? 'd-flex flex-column gap-5' : 'grid2')}>
+      <div class="d-flex flex-column gap-3">
+        {pill && (
+          <ScriptTitle index={String(index).padStart(2, '0')} dark={dark}>
+            {pill}
+          </ScriptTitle>
+        )}
+        {title && <h2 class={'h2' + (dark ? ' h2-inverse' : '')}>{title}</h2>}
+        {subtitle && <p class={'lede lede-640' + (dark ? ' lede-inverse' : '')}>{subtitle}</p>}
+      </div>
+      {two ? (
+        <div class="grid2">
+          {forms.map((f) => (
+            <LandingForm client:visible form={f} lang={lang} strings={strings} />
+          ))}
+        </div>
+      ) : (
+        <LandingForm client:visible form={forms[0]} lang={lang} strings={strings} />
+      )}
+    </div>
+  </section>
+)}
