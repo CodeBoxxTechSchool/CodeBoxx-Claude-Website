@@ -7,6 +7,8 @@ import Layout from '../layouts/Layout.astro';
 import BusinessContactSection from '../components/BusinessContactSection.astro';
 import HeroVideo from '../components/HeroVideo.astro';
 import PitchWidget from '../components/PitchWidget';
+// The site's numbered outline pill ("01 — Engagement models"), as on /academy and /financing.
+import { ScriptTitle } from '../components/landing/shared';
 import common from '../locales/en/common';
 import ventures from '../locales/en/ventures';
 ---
@@ -22,8 +24,8 @@ import ventures from '../locales/en/ventures';
     <HeroVideo />
     <div class="wrap d-flex flex-column gap-4 align-items-start">
       <span class="pill">{ventures.pill}</span>
-      <h1 class="band-title">{ventures.band.title}</h1>
-      <p class="band-lede">{ventures.band.lede}</p>
+      <h1 class="band-title page-hero-title">{ventures.band.title}</h1>
+      <p class="page-hero-lede">{ventures.band.lede}</p>
       <PitchWidget client:load ventures={ventures} lang="en" closeLabel={common.actions.close} />
     </div>
   </section>
@@ -31,17 +33,14 @@ import ventures from '../locales/en/ventures';
   <section id="models" class="sect">
     <div class="wrap d-flex flex-column gap-5">
       <div class="d-flex flex-column gap-3">
-        <p class="eyebrow">{ventures.models.eyebrow}</p>
+        <ScriptTitle index="01">{ventures.models.eyebrow}</ScriptTitle>
         <h2 class="h2">{ventures.models.title}</h2>
         <p class="lede lede-640">{ventures.models.lede}</p>
       </div>
       <div class="grid2">
         {ventures.models.items.map(([title, d, bullets]) => (
           <div class="panel">
-            <div class="panel-header-row">
-              <h3 class="ptitle">{title}</h3>
-              <span class="badge bg-brand">{ventures.pill}</span>
-            </div>
+            <h3 class="ptitle">{title}</h3>
             <p class="pbody">{d}</p>
             <div class="rule" />
             <div class="bullet-list">
@@ -60,7 +59,7 @@ import ventures from '../locales/en/ventures';
   <section id="criteria" class="sect sect-contact">
     <div class="wrap d-flex flex-column gap-5">
       <div class="d-flex flex-column gap-3">
-        <p class="eyebrow">{ventures.criteria.eyebrow}</p>
+        <ScriptTitle index="02">{ventures.criteria.eyebrow}</ScriptTitle>
         <h2 class="h2">{ventures.criteria.title}</h2>
       </div>
       <div class="grid3">
@@ -74,5 +73,5 @@ import ventures from '../locales/en/ventures';
       </div>
     </div>
   </section>
-  <BusinessContactSection lang="en" />
+  <BusinessContactSection lang="en" index="03" />
 </Layout>

@@ -8,8 +8,12 @@ $ct-ink: v.$navy-900;
 .ct-hero {
   padding: 128px 0 120px;
 }
-.ct-hero-title {
-  max-width: 15ch;
+.ct-hero .ct-hero-title {
+  // /academy's hero title (.page-hero-title), over the Forge one it borrows.
+  max-width: min(16ch, 100%);
+  font-size: clamp(40px, 5.6vw, 72px);
+  line-height: 1.04;
+  overflow-wrap: break-word;
 }
 
 // ---- Proof strip under the hero ----
@@ -117,11 +121,36 @@ $ct-ink: v.$navy-900;
   }
 }
 
-.ct-manifesto-line {
+// Section titles at the homepage's statement size (.pipe-title, _pipeline.scss).
+.ct-h2,
+.fg-manifesto-line.ct-manifesto-line,
+.fg-cta-title.ct-cta-title {
+  margin: 0;
   max-width: 20ch;
+  font-size: clamp(36px, 4.6vw, 60px);
+  font-weight: v.$weight-black;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
 }
-.ct-h2-wide {
-  max-width: 24ch;
+.ct-h2 {
+  color: v.$navy-500;
+}
+.ct-h2-inverse {
+  color: v.$neutral-0;
+}
+// Card and step titles at the homepage card size (.pipe-name).
+.ct-card-title.ct-card-title {
+  font-size: 26px;
+  font-weight: v.$weight-black;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+// Body text on the dark bands at the lede size (.lede-inverse).
+p.ct-body-inverse {
+  font-size: v.$text-body;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 // ---- Learning areas: numbered rules ----
@@ -133,8 +162,11 @@ $ct-ink: v.$navy-900;
 }
 
 // ---- Formats ----
-.ct-format-name {
-  font-size: 30px;
+// The card's link at the site's link size (/solutions' "Talk to a specialist →"), under the text.
+.fg-plan-go.ct-format-go {
+  align-self: flex-start;
+  font-size: v.$text-body;
+  font-weight: v.$weight-bold;
 }
 div.ct-format:hover {
   transform: none;
@@ -178,11 +210,6 @@ div.ct-format:hover {
   color: v.$color-text-tertiary;
 }
 
-.ct-cta-title {
-  max-width: 16ch;
-  font-size: clamp(40px, 6vw, 80px);
-}
-
 @media (max-width: v.$breakpoint-md) {
   .ct-hero {
     padding: 88px 0 80px;
@@ -193,8 +220,5 @@ div.ct-format:hover {
   }
   .ct-stat-value {
     font-size: 44px;
-  }
-  .ct-format-name {
-    font-size: 26px;
   }
 }
