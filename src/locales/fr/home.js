@@ -160,7 +160,6 @@ export default {
         'brian-peret': { role: "Directeur de l'Académie" },
         'francis-patry-jessop': { role: 'Directeur du coaching' },
         'cederic-noel': { role: 'Directeur de la livraison' },
-        'dovev-weaver-sr': { role: 'Directeur des communautés et des résultats' },
       },
     },
     history: {

@@ -7,8 +7,11 @@ import home from '../locales/en/home.js';
 import { CAMPUSES, OFFICES, PROGRAM_FACTS, upcomingStarts } from '../lib/academyPrograms.js';
 import { buildStarts } from '../lib/cohorts.js';
 import { ADR_PDF } from '../lib/aiDoneRight.js';
+import { fetchTeam } from '../lib/sanityContent.js';
 
-// Leadership, in the homepage's team order (names: HomeIsland.jsx ABOUT_META; roles:
+// Leadership: the homepage's Studio team from Sanity (teamMember, group "studio", in the
+// editors' order), so adding or removing someone in the Studio updates this file on the next
+// deploy. This list is only the fallback when Sanity can't be reached (roles from
 // home.about.team.people).
 const LEADERS = [
   ['nicolas-genest', 'Nicolas Genest'],
@@ -18,7 +21,6 @@ const LEADERS = [
   ['brian-peret', 'Brian Peret'],
   ['francis-patry-jessop', 'Francis Patry-Jessop'],
   ['cederic-noel', 'Cédéric Noël'],
-  ['dovev-weaver-sr', 'Dovév Weaver Sr.'],
 ];
 
 const fmt = (iso) =>
@@ -46,8 +48,11 @@ function programLine(p, starts) {
 }
 
 export async function GET() {
-  const starts = await buildStarts();
+  const [starts, studioTeam] = await Promise.all([buildStarts(), fetchTeam('studio')]);
   const people = home.about.team.people;
+  const leaders = studioTeam
+    ? studioTeam.map((p) => `${p.name.trim()}${p.role ? ` (${p.role.trim()})` : ''}`)
+    : LEADERS.map(([id, name]) => `${name} (${people[id].role})`);
   const place = ({ address: a }) =>
     `${a.addressLocality}, ${a.addressRegion} (${a.streetAddress}, ${a.addressLocality}, ${a.addressRegion} ${a.postalCode}, ${a.addressCountry === 'US' ? 'USA' : 'Canada'})`;
   const campuses = CAMPUSES.map(place).join(' and ');
@@ -66,7 +71,7 @@ ${academy.programs.items.map((p) => programLine(p, starts)).join('\n')}
 - Risk-free period: the first two modules of either program. A student who leaves during it gets the deposit back.
 - Graduate outcomes: over 340 graduates placed into technology jobs. VideoAmp hired seven CodeBoxx graduates full-time at $60,000 with benefits (Tampa Bay Business Journal Inno, week of January 30, 2026). Graduates have been hired by eBay, Lucky Brand, Coveo and TD SYNNEX, among others.
 - Award: RetailTech Breakthrough 2025, Chatbot Solution of the Year, for the GEM chatbot CodeBoxx built for GoodwillFinds.
-- Leadership: ${LEADERS.map(([id, name]) => `${name} (${people[id].role})`).join(', ')}.
+- Leadership: ${leaders.join(', ')}.
 
 ## Pages
 
