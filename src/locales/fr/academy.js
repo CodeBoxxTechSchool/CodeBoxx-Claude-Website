@@ -40,13 +40,9 @@ export default {
   },
   director: {
     eyebrow: 'Qui la dirige',
-    name: 'Brian Peret',
-    role: 'Directeur de l’Académie',
-    profileLabel: 'Voir sa conférence TEDx St. Pete',
+    profileLabel: 'Voir la conférence TEDx St. Pete de Brian Peret',
     profileHref:
       '/fr/blogue/tedx-st-pete-palladium-explores-redefining-education-for-the-next-generation-with-insights-from-b/',
-    linkedin: 'https://www.linkedin.com/in/brian-peret-b62636101/',
-    linkedinLabel: 'LinkedIn',
   },
   offer: {
     eyebrow: 'L’offre',

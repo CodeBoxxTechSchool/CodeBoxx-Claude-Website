@@ -56,15 +56,11 @@ export default {
   // 3. Who runs it.
   director: {
     eyebrow: 'Who runs it',
-    name: 'Brian Peret',
-    role: 'Director of Academy',
-    // His TEDx St. Pete talk, on the CodeBlog. Not the American Banker profile on purpose:
+    // Brian Peret's TEDx St. Pete talk, on the CodeBlog. Not the American Banker profile on purpose:
     // leadership asked for it to stay off this first page (Oct 2026).
-    profileLabel: 'Watch his TEDx St. Pete talk',
+    profileLabel: 'Watch Brian Peret’s TEDx St. Pete talk',
     profileHref:
       '/blog/tedx-st-pete-palladium-explores-redefining-education-for-the-next-generation-with-insights-from-b/',
-    linkedin: 'https://www.linkedin.com/in/brian-peret-b62636101/',
-    linkedinLabel: 'LinkedIn',
   },
   // 4. The offer; the contrast line is used as written.
   offer: {
