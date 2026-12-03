@@ -603,11 +603,6 @@ const ABOUT_META = [
         name: 'Cédéric Noël',
         linkedin: 'https://www.linkedin.com/in/c%C3%A9d%C3%A9ric-no%C3%ABl-4145a5167/',
       },
-      {
-        id: 'dovev-weaver-sr',
-        name: 'Dovév Weaver Sr.',
-        linkedin: 'https://www.linkedin.com/in/coachdtalks/',
-      },
     ],
   },
   {
