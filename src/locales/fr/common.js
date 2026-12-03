@@ -20,7 +20,7 @@ export default {
     contact: 'Nous joindre',
   },
   actions: {
-    enrollNow: "S'inscrire",
+    enrollNow: 'En savoir plus',
     contactUs: 'Nous joindre',
     talkWithCodi: 'Parler à Codi',
     close: 'Fermer',

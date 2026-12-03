@@ -99,6 +99,6 @@ export default {
     lede: 'Don’t let financial concerns hold you back from pursuing your dream career. Education is an investment in your future career, financial stability, and peace of mind. Contact us today to navigate your financing options and career goals.',
     schedule: 'Schedule a Call with Us',
     investTitle: 'Invest in Yourself',
-    enroll: 'Enroll Today',
+    enroll: 'Learn More',
   },
 };

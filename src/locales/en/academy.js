@@ -28,7 +28,7 @@ export default {
   // Graduate count (340+) confirmed by CodeBoxx leadership, Oct 2026.
   title:
     'A licensed school that teaches AI and Technology for business readiness. Over 340 graduates strong with the new kind of smart already placed into technology jobs.',
-  applyCta: 'Apply',
+  applyCta: 'Learn More',
   // Codi, the admissions assistant: the GEM admissions assistant's chat in a drawer
   // (src/components/CodiChat.jsx).
   codi: {
@@ -40,7 +40,7 @@ export default {
     loading: 'Connecting you to Codi…',
     frameTitle: 'Chat with Codi, CodeBoxx Academy’s admissions assistant',
     handoff: 'Ready, or prefer a person?',
-    apply: 'Apply',
+    apply: 'Learn More',
     call: 'Book a call',
   },
   // 2. The hero fact, and only this one.
@@ -95,7 +95,7 @@ export default {
         // within the next 90 days.
         noDates: 'Next start dates coming soon.',
         tuition: '$12,000',
-        apply: 'Apply to Full-Stack',
+        apply: 'Learn More',
       },
       {
         id: 'ai',
@@ -110,7 +110,7 @@ export default {
         ],
         startsText: 'On Demand',
         tuition: '$9,800',
-        apply: 'Apply to AI Technologist',
+        apply: 'Learn More',
       },
     ],
     price: {

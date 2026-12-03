@@ -18,7 +18,7 @@ export default {
   },
   title:
     'Une école agréée qui enseigne l’IA et la technologie au service des affaires. Plus de 340 diplômés, forts d’une nouvelle forme d’intelligence, déjà placés dans des emplois en technologie.',
-  applyCta: 'Postuler',
+  applyCta: 'En savoir plus',
   codi: {
     cta: 'Demander à Codi',
     name: 'Codi',
@@ -28,7 +28,7 @@ export default {
     loading: 'Connexion à Codi…',
     frameTitle: 'Discuter avec Codi, l’assistant aux admissions de CodeBoxx Académie',
     handoff: 'Prêt, ou vous préférez parler à quelqu’un?',
-    apply: 'Postuler',
+    apply: 'En savoir plus',
     call: 'Planifier un appel',
   },
   proof: {
@@ -70,7 +70,7 @@ export default {
         ],
         noDates: 'Prochaines dates de départ à venir.',
         tuition: '12 000 $',
-        apply: 'Postuler au programme full-stack',
+        apply: 'En savoir plus',
       },
       {
         id: 'ai',
@@ -83,7 +83,7 @@ export default {
         ],
         startsText: 'Sur demande',
         tuition: '9 800 $',
-        apply: 'Postuler au programme IA',
+        apply: 'En savoir plus',
       },
     ],
     price: {

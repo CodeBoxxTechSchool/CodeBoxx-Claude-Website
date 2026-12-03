@@ -319,7 +319,7 @@ export default {
     logosLabel: 'Partenaires de l’Académie',
     goToAcademy: 'Découvrir CodeBoxx Académie',
     askCodi: 'Demander à Codi, notre assistant aux admissions',
-    applyOnAcademy: "Postuler sur la page de l'Académie",
+    applyOnAcademy: 'En savoir plus',
   },
   academyTopics: {
     program: {
@@ -426,7 +426,7 @@ export default {
     enrollAcademyTitle: "Vous voulez vous inscrire à l'Académie ?",
     enrollAcademyLede:
       "Les programmes, les dates de rentrée et la candidature sont sur la page de l'Académie (en anglais). Les candidatures sont révisées dans un délai d'un jour ouvrable.",
-    applyBtn: 'Postuler à CodeBoxx Académie',
+    applyBtn: 'En savoir plus',
     formTitle: "Besoin de plus d'information ? Écrivez-nous.",
     divisionLabel: 'La division de CodeBoxx que vous souhaitez joindre',
     firstPlaceholder: 'Prénom',

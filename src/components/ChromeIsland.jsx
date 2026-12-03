@@ -202,7 +202,7 @@ export function TopBar({
       : { href: cta === 'contact' ? '#contactus' : contactHref, label: strings.actions.contactUs };
   // `enrollDrawer`: the page mounts the enroll drawer (/academy's AcademyApply.jsx, the
   // homepage's HomeIsland.jsx), opened by its event. The mobile bar's button is then always
-  // Enroll Now and opens it; the href stays as the no-JS fallback.
+  // the enroll button (labeled Learn More) and opens it; the href stays as the no-JS fallback.
   const mobileButton = enrollDrawer
     ? {
         href: localizedHref('/academy/#apply', lang, pathname),

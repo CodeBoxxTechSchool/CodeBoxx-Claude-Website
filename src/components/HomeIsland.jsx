@@ -20,7 +20,7 @@ import { ADR_PDF } from '../lib/aiDoneRight';
 // animation — so hand-splitting it wouldn't buy much, and the Codi drawer needs to
 // share state with both TopBar (top of the page) and the content, which only works
 // cleanly if they're all one React tree. (The enroll drawer lives in EnrollDrawer.jsx; here
-// only TopBar's mobile Enroll Now opens it.) So this whole component mounts as ONE
+// only TopBar's mobile enroll button opens it.) So this whole component mounts as ONE
 // `client:load` island from src/pages/index.astro — but Astro still server-renders
 // its first pass into real HTML same as any other island, which already fixes the
 // two real problems this migration exists to fix: (1) real SEO/OG tags (via
@@ -1510,7 +1510,7 @@ export default function HomeIsland({
   clientTestimonials,
 }) {
   const [codi, setCodi] = React.useState(false);
-  // The enroll drawer, opened by TopBar's mobile Enroll Now (its `enrollDrawer`), on the
+  // The enroll drawer, opened by TopBar's mobile enroll button (its `enrollDrawer`), on the
   // Full-Stack program as on /academy. A link to the homepage's #launch or #contact (e.g.
   // codeboxx.ai/#launch, from a campaign) opens it too, on load or on a same-page hash change.
   const [course, setCourse] = React.useState(null);
