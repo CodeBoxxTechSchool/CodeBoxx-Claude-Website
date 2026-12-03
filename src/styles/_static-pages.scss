@@ -282,12 +282,13 @@
   font-size: clamp(40px, 5.6vw, 72px);
   line-height: 1.04;
   letter-spacing: -0.02em;
-  max-width: 16ch;
-
-  // "AI-native" broke at its hyphen on phones.
-  .text-brand {
-    white-space: nowrap;
-  }
+  // 16ch, but never wider than its column: in the hero's left-aligned flex column the title
+  // takes its max-width as its width, and 16ch at 40px is wider than a 360px phone.
+  max-width: min(16ch, 100%);
+  // The blue highlight wraps like the rest ("Technologue en IA" didn't fit a phone when it
+  // couldn't); "AI‑native" keeps its words together with a non-breaking hyphen in academy.js.
+  // A word longer than the line breaks rather than running past the screen's edge.
+  overflow-wrap: break-word;
 }
 .page-hero-lede {
   margin: 0;

@@ -13,6 +13,8 @@
 import Layout from '../layouts/Layout.astro';
 import HeroVideo from './HeroVideo.astro';
 import SolutionsServices from './SolutionsServices';
+// The site's numbered outline pill ("01 — The Pipeline"), rendered at build time: no JS.
+import { ScriptTitle } from './landing/shared';
 import BusinessContactSection from './BusinessContactSection.astro';
 import { localizedHref } from '../lib/i18nRoutes';
 import { serviceSchema } from '../lib/schemaOrg';
@@ -138,7 +140,7 @@ const serviceSchemas = services.map((s) =>
           />
         </figure>
         <div class="d-flex flex-column gap-4" data-reveal>
-          <p class="eyebrow eyebrow-brand">{t.award.eyebrow}</p>
+          <ScriptTitle index="01">{t.award.eyebrow}</ScriptTitle>
           <h2 class="sol-h2">{t.award.title}</h2>
           <ul class="sol-award-tags">
             {t.award.ticker.map((item) => (
@@ -164,7 +166,9 @@ const serviceSchemas = services.map((s) =>
     <section class="sect sol-smart">
       <div class="wrap sol-smart-grid">
         <div class="d-flex flex-column gap-4" data-reveal>
-          <p class="eyebrow eyebrow-brand">{t.smart.eyebrow}</p>
+          <ScriptTitle index="02" dark>
+            {t.smart.eyebrow}
+          </ScriptTitle>
           <h2 class="sol-h2 sol-h2-inverse">{t.smart.title}</h2>
           <p class="sol-body-inverse">{t.smart.body}</p>
         </div>
@@ -181,9 +185,9 @@ const serviceSchemas = services.map((s) =>
     <section class="sect" id="services">
       <div class="wrap d-flex flex-column gap-5">
         <div class="d-flex flex-column gap-3">
-          <p class="eyebrow">{t.services.eyebrow}</p>
+          <ScriptTitle index="03">{t.services.eyebrow}</ScriptTitle>
           <h2 class="sol-h2">{t.services.title}</h2>
-          <p class="lede">{t.services.hint}</p>
+          <p class="lede lede-640">{t.services.hint}</p>
         </div>
         <SolutionsServices client:visible services={services} label={t.services.eyebrow} />
       </div>
@@ -192,7 +196,9 @@ const serviceSchemas = services.map((s) =>
     {/* Innovate, create, adapt */}
     <section class="sol-lead">
       <div class="wrap sol-lead-inner" data-reveal>
-        <p class="eyebrow eyebrow-brand">{t.lead.eyebrow}</p>
+        <ScriptTitle index="04" dark>
+          {t.lead.eyebrow}
+        </ScriptTitle>
         <h2 class="sol-lead-title">{t.lead.title}</h2>
         <div class="sol-lead-body">
           {t.lead.body.map((p) => (
@@ -254,7 +260,9 @@ const serviceSchemas = services.map((s) =>
         overlay="linear-gradient(90deg, rgba(0, 14, 20, 0.95) 0%, rgba(0, 14, 20, 0.75) 50%, rgba(0, 14, 20, 0.2) 100%)"
       />
       <div class="wrap sol-coaching-inner" data-reveal>
-        <p class="eyebrow eyebrow-brand">{t.coaching.eyebrow}</p>
+        <ScriptTitle index="05" dark>
+          {t.coaching.eyebrow}
+        </ScriptTitle>
         <h2 class="sol-h2 sol-h2-inverse">{t.coaching.title}</h2>
         <div>
           <a class="btn btn-primary btn-lg" href={href('/vibe-coaching/')}>
@@ -268,7 +276,7 @@ const serviceSchemas = services.map((s) =>
     <section class="sect">
       <div class="wrap d-flex flex-column gap-5">
         <div class="d-flex flex-column gap-3">
-          <p class="eyebrow">{t.leadership.eyebrow}</p>
+          <ScriptTitle index="06">{t.leadership.eyebrow}</ScriptTitle>
           <h2 class="sol-h2">{t.leadership.title}</h2>
           <p class="lede">{t.leadership.lede}</p>
         </div>
@@ -314,7 +322,7 @@ const serviceSchemas = services.map((s) =>
     {/* Quote */}
     <section class="sect sol-quote-band">
       <figure class="wrap sol-quote" data-reveal>
-        <p class="eyebrow">{t.quote.eyebrow}</p>
+        <ScriptTitle index="07">{t.quote.eyebrow}</ScriptTitle>
         <blockquote class="sol-quote-text" lang={lang === 'fr' ? 'en' : undefined}>
           “{t.quote.text}”
         </blockquote>
@@ -329,7 +337,9 @@ const serviceSchemas = services.map((s) =>
     <section class="sol-trust" id="clients">
       <div class="wrap d-flex flex-column gap-5">
         <div class="d-flex flex-column gap-3" data-reveal>
-          <p class="eyebrow eyebrow-brand">{t.trust.eyebrow}</p>
+          <ScriptTitle index="08" dark>
+            {t.trust.eyebrow}
+          </ScriptTitle>
           <h2 class="sol-h2 sol-h2-inverse">{t.trust.title}</h2>
         </div>
         <ul class="sol-trusted">
@@ -373,7 +383,9 @@ const serviceSchemas = services.map((s) =>
         overlay="linear-gradient(0deg, rgba(0, 14, 20, 0.85), rgba(0, 47, 67, 0.55))"
       />
       <div class="wrap sol-academy-inner" data-reveal>
-        <p class="eyebrow eyebrow-brand">{t.academy.eyebrow}</p>
+        <ScriptTitle index="09" dark>
+          {t.academy.eyebrow}
+        </ScriptTitle>
         <h2 class="sol-h2 sol-h2-inverse">{t.academy.title}</h2>
         <a class="btn btn-outline-light btn-lg" href={href('/academy/')}>
           {t.academy.cta}
@@ -382,7 +394,7 @@ const serviceSchemas = services.map((s) =>
     </section>
 
     {/* Contact: the business form */}
-    <BusinessContactSection lang={lang} />
+    <BusinessContactSection lang={lang} index="10" />
   </div>
 </Layout>
 

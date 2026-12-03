@@ -24,7 +24,8 @@ export default {
   pill: 'CodeBoxx Academy · AI Bootcamp',
   // 1. The headline, homepage-style (one word in brand blue), then the one sentence under it.
   // "Build your career", not "Get hired": a licensed school does not promise employment.
-  headline: { before: 'Become ', highlight: 'AI-native', after: '. Build your tech career.' },
+  // "AI‑native" has a non-breaking hyphen (U+2011), so it never splits across lines.
+  headline: { before: 'Become ', highlight: 'AI‑native', after: '. Build your tech career.' },
   // Graduate count (340+) confirmed by CodeBoxx leadership, Oct 2026.
   title:
     'A licensed school that teaches AI and Technology for business readiness. Over 340 graduates strong with the new kind of smart already placed into technology jobs.',
