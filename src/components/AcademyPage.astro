@@ -35,11 +35,13 @@ function rank(t) {
   return i === -1 ? a.stories.lead.length : i;
 }
 
-const director = (academyTeam || []).find((p) => /brian peret/i.test(p.name));
-const directorPhoto = director?.photo ? sanityImageUrl(director.photo, { w: 480, q: 75 }) : null;
-// The homepage's Academy Team (Sanity teamMember, group "academy", in the editors' order), on
-// the right half of "Who runs it". Shown only when Sanity answered: the photos live there.
-const team = (academyTeam || []).filter((p) => p.photo);
+// "Who runs it": the homepage's Academy Team (Sanity teamMember, group "academy"), the director
+// first, then the editors' order. Shown only when Sanity answered: the photos live there.
+const isDirector = (p) => /brian peret/i.test(p.name);
+const team = (academyTeam || [])
+  .filter((p) => p.photo)
+  .sort((x, y) => Number(isDirector(y)) - Number(isDirector(x)));
+const teamCopy = home.academyTopics.team;
 
 // Start dates: the portal's, within the next 90 days (src/lib/cohorts.js); the site is
 // rebuilt every day, so a date leaves the list once it has passed.
@@ -124,28 +126,17 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
     <div class="wrap d-flex flex-column gap-4">
       <ScriptTitle index="02">{a.director.eyebrow}</ScriptTitle>
       <div class="grid2 academy-who">
-        <div class="person academy-director">
-          {directorPhoto && (
-            <div class="person-photo person-photo-gray">
-              <img src={directorPhoto} alt={a.director.name} loading="lazy" />
-            </div>
-          )}
-          <div class="d-flex flex-column gap-2">
-            <h2 class="h2 h2-tight">{a.director.name}</h2>
-            <span class="person-role">{a.director.role}</span>
-            <div class="d-flex gap-4 flex-wrap">
-              <a class="link-tag" href={a.director.profileHref}>
-                {a.director.profileLabel}
-              </a>
-              <a class="link-tag" href={a.director.linkedin} target="_blank" rel="noopener">
-                {a.director.linkedinLabel}
-              </a>
-            </div>
-          </div>
+        <div class="d-flex flex-column gap-3">
+          <h2 class="h2 h2-tight">{teamCopy.titleLine1}</h2>
+          <p class="lede">{teamCopy.blurb}</p>
+          <p class="pbody">{teamCopy.detail}</p>
+          <a class="link-tag align-self-start" href={a.director.profileHref}>
+            {a.director.profileLabel}
+          </a>
         </div>
         {team.length > 0 && (
           <div class="panel">
-            <span class="kicker">{home.academyTopics.team.teamLabel}</span>
+            <span class="kicker">{teamCopy.teamLabel}</span>
             <div class="people-grid people-grid-4 academy-team">
               {team.map((person) => (
                 <div class="person">

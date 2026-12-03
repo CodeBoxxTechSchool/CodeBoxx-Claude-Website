@@ -219,16 +219,11 @@
   overflow-wrap: anywhere;
 }
 
-// ---- /academy: the director's photo, at a people-grid card's width ----
-// "Who runs it": the director left, the homepage's Academy Team panel right (stacked on tablets).
+// ---- /academy "Who runs it": title and text left, the homepage's Academy Team panel right
+// (stacked on tablets), with its cut-corner headshots ----
 .academy-who {
   align-items: center;
 }
-.academy-director .person-photo {
-  max-width: 240px;
-}
-// The homepage's cut-corner headshots.
-.academy-director .person-photo img,
 .academy-team .person-photo img {
   width: 100%;
   height: 100%;
