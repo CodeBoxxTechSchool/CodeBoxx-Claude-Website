@@ -438,7 +438,7 @@ export default {
     busyNote: 'Too many attempts. Please wait a minute and try again.',
   },
   enroll: {
-    kicker: 'Enroll',
+    kicker: 'Learn More',
     titles: { fsd: 'AI Native Full-Stack Developer', ai: 'Advanced AI Technologist' },
     alreadyHave: 'Already have a portal account? ',
     logIn: 'Log in',

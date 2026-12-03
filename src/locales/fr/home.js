@@ -454,7 +454,7 @@ export default {
     busyNote: 'Trop de tentatives. Veuillez patienter une minute, puis réessayer.',
   },
   enroll: {
-    kicker: 'Inscription',
+    kicker: 'En savoir plus',
     titles: { fsd: 'Développeur full-stack natif en IA', ai: 'Technologue IA avancé' },
     alreadyHave: 'Vous avez déjà un compte sur le portail ? ',
     logIn: 'Connectez-vous',
