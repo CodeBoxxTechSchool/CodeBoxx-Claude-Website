@@ -3,8 +3,11 @@
 // src/pages/corporate-training.astro (EN) and src/pages/fr/formation-entreprise.astro
 // (FR). Static HTML, no islands. Borrows the Forge landing's fg- type and card
 // styles (src/styles/_forge.scss) so the two business offers read as one brand;
-// page-only styles are ct- in src/styles/_corporate.scss.
+// page-only styles are ct- in src/styles/_corporate.scss. Type follows the site's design
+// system like /solutions: numbered pills (ScriptTitle), /academy's hero sizes, section titles
+// at the homepage's statement size (.ct-h2), card titles at .pipe-name, body at the lede size.
 import HeroVideo from './HeroVideo.astro';
+import { ScriptTitle } from './landing/shared';
 import BusinessContactSection from './BusinessContactSection.astro';
 
 const { t, lang } = Astro.props;
@@ -17,7 +20,7 @@ const contactHref = '#contactus';
   <div class="wrap fg-hero-inner">
     <span class="pill">{t.hero.pill}</span>
     <h1 class="fg-hero-title ct-hero-title">{t.hero.title}</h1>
-    <p class="fg-hero-lede">{t.hero.lede}</p>
+    <p class="page-hero-lede">{t.hero.lede}</p>
     <div class="fg-actions">
       <a class="btn btn-primary btn-lg" href={contactHref} data-contact-topic="training">
         {t.hero.ctaPrimary}
@@ -64,14 +67,16 @@ const contactHref = '#contactus';
 <section class="fg-manifesto">
   <div class="wrap d-flex flex-column gap-5">
     <div class="d-flex flex-column gap-3">
-      <p class="eyebrow eyebrow-brand">{t.manifesto.eyebrow}</p>
+      <ScriptTitle index="01" dark>
+        {t.manifesto.eyebrow}
+      </ScriptTitle>
       <h2 class="fg-manifesto-line ct-manifesto-line">{t.manifesto.line}</h2>
     </div>
     <div class="grid3 fg-pillars">
       {t.manifesto.pillars.map(([title, body]) => (
         <div class="fg-pillar">
-          <h3 class="fg-pillar-title">{title}</h3>
-          <p class="fg-pillar-body">{body}</p>
+          <h3 class="fg-pillar-title ct-card-title">{title}</h3>
+          <p class="fg-pillar-body ct-body-inverse">{body}</p>
         </div>
       ))}
     </div>
@@ -81,8 +86,8 @@ const contactHref = '#contactus';
 <section class="sect">
   <div class="wrap d-flex flex-column gap-5">
     <div class="d-flex flex-column gap-3">
-      <p class="eyebrow">{t.learn.eyebrow}</p>
-      <h2 class="h2 fg-h2 ct-h2-wide">{t.learn.title}</h2>
+      <ScriptTitle index="02">{t.learn.eyebrow}</ScriptTitle>
+      <h2 class="ct-h2">{t.learn.title}</h2>
       <p class="lede lede-640">{t.learn.body}</p>
     </div>
     <div class="grid3">
@@ -100,8 +105,8 @@ const contactHref = '#contactus';
 <section class="sect fg-workload">
   <div class="wrap d-flex flex-column gap-5">
     <div class="d-flex flex-column gap-3">
-      <p class="eyebrow">{t.formats.eyebrow}</p>
-      <h2 class="h2 fg-h2 ct-h2-wide">{t.formats.title}</h2>
+      <ScriptTitle index="03">{t.formats.eyebrow}</ScriptTitle>
+      <h2 class="ct-h2">{t.formats.title}</h2>
     </div>
     <div class="grid2">
       {t.formats.items.map((f) => {
@@ -109,9 +114,9 @@ const contactHref = '#contactus';
         return (
           <Tag class="panel fg-plan ct-format" {...(f.href ? { href: f.href } : {})}>
             <span class="kicker">{f.kicker}</span>
-            <span class="fg-plan-name ct-format-name">{f.name}</span>
+            <span class="fg-plan-name ct-format-name ct-card-title">{f.name}</span>
             <p class="pbody">{f.body}</p>
-            {f.href && <span class="fg-plan-go">{f.cta} →</span>}
+            {f.href && <span class="fg-plan-go ct-format-go">{f.cta} →</span>}
           </Tag>
         );
       })}
@@ -122,13 +127,13 @@ const contactHref = '#contactus';
 <section class="sect" id="how-it-works">
   <div class="wrap d-flex flex-column gap-5">
     <div class="d-flex flex-column gap-3">
-      <p class="eyebrow">{t.process.eyebrow}</p>
-      <h2 class="h2 fg-h2 ct-h2-wide">{t.process.title}</h2>
+      <ScriptTitle index="04">{t.process.eyebrow}</ScriptTitle>
+      <h2 class="ct-h2">{t.process.title}</h2>
     </div>
     <ol class="grid4 fg-steps">
       {t.process.steps.map(([word, body]) => (
         <li class="fg-step">
-          <span class="fg-step-word">{word}</span>
+          <span class="fg-step-word ct-card-title">{word}</span>
           <p class="pbody">{body}</p>
         </li>
       ))}
@@ -139,12 +144,14 @@ const contactHref = '#contactus';
 <section class="sect sect-navy">
   <div class="wrap grid2 ct-sauce">
     <div class="d-flex flex-column gap-4">
-      <p class="eyebrow eyebrow-brand">{t.sauce.eyebrow}</p>
-      <h2 class="h2 h2-inverse fg-h2">{t.sauce.title}</h2>
+      <ScriptTitle index="05" dark>
+        {t.sauce.eyebrow}
+      </ScriptTitle>
+      <h2 class="ct-h2 ct-h2-inverse">{t.sauce.title}</h2>
     </div>
     <div class="d-flex flex-column gap-3">
       {t.sauce.body.map((p) => (
-        <p class="fg-local-body">{p}</p>
+        <p class="fg-local-body ct-body-inverse">{p}</p>
       ))}
     </div>
   </div>
@@ -152,7 +159,7 @@ const contactHref = '#contactus';
 
 <section class="sect">
   <figure class="wrap ct-quote">
-    <p class="eyebrow">{t.quote.eyebrow}</p>
+    <ScriptTitle index="06">{t.quote.eyebrow}</ScriptTitle>
     <blockquote class="ct-quote-text">“{t.quote.text}”</blockquote>
     <figcaption class="ct-quote-by">
       <span class="ct-quote-name">{t.quote.name}</span>
@@ -163,9 +170,11 @@ const contactHref = '#contactus';
 
 <section class="fg-cta">
   <div class="wrap fg-cta-inner">
-    <p class="eyebrow eyebrow-brand">{t.cta.eyebrow}</p>
+    <ScriptTitle index="07" dark>
+      {t.cta.eyebrow}
+    </ScriptTitle>
     <h2 class="fg-cta-title ct-cta-title">{t.cta.title}</h2>
-    <p class="fg-cta-body">{t.cta.body}</p>
+    <p class="fg-cta-body ct-body-inverse">{t.cta.body}</p>
     <div class="fg-actions">
       <a class="btn btn-primary btn-lg" href={contactHref} data-contact-topic="training">
         {t.cta.primary}
@@ -174,4 +183,4 @@ const contactHref = '#contactus';
   </div>
 </section>
 
-<BusinessContactSection lang={lang} topic="training" />
+<BusinessContactSection lang={lang} topic="training" index="08" />
