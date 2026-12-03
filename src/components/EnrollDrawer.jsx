@@ -4,7 +4,7 @@ import EnrollForm from './EnrollForm';
 
 // The Academy application drawer, around EnrollForm.jsx (which posts to /api/enroll). Mounted
 // on /academy (AcademyApply.jsx) and the homepage (HomeIsland.jsx, opened from TopBar's mobile
-// Enroll Now). `home` only needs home.js's `enroll`; `common` is common.js (for the Close label).
+// enroll button). `home` only needs home.js's `enroll`; `common` is common.js (for the Close label).
 
 export default function EnrollDrawer({ course, onClose, home, common, lang }) {
   const [renderCourse, setRenderCourse] = React.useState(course);

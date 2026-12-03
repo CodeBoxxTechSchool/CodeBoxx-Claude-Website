@@ -95,6 +95,6 @@ export default {
     lede: "Ne laissez pas les préoccupations financières vous empêcher de poursuivre la carrière de vos rêves. L'éducation est un investissement dans votre carrière future, votre stabilité financière et votre tranquillité d'esprit. Contactez-nous dès aujourd'hui pour explorer vos options de financement et vos objectifs de carrière.",
     schedule: 'Planifier un appel avec nous',
     investTitle: 'Investissez en vous-même',
-    enroll: "S'inscrire aujourd'hui",
+    enroll: 'En savoir plus',
   },
 };

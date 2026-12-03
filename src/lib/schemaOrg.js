@@ -111,7 +111,7 @@ export function courseSchemas({ programs, lang, starts, pageUrl }) {
             category: 'Paid',
             price: facts.price,
             priceCurrency: facts.currency,
-            url: pageUrl + '#apply',
+            url: pageUrl + '#programs',
           },
         ],
         financialAidEligible: fr

@@ -22,7 +22,7 @@ export default {
     contact: 'Contact Us',
   },
   actions: {
-    enrollNow: 'Enroll Now',
+    enrollNow: 'Learn More',
     contactUs: 'Contact Us',
     talkWithCodi: 'Talk With Codi',
     close: 'Close',

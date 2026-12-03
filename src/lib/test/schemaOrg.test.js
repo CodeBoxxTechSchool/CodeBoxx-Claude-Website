@@ -92,7 +92,7 @@ test('courseSchemas gives each program its tuition, provider and instances', () 
       category: 'Paid',
       price: 12000,
       priceCurrency: 'USD',
-      url: ACADEMY + '#apply',
+      url: ACADEMY + '#programs',
     },
   ]);
   assert.equal(ai.offers[0].price, 9800);

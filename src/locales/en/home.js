@@ -307,7 +307,7 @@ export default {
     logosLabel: 'Academy Partners',
     goToAcademy: 'Go to CodeBoxx Academy',
     askCodi: 'Ask Codi, our admissions assistant',
-    applyOnAcademy: 'Apply on the Academy page',
+    applyOnAcademy: 'Learn More',
   },
   academyTopics: {
     program: {
@@ -410,7 +410,7 @@ export default {
     enrollAcademyTitle: 'You want to Enroll the Academy?',
     enrollAcademyLede:
       'Programs, start dates and the application are on the Academy page. Applications are reviewed within one business day.',
-    applyBtn: 'Apply to CodeBoxx Academy',
+    applyBtn: 'Learn More',
     formTitle: 'Need more info, contact us.',
     divisionLabel: "CodeBoxx's Division you want to reach",
     firstPlaceholder: 'First',
@@ -438,9 +438,8 @@ export default {
     busyNote: 'Too many attempts. Please wait a minute and try again.',
   },
   enroll: {
-    kicker: 'Enroll',
+    kicker: 'Learn More',
     titles: { fsd: 'AI Native Full-Stack Developer', ai: 'Advanced AI Technologist' },
-    applyTitle: 'Apply to CodeBoxx Academy.',
     alreadyHave: 'Already have a portal account? ',
     logIn: 'Log in',
     firstPlaceholder: 'First',

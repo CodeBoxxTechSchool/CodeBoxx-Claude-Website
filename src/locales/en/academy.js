@@ -28,7 +28,7 @@ export default {
   // Graduate count (340+) confirmed by CodeBoxx leadership, Oct 2026.
   title:
     'A licensed school that teaches AI and Technology for business readiness. Over 340 graduates strong with the new kind of smart already placed into technology jobs.',
-  applyCta: 'Apply',
+  applyCta: 'Learn More',
   // Codi, the admissions assistant: the GEM admissions assistant's chat in a drawer
   // (src/components/CodiChat.jsx).
   codi: {
@@ -40,7 +40,7 @@ export default {
     loading: 'Connecting you to Codi…',
     frameTitle: 'Chat with Codi, CodeBoxx Academy’s admissions assistant',
     handoff: 'Ready, or prefer a person?',
-    apply: 'Apply',
+    apply: 'Learn More',
     call: 'Book a call',
   },
   // 2. The hero fact, and only this one.
@@ -74,6 +74,12 @@ export default {
   programs: {
     eyebrow: 'Programs',
     title: 'Who it is for, when it runs, and how to apply',
+    // Under the title. The program cards' Learn More opens the enroll form for that program.
+    intro:
+      'Learn more about our programs by clicking on Learn More. We then email you a link to create your student portal account and continue your admission.',
+    portalPrompt: 'Already have a portal account? ',
+    portalLabel: 'Log in to the student portal',
+    portalHref: 'https://portal.codeboxx.dev/Identity/Account/Login',
     whoLabel: 'Who it is for',
     scheduleLabel: 'Schedule',
     startsLabel: 'Next start',
@@ -95,7 +101,7 @@ export default {
         // within the next 90 days.
         noDates: 'Next start dates coming soon.',
         tuition: '$12,000',
-        apply: 'Apply to Full-Stack',
+        apply: 'Learn More',
       },
       {
         id: 'ai',
@@ -110,7 +116,7 @@ export default {
         ],
         startsText: 'On Demand',
         tuition: '$9,800',
-        apply: 'Apply to AI Technologist',
+        apply: 'Learn More',
       },
     ],
     price: {
@@ -132,14 +138,6 @@ export default {
       // The first two modules, both programs (confirmed program facts, Oct 2026, CLP-1313).
       body: 'The first two modules of either program are risk-free. If you leave during them, your deposit is refunded.',
     },
-  },
-  apply: {
-    eyebrow: 'Apply',
-    title: 'Registration reserves a seat.',
-    body: 'Pick your program and apply. We then email you a link to create your student portal account and continue your admission.',
-    portalPrompt: 'Already have a portal account? ',
-    portalLabel: 'Log in to the student portal',
-    portalHref: 'https://portal.codeboxx.dev/Identity/Account/Login',
   },
   // 6. Graduate stories (Academy graduates only, never studio clients).
   stories: {
@@ -288,7 +286,7 @@ export default {
         a: [
           [
             'Registration reserves a seat. ',
-            { label: 'Apply here', href: '/academy/#apply' },
+            { label: 'Apply here', href: '/academy/#programs' },
             ', then create your student portal account from the link we email you to continue your admission.',
           ],
         ],

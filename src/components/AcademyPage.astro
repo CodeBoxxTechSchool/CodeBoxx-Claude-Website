@@ -3,8 +3,8 @@
 // two never drift: each page passes its own locale modules. academy.codeboxx.com
 // (every path) 301s to /academy, academie.codeboxx.com to /fr/academie
 // (ops/nginx/redirects.tsv). Content and sources: src/locales/en/academy.js. One
-// island, the apply buttons and their drawer (AcademyApply.jsx); everything else
-// is static.
+// island, the enroll drawer the program cards' Learn More buttons open (AcademyApply.jsx);
+// everything else is static. The header's Learn More leads to #programs.
 import Layout from '../layouts/Layout.astro';
 import HeroVideo from './HeroVideo.astro';
 import FaqAccordion from './FaqAccordion.astro';
@@ -82,7 +82,6 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
   strings={common}
   structuredData={[academySchema, ...programSchemas, faqSchema(a.faq.items)]}
   codi
-  enrollDrawer
   cta="enroll"
 >
   {/* 1. One sentence. */}
@@ -97,7 +96,7 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
       </h1>
       <p class="page-hero-lede">{a.title}</p>
       <div class="d-flex gap-3 flex-wrap">
-        <a class="btn btn-primary" href="#apply">
+        <a class="btn btn-primary" href="#programs">
           {a.applyCta}
         </a>
         {/* Opens Codi (CodiChat.jsx); without JS, #codi is just an anchor. */}
@@ -182,6 +181,16 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
       <div class="d-flex flex-column gap-3">
         <ScriptTitle index="04">{a.programs.eyebrow}</ScriptTitle>
         <h2 class="h2">{a.programs.title}</h2>
+        {/* #apply: the old Apply section's anchor, kept so old links and redirects land here. */}
+        <p id="apply" class="lede lede-640">
+          {a.programs.intro}
+        </p>
+        <p class="pbody">
+          {a.programs.portalPrompt}
+          <a href={a.programs.portalHref} target="_blank" rel="noopener">
+            {a.programs.portalLabel}
+          </a>
+        </p>
       </div>
       <div id="dates" class="grid2">
         {programs.map((p) => (
@@ -212,7 +221,12 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
               <p class="cohort-title">{p.tuition}</p>
             </div>
             <div class="rule" />
-            <a class="btn btn-outline-primary align-self-start" href="#apply">
+            {/* Opens the enroll form for this program (AcademyApply.jsx); without JS, stays here. */}
+            <a
+              class="btn btn-outline-primary align-self-start"
+              href="#programs"
+              data-enroll-program={p.title}
+            >
               {p.apply}
             </a>
           </div>
@@ -244,35 +258,21 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
           <p class="pbody">{a.programs.riskFree.body}</p>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="apply" class="sect sect-contact">
-    <div class="wrap d-flex flex-column gap-4 align-items-start">
-      <ScriptTitle index="05">{a.apply.eyebrow}</ScriptTitle>
-      <h2 class="h2">{a.apply.title}</h2>
-      <p class="lede lede-640">{a.apply.body}</p>
       <AcademyApply
         client:load
-        programs={programs.map(({ title, apply }) => ({ title, apply }))}
+        programs={programs.map(({ title }) => title)}
         enroll={home.enroll}
         common={common}
         lang={lang}
       />
-      <p class="pbody">
-        {a.apply.portalPrompt}
-        <a href={a.apply.portalHref} target="_blank" rel="noopener">
-          {a.apply.portalLabel}
-        </a>
-      </p>
     </div>
   </section>
 
-  {/* 6. Graduate stories. */}
-  <section id="stories" class="sect sect-alt">
+  {/* 6. Graduate stories, on white (.sect-contact) to part them from Programs. */}
+  <section id="stories" class="sect sect-contact">
     <div class="wrap d-flex flex-column gap-5">
       <div class="d-flex flex-column gap-3">
-        <ScriptTitle index="06">{a.stories.eyebrow}</ScriptTitle>
+        <ScriptTitle index="05">{a.stories.eyebrow}</ScriptTitle>
         <h2 class="h2">{a.stories.title}</h2>
       </div>
       <div class="grid3">
@@ -314,7 +314,7 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
   <section id="employers" class="sect">
     <div class="wrap d-flex flex-column gap-5">
       <div class="d-flex flex-column gap-3">
-        <ScriptTitle index="07">{a.employers.eyebrow}</ScriptTitle>
+        <ScriptTitle index="06">{a.employers.eyebrow}</ScriptTitle>
         <h2 class="h2">{a.employers.title}</h2>
       </div>
       <div class="grid4 employers-grid">
@@ -333,7 +333,7 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
   <section id="faq" class="sect sect-alt">
     <div class="wrap d-flex flex-column gap-5">
       <div class="d-flex flex-column gap-3">
-        <ScriptTitle index="08">{a.faq.eyebrow}</ScriptTitle>
+        <ScriptTitle index="07">{a.faq.eyebrow}</ScriptTitle>
         <h2 class="h2">{a.faq.title}</h2>
       </div>
       <FaqAccordion items={a.faq.items} lang={lang} />
@@ -343,7 +343,7 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
   <section id="funding" class="sect">
     <div class="wrap d-flex flex-column gap-5">
       <div class="d-flex flex-column gap-3">
-        <ScriptTitle index="09">{a.funding.eyebrow}</ScriptTitle>
+        <ScriptTitle index="08">{a.funding.eyebrow}</ScriptTitle>
         <h2 class="h2">{a.funding.title}</h2>
       </div>
       <div class="grid2">
@@ -372,7 +372,7 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
     client:idle
     t={a.codi}
     lang={lang}
-    applyHref="#apply"
+    applyHref="#programs"
     callHref={a.programs.price.href}
   />
 </Layout>

@@ -12,16 +12,22 @@
     padding-block: 0;
   }
 
+  // With the menu button (below xl): room above and below the logo row, so the open menu
+  // doesn't push it against the top edge.
+  @media (max-width: 1199.98px) {
+    .wrap {
+      padding-block: 24px;
+    }
+  }
   @media (max-width: v.$breakpoint-md) {
     .wrap {
       padding: 24px;
     }
   }
 
-  // The open mobile menu's height, below Bootstrap's lg breakpoint where the Navbar
-  // (expand="lg") collapses. At $breakpoint-md (1000px) it also hit the 992-1000px
-  // desktop menu, making the header 85vh tall there.
-  @media (max-width: 991.98px) {
+  // The open mobile menu's height, below Bootstrap's xl breakpoint where the Navbar
+  // (expand="xl") collapses into the menu button.
+  @media (max-width: 1199.98px) {
     .navbar {
       .navbar-collapse {
         height: 85vh;
@@ -51,14 +57,17 @@
   // The top bar above it (logo row), so --header-h + --social-bar-h is the sticky header.
   --header-h: 80px;
 
+  // The logo row with the menu button (below xl), 24px above and below.
+  @media (max-width: 1199.98px) {
+    --header-h: 86px;
+  }
   @media (max-width: v.$breakpoint-md) {
     --social-bar-h: 36px;
-    --header-h: 86px;
   }
 }
 
 // Every in-page target (#apply, #programs, #dates, #faq, #contactus…) lands below the sticky
-// header instead of under it: "Enroll Now" (/academy/#apply) hid its section's title on phones.
+// header instead of under it: the header CTA (/academy/#programs) hid its section's title on phones.
 // :where() keeps it at zero specificity, so the offsets tuned per section still win.
 :where(main [id]) {
   scroll-margin-top: calc(var(--header-h) + var(--social-bar-h));
@@ -158,8 +167,18 @@
   transform: rotate(180deg);
 }
 
-// Sticky bottom CTA bar, mobile only (shown below the navbar's lg breakpoint via
-// the d-lg-none utility class on the element itself).
+// The menu's links: 24px apart, 12px between 1200 and 1400px wide, where the full row
+// (logo, links, FR/EN, Learn More, Talk With Codi) only just fits on the French Academy pages.
+.main-nav-links {
+  gap: 24px;
+
+  @media (min-width: 1200px) and (max-width: 1399.98px) {
+    gap: 12px;
+  }
+}
+
+// Sticky bottom CTA bar, phones and tablets only (shown below the navbar's xl breakpoint via
+// the d-xl-none utility class on the element itself).
 .mobile-cta-bar {
   position: fixed;
   bottom: 0;
@@ -208,13 +227,13 @@
   }
 }
 
-// Below the navbar's expand breakpoint (lg), the collapsed menu is a block-level
+// Below the navbar's expand breakpoint (xl), the collapsed menu is a block-level
 // dropdown, not the 80px-tall hover row it is on desktop — let items size naturally
 // and stack, and let dropdown submenus sit inline (in flow) instead of floating
 // absolutely over the items below them. This must come AFTER the base .nav-item/
 // .nav-dropdown rules above — same specificity, so source order decides the winner
 // at narrow widths.
-@media (max-width: 991.98px) {
+@media (max-width: 1199.98px) {
   .nav-item {
     height: auto;
     width: 100%;

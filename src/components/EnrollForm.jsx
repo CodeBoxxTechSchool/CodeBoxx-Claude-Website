@@ -107,7 +107,6 @@ export default function EnrollForm({ program, enroll, lang: pageLang, Body = 'di
       )}
       {/* Hidden rather than unmounted after sending, so "Submit again" finds it as it was. */}
       <Body className={status === 'sent' ? 'd-none' : 'd-flex flex-column gap-4'}>
-        <h3 className="ptitle">{enroll.applyTitle}</h3>
         <p className="pbody">
           {enroll.alreadyHave}
           <a
