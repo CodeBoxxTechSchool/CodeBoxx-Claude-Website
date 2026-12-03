@@ -220,14 +220,25 @@
 }
 
 // ---- /academy: the director's photo, at a people-grid card's width ----
+// "Who runs it": the director left, the homepage's Academy Team panel right (stacked on tablets).
+.academy-who {
+  align-items: center;
+}
 .academy-director .person-photo {
   max-width: 240px;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+}
+// The homepage's cut-corner headshots.
+.academy-director .person-photo img,
+.academy-team .person-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  clip-path: polygon(10% 0, 100% 0, 100% 90%, 90% 100%, 0 100%, 0 10%);
+}
+// Four across, two on phones.
+@media (max-width: 575px) {
+  .academy-team.people-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

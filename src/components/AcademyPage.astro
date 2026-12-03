@@ -37,6 +37,9 @@ function rank(t) {
 
 const director = (academyTeam || []).find((p) => /brian peret/i.test(p.name));
 const directorPhoto = director?.photo ? sanityImageUrl(director.photo, { w: 480, q: 75 }) : null;
+// The homepage's Academy Team (Sanity teamMember, group "academy", in the editors' order), on
+// the right half of "Who runs it". Shown only when Sanity answered: the photos live there.
+const team = (academyTeam || []).filter((p) => p.photo);
 
 // Start dates: the portal's, within the next 90 days (src/lib/cohorts.js); the site is
 // rebuilt every day, so a date leaves the list once it has passed.
@@ -120,24 +123,53 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
   <section class="sect sect-alt">
     <div class="wrap d-flex flex-column gap-4">
       <ScriptTitle index="02">{a.director.eyebrow}</ScriptTitle>
-      <div class="person academy-director">
-        {directorPhoto && (
-          <div class="person-photo person-photo-gray">
-            <img src={directorPhoto} alt={a.director.name} loading="lazy" />
-          </div>
-        )}
-        <div class="d-flex flex-column gap-2">
-          <h2 class="h2 h2-tight">{a.director.name}</h2>
-          <span class="person-role">{a.director.role}</span>
-          <div class="d-flex gap-4 flex-wrap">
-            <a class="link-tag" href={a.director.profileHref}>
-              {a.director.profileLabel}
-            </a>
-            <a class="link-tag" href={a.director.linkedin} target="_blank" rel="noopener">
-              {a.director.linkedinLabel}
-            </a>
+      <div class="grid2 academy-who">
+        <div class="person academy-director">
+          {directorPhoto && (
+            <div class="person-photo person-photo-gray">
+              <img src={directorPhoto} alt={a.director.name} loading="lazy" />
+            </div>
+          )}
+          <div class="d-flex flex-column gap-2">
+            <h2 class="h2 h2-tight">{a.director.name}</h2>
+            <span class="person-role">{a.director.role}</span>
+            <div class="d-flex gap-4 flex-wrap">
+              <a class="link-tag" href={a.director.profileHref}>
+                {a.director.profileLabel}
+              </a>
+              <a class="link-tag" href={a.director.linkedin} target="_blank" rel="noopener">
+                {a.director.linkedinLabel}
+              </a>
+            </div>
           </div>
         </div>
+        {team.length > 0 && (
+          <div class="panel">
+            <span class="kicker">{home.academyTopics.team.teamLabel}</span>
+            <div class="people-grid people-grid-4 academy-team">
+              {team.map((person) => (
+                <div class="person">
+                  <div class="person-photo person-photo-gray">
+                    <img
+                      src={sanityImageUrl(person.photo, { w: 480, q: 75 })}
+                      alt={person.name}
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="d-flex flex-column gap-1">
+                    <span class="person-name">{person.name}</span>
+                    <span class="person-role">{person.role}</span>
+                    {person.linkedin && (
+                      <a class="link-tag" href={person.linkedin} target="_blank" rel="noopener">
+                        {home.linkedIn}
+                      </a>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   </section>
