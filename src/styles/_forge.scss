@@ -4,15 +4,24 @@
 // palette only: navy for the "owned hardware" surfaces, blue for action, with the
 // three lane colours in the local-first section carrying meaning (local / logged /
 // never). Every class is prefixed fg- so nothing here leaks into other pages.
+//
+// Type follows the site's design system, like /solutions: section titles at the homepage's
+// statement size (.pipe-title), the hero at /academy's (.page-hero-title/-lede), card titles at
+// .pipe-name, body text on the dark bands at the lede size; numbered pills over the titles.
+// Also used by /crewkit-forge-20/dive-deeper (ForgeDeep.astro) and /corporate-training.
 
 $fg-ink: v.$navy-900;
 
-.fg-h2 {
-  font-size: 40px;
-  letter-spacing: -0.01em;
-  line-height: 1.08;
+.h2.fg-h2 {
+  font-size: clamp(36px, 4.6vw, 60px);
+  font-weight: v.$weight-black;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
   text-wrap: balance;
   max-width: 18ch;
+}
+.h2.fg-h2:not(.h2-inverse) {
+  color: v.$navy-500;
 }
 
 .fg-actions {
@@ -52,20 +61,21 @@ $fg-ink: v.$navy-900;
 }
 .fg-hero-title {
   margin: 0;
-  max-width: 13ch;
-  font-size: 68px;
+  max-width: min(14ch, 100%);
+  overflow-wrap: break-word;
+  font-size: clamp(40px, 5.6vw, 72px);
   font-weight: v.$weight-black;
-  line-height: 1.02;
+  line-height: 1.04;
   letter-spacing: -0.02em;
   color: v.$neutral-0;
   text-wrap: balance;
 }
 .fg-hero-lede {
   margin: 0;
-  max-width: 600px;
-  font-size: 18px;
-  line-height: 28px;
-  color: rgba(255, 255, 255, 0.8);
+  max-width: 640px;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.88);
 }
 
 // ---- Manifesto ----
@@ -75,8 +85,8 @@ $fg-ink: v.$navy-900;
 }
 .fg-manifesto-line {
   margin: 0;
-  max-width: 16ch;
-  font-size: clamp(40px, 6vw, 88px);
+  max-width: 18ch;
+  font-size: clamp(36px, 4.6vw, 60px);
   font-weight: v.$weight-black;
   line-height: 1.02;
   letter-spacing: -0.025em;
@@ -92,15 +102,16 @@ $fg-ink: v.$navy-900;
 }
 .fg-pillar-title {
   margin: 0;
-  font-size: 22px;
-  font-weight: v.$weight-bold;
+  font-size: 26px;
+  font-weight: v.$weight-black;
+  letter-spacing: -0.01em;
   color: v.$neutral-0;
 }
 .fg-pillar-body {
   margin: 0;
-  font-size: 15px;
-  line-height: 24px;
-  color: rgba(255, 255, 255, 0.7);
+  font-size: v.$text-body;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 // ---- Who needs a Data Center? ----
@@ -262,10 +273,10 @@ $fg-ink: v.$navy-900;
   }
 }
 .fg-step-word {
-  font-size: 40px;
+  font-size: 26px;
   font-weight: v.$weight-black;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: v.$navy-500;
 }
 
@@ -277,9 +288,9 @@ $fg-ink: v.$navy-900;
 .fg-local-body {
   margin: 0;
   max-width: 560px;
-  font-size: 15px;
-  line-height: 24px;
-  color: rgba(255, 255, 255, 0.75);
+  font-size: v.$text-body;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.9);
 }
 .fg-lanes {
   list-style: none;
@@ -367,9 +378,9 @@ $fg-ink: v.$navy-900;
 .fg-visible-body {
   margin: 0;
   max-width: 480px;
-  font-size: 16px;
-  line-height: 26px;
-  color: rgba(255, 255, 255, 0.78);
+  font-size: v.$text-body;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 // ---- Workload ----
@@ -399,15 +410,16 @@ $fg-ink: v.$navy-900;
   }
 }
 .fg-plan-name {
-  font-size: 36px;
+  font-size: 26px;
   font-weight: v.$weight-black;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: v.$navy-500;
 }
 .fg-plan-go {
-  align-self: flex-end;
-  font-size: 24px;
+  align-self: flex-start;
+  font-size: v.$text-body;
+  font-weight: v.$weight-bold;
   color: v.$blue-text;
 }
 .fg-options-title {
@@ -453,8 +465,9 @@ $fg-ink: v.$navy-900;
 }
 .fg-proof-title {
   margin: 0;
-  font-size: 24px;
-  font-weight: v.$weight-bold;
+  font-size: 26px;
+  font-weight: v.$weight-black;
+  letter-spacing: -0.01em;
   color: v.$navy-500;
 }
 
@@ -478,10 +491,12 @@ $fg-ink: v.$navy-900;
 }
 .fg-cta-title {
   margin: 0;
-  font-size: clamp(44px, 7vw, 96px);
+  max-width: 18ch;
+  font-size: clamp(36px, 4.6vw, 60px);
   font-weight: v.$weight-black;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
   color: v.$neutral-0;
 }
 .fg-cta-kicker {
@@ -493,20 +508,14 @@ $fg-ink: v.$navy-900;
 .fg-cta-body {
   margin: 0;
   max-width: 620px;
-  font-size: 16px;
-  line-height: 26px;
-  color: rgba(255, 255, 255, 0.75);
+  font-size: v.$text-body;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 @media (max-width: v.$breakpoint-md) {
   .fg-hero {
     padding: 88px 0 80px;
-  }
-  .fg-hero-title {
-    font-size: 42px;
-  }
-  .fg-h2 {
-    font-size: 30px;
   }
   .fg-manifesto,
   .fg-cta {

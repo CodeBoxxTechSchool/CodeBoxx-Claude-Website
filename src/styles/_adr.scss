@@ -11,15 +11,20 @@ $adr-gold-ink: #7d5f2e;
 $adr-ink: v.$navy-900;
 $adr-paper: #fbf9f5;
 
-.adr-h2 {
-  font-size: 40px;
-  line-height: 1.08;
-  letter-spacing: -0.01em;
+// Type follows the site's design system, like /solutions and /corporate-training: section
+// titles at the homepage's statement size (.pipe-title), the hero at /academy's
+// (.page-hero-title/-lede), card titles at .ptitle, body text at the lede size, and the
+// numbered pills (ScriptTitle) over the titles. The gold stays as the standard's accent.
+.adr-h2.h2 {
+  font-size: clamp(36px, 4.6vw, 60px);
+  font-weight: v.$weight-black;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
   text-wrap: balance;
   max-width: 20ch;
 }
-.adr-eyebrow-gold {
-  color: $adr-gold;
+.adr-h2:not(.h2-inverse) {
+  color: v.$navy-500;
 }
 .adr-label {
   display: block;
@@ -66,20 +71,21 @@ $adr-paper: #fbf9f5;
 }
 .adr-hero-title {
   margin: 0;
-  max-width: 15ch;
-  font-size: 68px;
+  max-width: min(16ch, 100%);
+  overflow-wrap: break-word;
+  font-size: clamp(40px, 5.6vw, 72px);
   font-weight: v.$weight-black;
-  line-height: 1.03;
-  letter-spacing: -0.025em;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
   color: v.$neutral-0;
   text-wrap: balance;
 }
 .adr-hero-lede {
   margin: 0;
   max-width: 640px;
-  font-size: 19px;
-  line-height: 30px;
-  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.88);
 }
 .adr-hero-meta {
   display: flex;
@@ -152,7 +158,7 @@ $adr-paper: #fbf9f5;
 .adr-idea-quote {
   margin: 0;
   max-width: 18ch;
-  font-size: clamp(38px, 5.5vw, 76px);
+  font-size: clamp(36px, 4.6vw, 60px);
   font-weight: v.$weight-black;
   line-height: 1.04;
   letter-spacing: -0.025em;
@@ -167,9 +173,9 @@ $adr-paper: #fbf9f5;
 
   p {
     margin: 0;
-    font-size: 16px;
-    line-height: 26px;
-    color: rgba(255, 255, 255, 0.78);
+    font-size: v.$text-body;
+    line-height: 20px;
+    color: rgba(255, 255, 255, 0.9);
   }
 }
 .adr-idea-update {
@@ -182,8 +188,8 @@ $adr-paper: #fbf9f5;
   }
   p {
     margin: 0;
-    font-size: 16px;
-    line-height: 26px;
+    font-size: v.$text-body;
+    line-height: 20px;
     color: rgba(255, 255, 255, 0.9);
   }
 }
@@ -324,15 +330,15 @@ $adr-paper: #fbf9f5;
 }
 .adr-article-title {
   margin: 0;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: v.$weight-bold;
   line-height: 1.2;
   color: v.$navy-500;
 }
 .adr-article-means {
   margin: 0;
-  font-size: 15px;
-  line-height: 23px;
+  font-size: v.$text-body;
+  line-height: 20px;
   color: v.$color-text-primary;
 }
 .adr-article-principle {
@@ -363,9 +369,9 @@ $adr-paper: #fbf9f5;
   margin: 8px 0 0;
   padding-left: 16px;
   border-left: 3px solid $adr-gold;
-  font-size: 16px;
-  line-height: 26px;
-  color: rgba(255, 255, 255, 0.82);
+  font-size: v.$text-body;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.9);
 }
 .adr-pledge-list {
   margin: 0;
@@ -544,7 +550,7 @@ $adr-paper: #fbf9f5;
 }
 .adr-init-name {
   margin: 0;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: v.$weight-bold;
   line-height: 26px;
   color: v.$neutral-0;
@@ -579,9 +585,9 @@ $adr-paper: #fbf9f5;
   max-width: 760px;
   padding-left: 16px;
   border-left: 3px solid $adr-gold;
-  font-size: 15px;
-  line-height: 24px;
-  color: rgba(255, 255, 255, 0.82);
+  font-size: v.$text-body;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.9);
 }
 
 // ---- Press ----
@@ -715,7 +721,7 @@ $adr-paper: #fbf9f5;
 .adr-cta-title {
   margin: 0;
   max-width: 18ch;
-  font-size: clamp(40px, 6vw, 80px);
+  font-size: clamp(36px, 4.6vw, 60px);
   font-weight: v.$weight-black;
   line-height: 1.03;
   letter-spacing: -0.025em;
@@ -725,9 +731,9 @@ $adr-paper: #fbf9f5;
 .adr-cta-body {
   margin: 0;
   max-width: 620px;
-  font-size: 17px;
-  line-height: 27px;
-  color: rgba(255, 255, 255, 0.78);
+  font-size: v.$text-body;
+  line-height: 20px;
+  color: rgba(255, 255, 255, 0.9);
 }
 .adr-cta-meta {
   font-size: 12px;
@@ -758,16 +764,6 @@ $adr-paper: #fbf9f5;
 @media (max-width: v.$breakpoint-md) {
   .adr-hero {
     padding: 88px 0 80px;
-  }
-  .adr-hero-title {
-    font-size: 42px;
-  }
-  .adr-hero-lede {
-    font-size: 17px;
-    line-height: 27px;
-  }
-  .adr-h2 {
-    font-size: 30px;
   }
   .adr-worry-grid,
   .adr-pledge-grid,

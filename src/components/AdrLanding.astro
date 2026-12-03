@@ -8,6 +8,8 @@
 // with its move since Version 1.0.
 // Styles in src/styles/_adr.scss.
 import AdrExplorer from './AdrExplorer';
+// The site's numbered outline pill ("01 — The Pipeline"), rendered at build time.
+import { ScriptTitle } from './landing/shared';
 
 const { t, pageUrl } = Astro.props;
 const dl = { href: t.pdf.href, download: t.pdf.file };
@@ -45,7 +47,7 @@ const share = {
 <section class="sect adr-worry">
   <div class="wrap adr-worry-grid">
     <div class="d-flex flex-column gap-3">
-      <p class="eyebrow">{t.worry.eyebrow}</p>
+      <ScriptTitle index="01">{t.worry.eyebrow}</ScriptTitle>
       <h2 class="h2 adr-h2">{t.worry.title}</h2>
       <p class="lede">{t.worry.body}</p>
     </div>
@@ -68,7 +70,9 @@ const share = {
 
 <section class="adr-idea">
   <div class="wrap adr-idea-inner">
-    <p class="eyebrow adr-eyebrow-gold">{t.idea.eyebrow}</p>
+    <ScriptTitle index="02" dark>
+      {t.idea.eyebrow}
+    </ScriptTitle>
     <blockquote class="adr-idea-quote">{t.idea.quote}</blockquote>
     <div class="adr-idea-body">
       {t.idea.body.map((p) => (
@@ -85,7 +89,7 @@ const share = {
 <section class="sect adr-standard" id="standard">
   <div class="wrap d-flex flex-column gap-4">
     <div class="d-flex flex-column gap-3">
-      <p class="eyebrow">{t.fears.eyebrow}</p>
+      <ScriptTitle index="03">{t.fears.eyebrow}</ScriptTitle>
       <h2 class="h2 adr-h2">{t.fears.title}</h2>
       <p class="lede lede-640">{t.fears.lede}</p>
     </div>
@@ -96,7 +100,9 @@ const share = {
 <section class="sect adr-pledge">
   <div class="wrap adr-pledge-grid">
     <div class="d-flex flex-column gap-3">
-      <p class="eyebrow adr-eyebrow-gold">{t.pledge.eyebrow}</p>
+      <ScriptTitle index="04" dark>
+        {t.pledge.eyebrow}
+      </ScriptTitle>
       <h2 class="h2 h2-inverse adr-h2">{t.pledge.title}</h2>
       <p class="adr-pledge-close">{t.pledge.close}</p>
     </div>
@@ -111,7 +117,7 @@ const share = {
 <section class="sect adr-redlines">
   <div class="wrap adr-redlines-grid">
     <div class="d-flex flex-column gap-3">
-      <p class="eyebrow">{t.redlines.eyebrow}</p>
+      <ScriptTitle index="05">{t.redlines.eyebrow}</ScriptTitle>
       <h2 class="h2 adr-h2">{t.redlines.title}</h2>
       <p class="lede">{t.redlines.lede}</p>
     </div>
@@ -126,7 +132,7 @@ const share = {
 <section class="sect adr-ladder">
   <div class="wrap d-flex flex-column gap-5">
     <div class="d-flex flex-column gap-3">
-      <p class="eyebrow">{t.ladder.eyebrow}</p>
+      <ScriptTitle index="06">{t.ladder.eyebrow}</ScriptTitle>
       <h2 class="h2 adr-h2">{t.ladder.title}</h2>
       <p class="lede lede-640">{t.ladder.lede}</p>
     </div>
@@ -146,7 +152,9 @@ const share = {
 <section class="sect adr-landscape">
   <div class="wrap d-flex flex-column gap-5">
     <div class="d-flex flex-column gap-3">
-      <p class="eyebrow adr-eyebrow-gold">{t.landscape.eyebrow}</p>
+      <ScriptTitle index="07" dark>
+        {t.landscape.eyebrow}
+      </ScriptTitle>
       <h2 class="h2 h2-inverse adr-h2">{t.landscape.title}</h2>
       <p class="lede lede-640 lede-inverse">{t.landscape.lede}</p>
     </div>
@@ -180,7 +188,7 @@ const share = {
   <div class="wrap adr-press-grid">
     <div class="d-flex flex-column gap-4">
       <div class="d-flex flex-column gap-3">
-        <p class="eyebrow">{t.press.eyebrow}</p>
+        <ScriptTitle index="08">{t.press.eyebrow}</ScriptTitle>
         <h2 class="h2 adr-h2">{t.press.title}</h2>
       </div>
       <dl class="adr-facts">
@@ -214,7 +222,7 @@ const share = {
 <section class="sect adr-adopt">
   <div class="wrap d-flex flex-column gap-5">
     <div class="d-flex flex-column gap-3">
-      <p class="eyebrow">{t.adopt.eyebrow}</p>
+      <ScriptTitle index="09">{t.adopt.eyebrow}</ScriptTitle>
       <h2 class="h2 adr-h2">{t.adopt.title}</h2>
       <p class="lede lede-640">{t.adopt.lede}</p>
     </div>
