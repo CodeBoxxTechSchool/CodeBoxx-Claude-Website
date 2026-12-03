@@ -456,7 +456,6 @@ export default {
   enroll: {
     kicker: 'Inscription',
     titles: { fsd: 'Développeur full-stack natif en IA', ai: 'Technologue IA avancé' },
-    applyTitle: "Postulez à l'Académie CodeBoxx.",
     alreadyHave: 'Vous avez déjà un compte sur le portail ? ',
     logIn: 'Connectez-vous',
     firstPlaceholder: 'Prénom',

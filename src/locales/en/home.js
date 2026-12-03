@@ -440,7 +440,6 @@ export default {
   enroll: {
     kicker: 'Enroll',
     titles: { fsd: 'AI Native Full-Stack Developer', ai: 'Advanced AI Technologist' },
-    applyTitle: 'Apply to CodeBoxx Academy.',
     alreadyHave: 'Already have a portal account? ',
     logIn: 'Log in',
     firstPlaceholder: 'First',
