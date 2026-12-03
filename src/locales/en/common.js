@@ -62,5 +62,21 @@ export default {
       ['Terms and Conditions', '/terms-conditions'],
     ],
     copyright: 'Copyright © 2026 CodeBoxx Technology Corporation. All Rights Reserved.',
+    // The AI newsletter's sign-up box. Changing `consent` (here or in French) needs a new
+    // NEWSLETTER_CONSENT_VERSION in src/lib/newsletter.js: the portal keeps which wording was read.
+    newsletter: {
+      title: 'The CodeBoxx AI newsletter',
+      lead: 'News from the AI makers and the coding tools, in a few short lines, every week.',
+      emailLabel: 'Email address',
+      invalidEmail: 'Enter a valid email address.',
+      submit: 'Subscribe',
+      sending: 'Subscribing…',
+      consent:
+        'By subscribing, you agree to receive the CodeBoxx AI newsletter by email every week. You can unsubscribe at any time.',
+      privacyLink: 'Privacy Policy',
+      sent: 'Thanks for subscribing. The next issue will reach you by email.',
+      error: 'Something went wrong. Please try again.',
+      busy: 'Too many attempts. Please wait a minute and try again.',
+    },
   },
 };

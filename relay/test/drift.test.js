@@ -8,6 +8,8 @@ import venturesEn from '../../src/locales/en/ventures.js';
 import venturesFr from '../../src/locales/fr/ventures.js';
 import businessEn from '../../src/locales/en/businessContact.js';
 import businessFr from '../../src/locales/fr/businessContact.js';
+import { NEWSLETTER_CONSENT_VERSION } from '../../src/lib/newsletter.js';
+import { validateNewsletter } from '../newsletter.js';
 import { CONTACT_TOPICS, COUNTRY_CODES, HEARD_ABOUT, PROJECT_TYPES } from '../lists.js';
 
 test('the relay accepts exactly the countries the site offers', () => {
@@ -40,4 +42,10 @@ test('the relay accepts exactly the topics the business contact form offers', ()
       [...CONTACT_TOPICS]
     );
   }
+});
+
+test('the relay accepts the consent version the newsletter box sends', () => {
+  const body = { email: 'ada@example.com', lang: 'en', submissionId: crypto.randomUUID() };
+  const result = validateNewsletter({ ...body, consentVersion: NEWSLETTER_CONSENT_VERSION });
+  assert.equal(result.ok, true);
 });

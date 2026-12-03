@@ -12,6 +12,7 @@ import {
   validateContact,
   validatePitch,
 } from './forms.js';
+import { toNewsletter, validateNewsletter } from './newsletter.js';
 import { dequeue, enqueue, queueStats, startResending } from './outbox.js';
 import { isRetryable, sendToPortal } from './portal.js';
 
@@ -30,6 +31,7 @@ const routes = {
   '/api/contact': { POST: submission('contact', validateContact, toContact) },
   '/api/pitch': { POST: submission('pitch', validatePitch, toPitch) },
   '/api/careers': { POST: submission('careers', validateCareers, toCareers) },
+  '/api/newsletter': { POST: submission('newsletter', validateNewsletter, toNewsletter) },
 };
 
 /**
