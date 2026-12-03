@@ -162,12 +162,6 @@ p.ct-body-inverse {
 }
 
 // ---- Formats ----
-// The card's link at the site's link size (/solutions' "Talk to a specialist →"), under the text.
-.fg-plan-go.ct-format-go {
-  align-self: flex-start;
-  font-size: v.$text-body;
-  font-weight: v.$weight-bold;
-}
 div.ct-format:hover {
   transform: none;
   border-color: v.$neutral-200;
