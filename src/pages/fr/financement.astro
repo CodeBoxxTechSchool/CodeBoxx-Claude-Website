@@ -3,6 +3,8 @@
 import Layout from '../../layouts/Layout.astro';
 import HeroVideo from '../../components/HeroVideo.astro';
 import RichParagraph from '../../components/RichParagraph.astro';
+// The site's numbered outline pill ("01 — The paths"), as on /academy; rendered at build time.
+import { ScriptTitle } from '../../components/landing/shared';
 import common from '../../locales/fr/common';
 import financing from '../../locales/fr/financing';
 ---
@@ -18,8 +20,8 @@ import financing from '../../locales/fr/financing';
     <HeroVideo />
     <div class="wrap d-flex flex-column gap-4 align-items-start">
       <span class="pill">{financing.pill}</span>
-      <h1 class="band-title">{financing.band.title}</h1>
-      <p class="band-lede">{financing.band.lede}</p>
+      <h1 class="band-title page-hero-title">{financing.band.title}</h1>
+      <p class="page-hero-lede">{financing.band.lede}</p>
       <a class="btn btn-primary" href={financing.schedule.href} target="_blank" rel="noopener">
         {financing.schedule.label}
       </a>
@@ -29,17 +31,14 @@ import financing from '../../locales/fr/financing';
   <section class="sect">
     <div class="wrap d-flex flex-column gap-5">
       <div class="d-flex flex-column gap-3">
-        <p class="eyebrow">{financing.paths.eyebrow}</p>
+        <ScriptTitle index="01">{financing.paths.eyebrow}</ScriptTitle>
         <h2 class="h2">{financing.paths.title}</h2>
         <p class="lede lede-640">{financing.paths.lede}</p>
       </div>
       <div class="grid2">
         {financing.paths.items.map(({ title, subtitle, body, bullets, cta, note }) => (
           <div class="panel">
-            <div class="panel-header-row">
-              <h3 class="ptitle">{title}</h3>
-              <span class="badge bg-brand">{financing.academyBadge}</span>
-            </div>
+            <h3 class="ptitle">{title}</h3>
             <p class="panel-subtitle">{subtitle}</p>
             {body.map((p) => (
               <RichParagraph p={p} lang="fr" />
@@ -75,18 +74,20 @@ import financing from '../../locales/fr/financing';
   </section>
 
   <section class="sect sect-navy">
-    <div class="wrap band-dark-left">
-      <p class="eyebrow eyebrow-brand">{financing.riskFree.eyebrow}</p>
+    <div class="wrap d-flex flex-column gap-3">
+      <ScriptTitle index="02" dark>
+        {financing.riskFree.eyebrow}
+      </ScriptTitle>
       <h2 class="h2 h2-inverse">{financing.riskFree.title}</h2>
       {financing.riskFree.body.map((p) => (
-        <p class="band-body">{p}</p>
+        <p class="lede lede-640 lede-inverse">{p}</p>
       ))}
     </div>
   </section>
 
   <section class="sect">
     <div class="wrap d-flex flex-column gap-3">
-      <p class="eyebrow">{financing.beyond.eyebrow}</p>
+      <ScriptTitle index="03">{financing.beyond.eyebrow}</ScriptTitle>
       <h2 class="h2">{financing.beyond.title}</h2>
       <div class="d-flex flex-column gap-3 lede-640">
         {financing.beyond.body.map((p) => (
@@ -99,7 +100,7 @@ import financing from '../../locales/fr/financing';
   <section class="sect sect-contact">
     <div class="wrap grid2">
       <div class="d-flex flex-column gap-3">
-        <p class="eyebrow">{financing.ask.eyebrow}</p>
+        <ScriptTitle index="04">{financing.ask.eyebrow}</ScriptTitle>
         <h2 class="h2">{financing.ask.title}</h2>
         <p class="lede">{financing.ask.lede}</p>
         <div class="d-flex gap-3 flex-wrap">

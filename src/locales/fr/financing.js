@@ -16,7 +16,6 @@ export default {
     label: 'Planifier un appel',
     href: 'https://calendly.com/raina-dejute-codeboxx/30min',
   },
-  academyBadge: 'Académie',
   paths: {
     eyebrow: 'LES OPTIONS',
     title: 'Plusieurs options de paiement pour investir dans votre avenir',

@@ -47,7 +47,7 @@ const NAV_STRUCTURE = [
     href: '/academy/',
     items: [
       ['academyCourses', '/academy/#programs'],
-      ['academyCalendar', '/academy/#dates'],
+      // Calendar (academyCalendar, /academy/#dates) is off the menus until there is a calendar.
       ['academyFinancing', '/financing'],
       ['academyFaq', '/academy/#faq'],
     ],
@@ -304,7 +304,6 @@ function buildFooterColumns(lang, pathname, strings) {
       title: strings.footer.columns.academy.title,
       items: [
         { label: nav.academyCourses, href: href('/academy/#programs') },
-        { label: nav.academyCalendar, href: href('/academy/#dates') },
         { label: nav.academyFinancing, href: href('/financing') },
         { label: nav.academyFaq, href: href('/academy/#faq') },
       ],
