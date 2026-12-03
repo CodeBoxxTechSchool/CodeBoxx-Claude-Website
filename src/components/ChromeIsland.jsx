@@ -219,7 +219,10 @@ export function TopBar({
         {strings.actions.skipToContent}
       </a>
       <header className="site-header">
-        <Navbar expand="lg" expanded={expanded} onToggle={setExpanded}>
+        {/* The full menu needs about 1200px (the French Academy pages, with their extra
+            Learn More button, are the widest); below that it's the menu button (xl), with
+            tighter gaps between 1200 and 1400px so the row never wraps. */}
+        <Navbar expand="xl" expanded={expanded} onToggle={setExpanded}>
           <Container fluid className="wrap">
             <Navbar.Brand href={localizedHref('#top', lang, pathname)} className="p-0">
               <Logo width={168} label="CodeBoxx Technology" />
@@ -230,17 +233,17 @@ export function TopBar({
               lang={lang}
               pathname={pathname}
               hrefOverride={langHref}
-              className="lang-toggle-mobile d-lg-none ms-auto me-2"
+              className="lang-toggle-mobile d-xl-none ms-auto me-2"
             />
             <Navbar.Toggle aria-controls="main-nav" />
             <Navbar.Collapse id="main-nav">
-              <Nav className="flex-wrap gap-4 mx-lg-auto">
+              <Nav className="main-nav-links flex-wrap mx-xl-auto">
                 {nav.map((n) => (
                   <NavItem key={n.key} item={n} onNavigate={() => setExpanded(false)} />
                 ))}
               </Nav>
             </Navbar.Collapse>
-            <div className="d-none d-lg-flex align-items-center gap-3 flex-shrink-0">
+            <div className="d-none d-xl-flex align-items-center gap-2 gap-xxl-3 flex-shrink-0">
               <LanguageToggle lang={lang} pathname={pathname} hrefOverride={langHref} />
               <Button size="sm" variant="outline-primary" href={ctaButton.href}>
                 {ctaButton.label}
@@ -255,7 +258,7 @@ export function TopBar({
         </Navbar>
         <SocialBar strings={strings} />
       </header>
-      <div className="mobile-cta-bar d-lg-none">
+      <div className="mobile-cta-bar d-xl-none">
         <Button variant="outline-primary" href={mobileButton.href} onClick={mobileButton.onClick}>
           {mobileButton.label}
         </Button>
