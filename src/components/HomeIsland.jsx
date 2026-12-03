@@ -1,14 +1,12 @@
 import React from 'react';
-import { Button, Badge, Form, Offcanvas, Spinner } from 'react-bootstrap';
+import { Button, Badge, Form, Offcanvas } from 'react-bootstrap';
 import { TopBar, Footer } from './ChromeIsland';
 import Avatar from './Avatar';
 import EnrollDrawer from './EnrollDrawer';
-import CountryCombobox from './CountryCombobox';
+import ContactForm, { divisionNames as DIVISION_NAMES } from './ContactForm';
 import Logo from './Logo';
 import CyclingHeadline from './CyclingHeadline';
 import { localizedHref, localizedId } from '../lib/i18nRoutes';
-import { pageUrl, useRelaySubmit } from '../lib/useRelaySubmit';
-import { trackLead } from '../lib/trackLead';
 import { ENROLL_OPEN_EVENT } from '../lib/enrollDrawer';
 import { PORTFOLIO } from '../lib/forgeEvidence';
 import { money } from '../lib/forgeFormat';
@@ -1244,53 +1242,9 @@ function Metrics() {
   );
 }
 
-const CONTACT_BLANK = {
-  first: '',
-  last: '',
-  email: '',
-  country: '',
-  phone: '',
-  message: '',
-  website: '',
-};
-
-// The contact form's divisions: the values the relay accepts and the portal routes on
-// (relay/forms.js), unchanged when the homepage pipeline was regrouped.
-const CONTACT_DIVISIONS = ['codeboxx', 'solutions', 'academy', 'ventures'];
-
 function Contact() {
   const { home, lang } = useHomeCtx();
   const contactId = localizedId('contactus', lang);
-  const [f, setF] = React.useState(CONTACT_BLANK);
-  const [division, setDivision] = React.useState('codeboxx');
-  const [mobile, setMobile] = React.useState('yes');
-  const [lg, setLg] = React.useState(lang === 'fr' ? 'fr' : 'en');
-  const [consent, setConsent] = React.useState(false);
-  const { status, submit } = useRelaySubmit('/api/contact');
-  const set = (k) => (e) => setF((v) => Object.assign({}, v, { [k]: e.target.value }));
-  const invalid = f.email.length > 0 && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email);
-  const ready = f.first && f.last && f.email && !invalid && f.country && f.phone && consent;
-  const sending = status === 'sending';
-  const send = async () => {
-    const fields = { ...f, division, mobile, lang: lg, consent, pageUrl: pageUrl() };
-    // Blank again after a success, so a second click can't send the same message twice.
-    if (await submit(fields)) {
-      trackLead({
-        formId: 'contact',
-        language: lang,
-        email: f.email,
-        phone: f.phone,
-        country: f.country,
-      });
-      setF(CONTACT_BLANK);
-      setConsent(false);
-    }
-  };
-  const note = {
-    sent: home.contact.sentNote,
-    error: home.contact.errorNote,
-    busy: home.contact.busyNote,
-  }[status];
   return (
     <section id={contactId} className="sect sect-contact">
       <div className="wrap grid2">
@@ -1306,155 +1260,12 @@ function Contact() {
             <Button href={localizedHref(ACADEMY_APPLY_HREF, lang)}>{home.contact.applyBtn}</Button>
           </div>
         </div>
-        <div className="panel">
-          <h2 className="h2 h2-tight">{home.contact.formTitle}</h2>
-          <div className="d-flex flex-column gap-2">
-            <span className="field-label">{home.contact.divisionLabel}</span>
-            <div className="d-flex gap-2 flex-wrap">
-              {CONTACT_DIVISIONS.map((id) => (
-                <Form.Check
-                  key={id}
-                  id={'contact-division-' + id}
-                  type="checkbox"
-                  checked={division === id}
-                  onChange={() => setDivision(id)}
-                  label={
-                    id === 'codeboxx'
-                      ? 'CodeBoxx'
-                      : home.divisions[id].name.replace('CodeBoxx ', '')
-                  }
-                />
-              ))}
-            </div>
-          </div>
-          <div className="form-row-2">
-            <Form.Control
-              placeholder={home.contact.firstPlaceholder}
-              value={f.first}
-              onChange={set('first')}
-            />
-            <Form.Control
-              placeholder={home.contact.lastPlaceholder}
-              value={f.last}
-              onChange={set('last')}
-            />
-          </div>
-          <Form.Group>
-            <Form.Control
-              placeholder={home.contact.emailPlaceholder}
-              value={f.email}
-              isInvalid={invalid}
-              onChange={set('email')}
-            />
-            <Form.Control.Feedback type="invalid">
-              {home.contact.invalidEmail}
-            </Form.Control.Feedback>
-          </Form.Group>
-          <div className="form-row-2">
-            <CountryCombobox
-              id="contact-country"
-              label={home.enroll.countryLabel}
-              lang={lang}
-              value={f.country}
-              onChange={(country) => setF((v) => ({ ...v, country }))}
-              strings={home.enroll}
-            />
-            <Form.Control
-              className="align-self-end"
-              placeholder={home.contact.phonePlaceholder}
-              value={f.phone}
-              onChange={set('phone')}
-            />
-          </div>
-          <div className="d-flex flex-column gap-2">
-            <span className="field-label">{home.contact.mobileQ}</span>
-            <div className="d-flex gap-2">
-              <Form.Check
-                id="contact-mobile-yes"
-                type="checkbox"
-                checked={mobile === 'yes'}
-                onChange={() => setMobile('yes')}
-                label={home.contact.yes}
-              />
-              <Form.Check
-                id="contact-mobile-no"
-                type="checkbox"
-                checked={mobile === 'no'}
-                onChange={() => setMobile('no')}
-                label={home.contact.no}
-              />
-            </div>
-          </div>
-          <div className="d-flex flex-column gap-2">
-            <span className="field-label">{home.contact.languageQ}</span>
-            <div className="d-flex gap-2">
-              <Form.Check
-                id="contact-lang-en"
-                type="checkbox"
-                checked={lg === 'en'}
-                onChange={() => setLg('en')}
-                label={home.contact.english}
-              />
-              <Form.Check
-                id="contact-lang-fr"
-                type="checkbox"
-                checked={lg === 'fr'}
-                onChange={() => setLg('fr')}
-                label={home.contact.french}
-              />
-            </div>
-          </div>
-          <Form.Group>
-            <Form.Label htmlFor="contact-message">{home.contact.messageLabel}</Form.Label>
-            <Form.Control
-              id="contact-message"
-              as="textarea"
-              rows={4}
-              maxLength={2000}
-              value={f.message}
-              onChange={set('message')}
-            />
-          </Form.Group>
-          <div className="d-flex gap-2 align-items-start">
-            <Form.Check
-              type="checkbox"
-              checked={consent}
-              onChange={(e) => setConsent(e.target.checked)}
-              aria-label={home.contact.consentTextPart1}
-            />
-            <span className="consent-text">
-              {home.contact.consentTextPart1}
-              <a href="mailto:info@codeboxx.com">info@codeboxx.com</a>
-              {home.contact.consentTextPart2}
-              <a href={localizedHref('/privacy-policy', lang)}>{home.contact.consentLinkText}</a>
-              {home.contact.consentTextPart3}
-            </span>
-          </div>
-          <div className="enroll-hp" aria-hidden="true">
-            <input
-              type="text"
-              name="website"
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-              value={f.website}
-              onChange={set('website')}
-            />
-          </div>
-          <div className="rule" />
-          <div className="form-actions">
-            <span
-              className={'form-actions-note' + (status === 'sent' ? ' sent' : note ? ' error' : '')}
-              aria-live="polite"
-            >
-              {note ?? home.contact.notSentNote}
-            </span>
-            <Button size="lg" disabled={!ready || sending} onClick={send}>
-              {sending && <Spinner size="sm" aria-hidden="true" />}
-              {sending ? home.contact.sending : home.contact.submit}
-            </Button>
-          </div>
-        </div>
+        <ContactForm
+          contact={home.contact}
+          enroll={home.enroll}
+          divisions={DIVISION_NAMES(home)}
+          lang={lang}
+        />
       </div>
     </section>
   );

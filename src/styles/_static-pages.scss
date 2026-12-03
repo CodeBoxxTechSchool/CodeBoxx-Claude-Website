@@ -588,3 +588,9 @@
     transform: none;
   }
 }
+
+// ---- Landing-page Forms (LandingForms.astro): on the dark theme, the white form panels keep the
+// site's link color (.sect-steel makes links white). ----
+.lp-forms.sect-steel .panel a:not(.btn) {
+  color: v.$blue-text;
+}
