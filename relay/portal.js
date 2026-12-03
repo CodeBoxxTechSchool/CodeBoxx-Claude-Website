@@ -6,6 +6,8 @@ export const KINDS = {
   contact: { path: '/api/v1/form-submissions', received: [201] },
   pitch: { path: '/api/v1/form-submissions', received: [201] },
   careers: { path: '/api/v1/form-submissions', received: [201] },
+  // 200: the address is already subscribed, which the visitor must not see as a failure.
+  newsletter: { path: '/api/v1/newsletter/subscriptions', received: [200, 201] },
 };
 
 /**

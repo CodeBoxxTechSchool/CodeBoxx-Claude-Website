@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { after, before, beforeEach, test } from 'node:test';
 import { enqueue, resendQueued } from '../outbox.js';
 import { createServer } from '../server.js';
-import { base64, CAREERS, CONTACT, FULL, PDF, PITCH, VALID } from './fixtures.js';
+import { base64, CAREERS, CONTACT, FULL, NEWSLETTER, PDF, PITCH, VALID } from './fixtures.js';
 
 const API_KEY = 'test-key';
 const NOW = Date.parse('2026-09-29T12:00:00Z');
@@ -199,6 +199,43 @@ test('forwards contact, pitch and careers submissions to the portal, queuing onl
   assert.deepEqual(portalRequests.at(-1).body.cv, CAREERS.cv);
 });
 
+test('forwards a newsletter sign-up, answering 200 when the address was already subscribed', async () => {
+  for (const [status, expected, queues] of [
+    [201, 200, false],
+    [200, 200, false],
+    [400, 502, false],
+    [404, 502, false],
+    [409, 502, false],
+    [503, 502, true],
+  ]) {
+    await rm(outboxDir, { recursive: true, force: true });
+    portalStatus = status;
+    await expect(await post('/api/newsletter', NEWSLETTER), expected);
+    const request = portalRequests.at(-1);
+    assert.equal(request.url, '/api/v1/newsletter/subscriptions');
+    assert.equal(request.headers['api-key'], API_KEY);
+    assert.deepEqual(request.body, {
+      submissionId: ID,
+      email: 'ada@example.com',
+      language: 'fr',
+      consentVersion: 'website-2026-12',
+      consentAt: '2026-09-29T12:00:00.000Z',
+      pageUrl: 'https://codeboxx.ai/fr/blogue/',
+    });
+    assert.deepEqual(await queued(), queues ? [`${ID}.json`] : [], `newsletter ${status}`);
+  }
+  const file = JSON.parse(await readFile(join(outboxDir, `${ID}.json`), 'utf8'));
+  assert.equal(file.kind, 'newsletter');
+});
+
+test('rejects a newsletter sign-up the portal would refuse without calling it', async () => {
+  await expect(await post('/api/newsletter', { ...NEWSLETTER, consentVersion: undefined }), 400);
+  await expect(await post('/api/newsletter', { ...NEWSLETTER, website: 'spam' }), 200);
+  assert.equal(portalRequests.length, 0);
+  assert.match(logs[0], /^POST \/api\/newsletter 400 \d+ms invalid=consentVersion$/);
+  assert.match(logs[1], /200 \d+ms honeypot$/);
+});
+
 test('takes a body of up to 8 MB on the careers route only', async () => {
   await expect(await post('/api/contact', { ...CONTACT, pad: 'x'.repeat(16 * 1024) }), 413);
   const pdf = Buffer.concat([PDF, Buffer.alloc(5 * MB - PDF.length, 0x20)]);
@@ -330,6 +367,8 @@ test('logs no personal data', async () => {
   await post('/api/pitch', { ...PITCH, phone: 'x' });
   await post('/api/careers', CAREERS);
   await post('/api/careers', { ...CAREERS, startDate: 'x', cv: { ...CAREERS.cv, content: 'x' } });
+  await post('/api/newsletter', NEWSLETTER);
+  await post('/api/newsletter', { ...NEWSLETTER, lang: 'de' });
   const text = logs.join('\n').toLowerCase();
   const cv = CAREERS.cv.content.slice(0, 12).toLowerCase();
   for (const value of [

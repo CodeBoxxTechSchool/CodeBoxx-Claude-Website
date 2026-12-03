@@ -1,6 +1,7 @@
 import React from 'react';
 import { Navbar, Nav, Container, Button } from 'react-bootstrap';
 import Logo from './Logo';
+import NewsletterSignup from './NewsletterSignup';
 import { localizedHref } from '../lib/i18nRoutes';
 import { ENROLL_OPEN_EVENT } from '../lib/enrollDrawer';
 import { SOCIAL_LINKS } from '../lib/social';
@@ -356,6 +357,7 @@ export function Footer({ lang, pathname, strings }) {
             ))}
           </div>
         </div>
+        <NewsletterSignup lang={lang} pathname={pathname} t={strings.footer.newsletter} />
         <div className="footer-rule" />
         <LicensureNotice lang={lang} strings={strings} />
         <div className="d-flex justify-content-between gap-4 footer-meta">

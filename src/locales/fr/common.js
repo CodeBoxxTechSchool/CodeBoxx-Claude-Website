@@ -54,5 +54,20 @@ export default {
       ['Conditions générales', '/terms-conditions'],
     ],
     copyright: 'Copyright © 2026 CodeBoxx Technology Corporation. Tous droits réservés.',
+    // See common.js (EN): changing `consent` needs a new NEWSLETTER_CONSENT_VERSION.
+    newsletter: {
+      title: 'L’infolettre IA de CodeBoxx',
+      lead: 'Les nouvelles des créateurs d’IA et des outils de programmation, en quelques lignes, chaque semaine.',
+      emailLabel: 'Adresse courriel',
+      invalidEmail: 'Entrez une adresse courriel valide.',
+      submit: 'M’abonner',
+      sending: 'Abonnement…',
+      consent:
+        'En vous abonnant, vous acceptez de recevoir l’infolettre IA de CodeBoxx par courriel chaque semaine. Vous pouvez vous désabonner en tout temps.',
+      privacyLink: 'Politique de confidentialité',
+      sent: 'Merci de votre abonnement. Vous recevrez le prochain numéro par courriel.',
+      error: 'Une erreur est survenue. Veuillez réessayer.',
+      busy: 'Trop de tentatives. Veuillez patienter une minute, puis réessayer.',
+    },
   },
 };

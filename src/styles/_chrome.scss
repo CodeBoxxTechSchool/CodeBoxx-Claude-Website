@@ -295,6 +295,88 @@
     }
   }
 
+  // The AI newsletter's sign-up box (NewsletterSignup.jsx): text on the left, the form on the right.
+  .footer-newsletter {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px 48px;
+    flex-wrap: wrap;
+    padding: 28px 32px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .footer-newsletter-intro {
+    flex: 1 1 280px;
+    max-width: 420px;
+  }
+  .footer-newsletter-title {
+    margin: 0 0 8px;
+    font-size: v.$text-h2;
+    font-weight: v.$weight-semibold;
+    color: v.$neutral-0;
+  }
+  .footer-newsletter-lead {
+    margin: 0;
+    font-size: v.$text-body;
+    line-height: v.$leading-body;
+    color: rgba(255, 255, 255, 0.72);
+  }
+  .footer-newsletter-form {
+    flex: 1 1 360px;
+    max-width: 520px;
+  }
+  .footer-newsletter-row {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .footer-newsletter-field {
+    flex: 1;
+
+    .invalid-feedback {
+      color: v.$red-300;
+    }
+  }
+  .footer-newsletter-row .btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .footer-newsletter-consent {
+    margin: 10px 0 0;
+    font-size: v.$text-caption;
+    line-height: 18px;
+    color: rgba(255, 255, 255, 0.72);
+
+    a {
+      color: v.$blue-text-on-dark;
+      text-decoration: underline;
+    }
+  }
+  .footer-newsletter-note {
+    margin: 8px 0 0;
+    font-size: v.$text-caption;
+    font-weight: v.$weight-medium;
+
+    &:empty {
+      display: none;
+    }
+    &.sent {
+      color: v.$green-400;
+    }
+    &.error {
+      color: v.$red-300;
+    }
+  }
+  @media (max-width: v.$breakpoint-md) {
+    .footer-newsletter {
+      padding: 24px 20px;
+    }
+  }
+
   .footer-rule {
     height: 1px;
     background: rgba(255, 255, 255, 0.16);

@@ -108,6 +108,16 @@ received the submission, which a queued resend keeps.
   the portal as `extra.projectType`) and `description` (2000 max, sent as `message`); its
   division is always `ventures`.
 
+`POST /api/newsletter` (the AI newsletter's sign-up box in the footer) → the portal's
+`POST /api/v1/newsletter/subscriptions`, with the same honeypot. Requires `email`, `lang`
+(`en`/`fr`, the page's language, which the newsletter is sent in), `consentVersion` (lowercase
+letters, digits, `.` and `-`, 50 max: names the consent wording the visitor read, from
+`NEWSLETTER_CONSENT_VERSION` in `src/lib/newsletter.js`) and `submissionId`, and takes an optional
+`pageUrl`. Pressing Subscribe is the consent, so there is no `consent` field. The relay adds
+`consentAt`, as for the forms. A portal 201 (subscribed) or 200 (already subscribed) answers 200, so
+the visitor never learns whether an address was on the list; a 404 means the portal's newsletter
+switch is off. Only a 5xx or no answer is queued.
+
 `POST /api/careers` (the careers page's application form, **8 MB max**; every other route stays at
 16 KB) → the same portal endpoint, with the same fields, rules and answers as contact and pitch,
 and no division. It also requires `position` (100 max) and `startDate` (`YYYY-MM-DD`, a real date
