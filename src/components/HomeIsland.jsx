@@ -365,7 +365,6 @@ const PIPELINE_META = {
     media: 'academy-classroom',
     links: [
       ['nav', 'academyCourses', '/academy/#programs'],
-      ['nav', 'academyCalendar', ACADEMY_DATES_HREF],
       ['nav', 'academyFinancing', '/financing'],
       ['nav', 'academyFaq', '/academy/#faq'],
       ['action', 'talkWithCodi', '/academy/#codi'],

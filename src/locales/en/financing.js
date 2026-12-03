@@ -21,7 +21,6 @@ export default {
     label: 'Schedule a Call',
     href: 'https://calendly.com/raina-dejute-codeboxx/30min',
   },
-  academyBadge: 'Academy',
   paths: {
     eyebrow: 'THE PATHS',
     title: 'Multiple Payment Options to Help You Invest in Your Future',
