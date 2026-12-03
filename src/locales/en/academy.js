@@ -74,6 +74,12 @@ export default {
   programs: {
     eyebrow: 'Programs',
     title: 'Who it is for, when it runs, and how to apply',
+    // Under the title. The program cards' Learn More opens the enroll form for that program.
+    intro:
+      'Learn more about our programs by clicking on Learn More. We then email you a link to create your student portal account and continue your admission.',
+    portalPrompt: 'Already have a portal account? ',
+    portalLabel: 'Log in to the student portal',
+    portalHref: 'https://portal.codeboxx.dev/Identity/Account/Login',
     whoLabel: 'Who it is for',
     scheduleLabel: 'Schedule',
     startsLabel: 'Next start',
@@ -132,14 +138,6 @@ export default {
       // The first two modules, both programs (confirmed program facts, Oct 2026, CLP-1313).
       body: 'The first two modules of either program are risk-free. If you leave during them, your deposit is refunded.',
     },
-  },
-  apply: {
-    eyebrow: 'Apply',
-    title: 'Registration reserves a seat.',
-    body: 'Pick your program and apply. We then email you a link to create your student portal account and continue your admission.',
-    portalPrompt: 'Already have a portal account? ',
-    portalLabel: 'Log in to the student portal',
-    portalHref: 'https://portal.codeboxx.dev/Identity/Account/Login',
   },
   // 6. Graduate stories (Academy graduates only, never studio clients).
   stories: {
@@ -288,7 +286,7 @@ export default {
         a: [
           [
             'Registration reserves a seat. ',
-            { label: 'Apply here', href: '/academy/#apply' },
+            { label: 'Apply here', href: '/academy/#programs' },
             ', then create your student portal account from the link we email you to continue your admission.',
           ],
         ],

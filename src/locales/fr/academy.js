@@ -54,6 +54,11 @@ export default {
   programs: {
     eyebrow: 'Programmes',
     title: 'À qui ils s’adressent, quand ils ont lieu et comment postuler',
+    intro:
+      'Découvrez nos programmes en cliquant sur En savoir plus. Nous vous enverrons ensuite par courriel un lien pour créer votre compte sur le portail étudiant et poursuivre votre admission.',
+    portalPrompt: 'Vous avez déjà un compte sur le portail? ',
+    portalLabel: 'Se connecter au portail étudiant',
+    portalHref: 'https://portal.codeboxx.dev/Identity/Account/Login',
     whoLabel: 'Pour qui',
     scheduleLabel: 'Horaire',
     startsLabel: 'Prochain départ',
@@ -101,14 +106,6 @@ export default {
       title: 'Période sans risque',
       body: 'Les deux premiers modules de chaque programme sont sans risque. Si vous partez pendant cette période, votre dépôt vous est remboursé.',
     },
-  },
-  apply: {
-    eyebrow: 'Postuler',
-    title: 'L’inscription réserve votre place.',
-    body: 'Choisissez votre programme et postulez. Nous vous enverrons ensuite par courriel un lien pour créer votre compte sur le portail étudiant et poursuivre votre admission.',
-    portalPrompt: 'Vous avez déjà un compte sur le portail? ',
-    portalLabel: 'Se connecter au portail étudiant',
-    portalHref: 'https://portal.codeboxx.dev/Identity/Account/Login',
   },
   stories: {
     eyebrow: 'Diplômés',
@@ -250,7 +247,7 @@ export default {
         a: [
           [
             'L’inscription réserve votre place. ',
-            { label: 'Postulez ici', href: '/fr/academie/#apply' },
+            { label: 'Postulez ici', href: '/fr/academie/#programs' },
             ', puis créez votre compte sur le portail étudiant à partir du lien que nous vous envoyons par courriel pour poursuivre votre admission.',
           ],
         ],

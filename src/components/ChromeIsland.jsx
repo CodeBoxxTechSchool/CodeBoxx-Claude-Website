@@ -196,16 +196,16 @@ export function TopBar({
   const ctaButton =
     cta === 'enroll'
       ? {
-          href: localizedHref('/academy/#apply', lang, pathname),
+          href: localizedHref('/academy/#programs', lang, pathname),
           label: strings.actions.enrollNow,
         }
       : { href: cta === 'contact' ? '#contactus' : contactHref, label: strings.actions.contactUs };
-  // `enrollDrawer`: the page mounts the enroll drawer (/academy's AcademyApply.jsx, the
-  // homepage's HomeIsland.jsx), opened by its event. The mobile bar's button is then always
+  // `enrollDrawer`: the page mounts the enroll drawer (the homepage's HomeIsland.jsx), opened by
+  // its event. /academy doesn't set it: its mobile button leads to #programs like the header's. The mobile bar's button is then always
   // the enroll button (labeled Learn More) and opens it; the href stays as the no-JS fallback.
   const mobileButton = enrollDrawer
     ? {
-        href: localizedHref('/academy/#apply', lang, pathname),
+        href: localizedHref('/academy/#programs', lang, pathname),
         label: strings.actions.enrollNow,
         onClick: (e) => {
           e.preventDefault();

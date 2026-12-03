@@ -44,7 +44,7 @@ const HomeCtx = React.createContext(null);
 // The Academy and Corporate Training live on their own pages; localizedHref sends
 // French visitors to /fr/academie and /fr/formation-entreprise.
 const ACADEMY_HREF = '/academy/';
-const ACADEMY_APPLY_HREF = '/academy/#apply';
+const ACADEMY_APPLY_HREF = '/academy/#programs';
 // Open the enroll drawer on the Full-Stack program (see HomeIsland below). The contact form
 // is #contactus; /contact and /launch redirect here (astro.config.mjs).
 const ENROLL_HASHES = ['#launch', '#contact'];

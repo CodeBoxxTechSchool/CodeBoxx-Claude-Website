@@ -1,42 +1,32 @@
 import React from 'react';
-import { Button } from 'react-bootstrap';
 import EnrollDrawer from './EnrollDrawer';
-import { ENROLL_OPEN_EVENT } from '../lib/enrollDrawer';
 
-// /academy's apply buttons: the page's one island. Each button opens the enroll
-// drawer for its program; the drawer reads the program from the title it gets.
-// `programs` is [{ title, apply }] (academy.js), `enroll` comes from
-// home.js, the same strings the drawer had on the homepage. TopBar's mobile enroll button
-// (Layout's `enrollDrawer`) opens it on the first program via ENROLL_OPEN_EVENT.
+// /academy's enroll drawer: the page's one island. The program cards' Learn More buttons
+// (AcademyPage.astro, `data-enroll-program` = the program's title) open it for their program; the
+// drawer reads the program from that title. Without JS those buttons are plain #programs links.
+// `programs` is the program titles (academy.js); `enroll` comes from home.js, the same strings
+// as the homepage's drawer.
 
 export default function AcademyApply({ programs, enroll, common, lang }) {
   const [course, setCourse] = React.useState(null);
   React.useEffect(() => {
-    const open = () => setCourse(programs[0]?.title ?? null);
-    window.addEventListener(ENROLL_OPEN_EVENT, open);
-    return () => window.removeEventListener(ENROLL_OPEN_EVENT, open);
+    const open = (e) => {
+      const button = e.target.closest?.('[data-enroll-program]');
+      const title = button?.getAttribute('data-enroll-program');
+      if (!title || !programs.includes(title)) return;
+      e.preventDefault();
+      setCourse(title);
+    };
+    document.addEventListener('click', open);
+    return () => document.removeEventListener('click', open);
   }, [programs]);
   return (
-    <React.Fragment>
-      <div className="d-flex gap-3 flex-wrap">
-        {programs.map((p, i) => (
-          <Button
-            key={p.title}
-            size="lg"
-            variant={i === 0 ? 'primary' : 'outline-primary'}
-            onClick={() => setCourse(p.title)}
-          >
-            {p.apply}
-          </Button>
-        ))}
-      </div>
-      <EnrollDrawer
-        course={course}
-        onClose={() => setCourse(null)}
-        home={{ enroll }}
-        common={common}
-        lang={lang}
-      />
-    </React.Fragment>
+    <EnrollDrawer
+      course={course}
+      onClose={() => setCourse(null)}
+      home={{ enroll }}
+      common={common}
+      lang={lang}
+    />
   );
 }
