@@ -6,6 +6,7 @@
 // Us" and the pages' buttons link here; a link with data-contact-topic="<value>" also picks the
 // form's topic. `topic`: the page's default (e.g. training on Corporate Training).
 import BusinessContact from './BusinessContact';
+import { ScriptTitle } from './landing/shared';
 import PitchWidget from './PitchWidget';
 import businessEn from '../locales/en/businessContact';
 import businessFr from '../locales/fr/businessContact';
@@ -16,7 +17,9 @@ import venturesFr from '../locales/fr/ventures';
 import commonEn from '../locales/en/common';
 import commonFr from '../locales/fr/common';
 
-const { lang, topic = 'project' } = Astro.props;
+// `index`: the section's number on pages with numbered pills (/solutions); without it, the
+// plain eyebrow the other business pages use.
+const { lang, topic = 'project', index } = Astro.props;
 const fr = lang === 'fr';
 const t = fr ? businessFr : businessEn;
 const home = fr ? homeFr : homeEn;
@@ -27,7 +30,11 @@ const common = fr ? commonFr : commonEn;
 <section id="contactus" class="sect biz-contact">
   <div class="wrap biz-contact-grid">
     <div class="biz-contact-intro">
-      <p class="eyebrow eyebrow-brand">{t.eyebrow}</p>
+      {index ? (
+        <ScriptTitle index={index}>{t.eyebrow}</ScriptTitle>
+      ) : (
+        <p class="eyebrow eyebrow-brand">{t.eyebrow}</p>
+      )}
       <h2 class="biz-contact-title">{t.title}</h2>
       <p class="lede">{t.lede}</p>
       <ul class="biz-contact-list">

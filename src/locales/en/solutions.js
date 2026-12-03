@@ -10,7 +10,8 @@ export default {
   },
   hero: {
     pill: 'CodeBoxx Solutions',
-    title: 'AI-Native Tools to Re-Shore Your Software',
+    // Non-breaking hyphens (U+2011): the title never breaks inside "AI-Native" or "Re-Shore".
+    title: 'AI‑Native Tools to Re‑Shore Your Software',
     lede: 'The AI-Native workforce evolution platform, built for',
     tools: ['Claude Code', 'Codex', 'Cursor', 'Antigravity'],
     ctaPrimary: 'Scope my project',

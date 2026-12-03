@@ -36,6 +36,13 @@
   .script-title-label {
     font-weight: v.$weight-bold;
   }
+
+  // A long label ("They gave their trust in CodeBoxx") wraps inside the pill on phones
+  // instead of pushing the page sideways; the number and dash stay on the first line.
+  max-width: 100%;
+  .script-title-label {
+    white-space: normal;
+  }
 }
 
 // Small uppercase tracked link tag (division "About Us" links, LinkedIn links).
