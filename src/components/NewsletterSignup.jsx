@@ -8,7 +8,7 @@ import { pageUrl, useRelaySubmit } from '../lib/useRelaySubmit';
 // pressing Subscribe after the consent sentence is the consent, so there is no checkbox. Posts to
 // the relay's /api/newsletter, which passes it to the portal with the wording's version.
 export default function NewsletterSignup({ lang, pathname, t }) {
-  // Decided in the browser, so the prerendered page never carries the box before it goes live.
+  // Decided in the browser, because ?newsletter=pilot isn't known when the page is prerendered.
   const [shown, setShown] = React.useState(false);
   React.useEffect(() => setShown(newsletterShown(location.search)), []);
   const [email, setEmail] = React.useState('');
