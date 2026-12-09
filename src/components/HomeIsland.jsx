@@ -1290,10 +1290,12 @@ function CodeBlog() {
               href={localizedHref('/blog/' + p.slug, lang, pathname)}
               className="panel panel-link-card"
             >
+              {/* No picture of its own: an old post's, faded (withFallbackImages). */}
               <img
-                src={sanityImageUrl(p.featuredImage, { w: 500 })}
-                alt={p.title}
+                src={sanityImageUrl(p.featuredImage || p.fallbackImage, { w: 500 })}
+                alt={p.featuredImage ? p.title : ''}
                 loading="lazy"
+                className={p.featuredImage ? undefined : 'img-borrowed'}
                 style={{ width: '100%', height: 270, objectFit: 'cover' }}
               />
               <div className="panel-link-card-body">
