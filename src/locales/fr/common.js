@@ -57,7 +57,7 @@ export default {
     // See common.js (EN): changing `consent` needs a new NEWSLETTER_CONSENT_VERSION.
     newsletter: {
       title: 'L’infolettre IA de CodeBoxx',
-      lead: 'Les nouvelles des créateurs d’IA et des outils de programmation, en quelques lignes, chaque semaine.',
+      lead: 'L’essentiel de l’IA et des outils de codage, en quelques lignes, chaque semaine.',
       emailLabel: 'Adresse courriel',
       invalidEmail: 'Entrez une adresse courriel valide.',
       submit: 'M’abonner',
