@@ -259,3 +259,21 @@ export async function fetchGraduateTestimonials() {
     return null;
   }
 }
+
+// Every published "Schema markup (JSON-LD)" document (src/lib/schemaMarkup.js picks the ones
+// for a page). SeoHead.astro asks on every page of the build, so the one query is shared; an
+// error means no pasted markup this build, never a failed page.
+let schemaMarkupDocs;
+export function fetchSchemaMarkup() {
+  if (!PROJECT_ID) return Promise.resolve([]);
+  schemaMarkupDocs ??= fetchCollection(
+    'schemaMarkup',
+    '[!(_id in path("drafts.**"))] | order(_createdAt asc) {_id, name, enabled, scope, paths, json}'
+  )
+    .then((rows) => rows || [])
+    .catch((err) => {
+      console.warn('[sanity]', err.message);
+      return [];
+    });
+  return schemaMarkupDocs;
+}
