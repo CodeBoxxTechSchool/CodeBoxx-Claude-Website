@@ -5,6 +5,7 @@
 // posts (Sanity's _updatedAt) and the blog listings (latest post). No
 // changefreq/priority: Google ignores them.
 import { localizedHref } from './i18nRoutes.js';
+import { NEWSLETTER_LIVE } from './newsletter.js';
 
 export const SITE_URL = 'https://codeboxx.ai';
 
@@ -49,6 +50,7 @@ export async function fetchPostIndex({
 const POST_PATH = /^\/(?:fr\/blogue|blog)\/([^/]+)\/$/;
 const FR_POST_PATH = /^\/fr\/blogue\/([^/]+)\/$/;
 const LISTING_PATH = /^\/(?:fr\/blogue|blog)\/$/;
+const NEWSLETTER_PATH = /^\/(?:ai-newsletter|fr\/infolettre-ia)\/$/;
 
 // A post without a French translation has no twin: no hreflang pair (`translated` null: unknown,
 // so every post keeps its pair, as before).
@@ -80,11 +82,12 @@ export function makeSerialize(postDates, translated = null) {
 }
 
 // Never list error or utility pages, nor a post's French page until the post is translated (that
-// page names the English post as canonical).
-export function makeFilter(translated = null) {
+// page names the English post as canonical), nor the newsletter's page before it is live (noindex).
+export function makeFilter(translated = null, newsletterLive = NEWSLETTER_LIVE) {
   return (page) => {
     const path = new URL(page).pathname;
     if (/\/404\/?$/.test(path)) return false;
+    if (!newsletterLive && NEWSLETTER_PATH.test(path)) return false;
     const frPost = path.match(FR_POST_PATH);
     return !(frPost && untranslated(translated, frPost[1]));
   };

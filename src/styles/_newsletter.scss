@@ -1,0 +1,241 @@
+@use 'variables' as v;
+
+// The AI newsletter's page (NewsletterPage.astro) and the sign-up card at the end of each blog
+// post. Both forms are NewsletterSignup.jsx with the "nl" class prefix; the footer's box is styled
+// in _chrome.scss.
+
+$nl-stack: 767.98px;
+
+// ---- The form, on the page's hero and in the card (both dark) ----
+.nl-form {
+  width: 100%;
+  max-width: 520px;
+}
+.nl-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+
+  .btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 22px;
+    font-weight: v.$weight-semibold;
+  }
+}
+.nl-field {
+  flex: 1;
+  min-width: 0;
+
+  .form-control {
+    height: 48px;
+    padding: 0 14px;
+    border-radius: v.$radius-md;
+    border-color: v.$navy-200;
+    font-size: 16px;
+  }
+  .invalid-feedback {
+    color: v.$red-300;
+  }
+}
+.nl-free {
+  margin: 12px 0 0;
+  font-size: v.$text-body;
+  font-weight: v.$weight-semibold;
+  color: v.$neutral-0;
+}
+.nl-consent {
+  margin: 6px 0 0;
+  font-size: v.$text-label;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.72);
+
+  a {
+    color: v.$blue-300;
+    text-decoration: underline;
+
+    &:hover {
+      color: v.$neutral-0;
+    }
+  }
+}
+.nl-note {
+  margin: 8px 0 0;
+  font-size: v.$text-caption;
+  font-weight: v.$weight-medium;
+
+  &:empty {
+    display: none;
+  }
+  &.sent {
+    color: v.$green-400;
+  }
+  &.error {
+    color: v.$red-300;
+  }
+}
+.nl-kicker {
+  margin: 0 0 12px;
+  font-size: v.$text-body;
+  font-weight: v.$weight-semibold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: v.$blue-400;
+}
+
+// ---- The page ----
+.nl-hero {
+  background: linear-gradient(135deg, v.$navy-500 0%, v.$blue-900 60%, v.$blue-800 100%);
+
+  > .wrap {
+    max-width: 760px;
+  }
+  .band-title {
+    margin-bottom: 16px;
+  }
+}
+.nl-sub {
+  margin: 0 0 28px;
+  max-width: 640px;
+  font-size: 20px;
+  line-height: 30px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.nl-body > .wrap {
+  max-width: 960px;
+}
+.nl-heading {
+  margin: 0 0 20px;
+  font-size: v.$text-h1;
+  font-weight: v.$weight-semibold;
+  color: v.$navy-500;
+}
+.nl-sources {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 64px;
+}
+.nl-sources-title {
+  margin: 0 0 12px;
+  font-size: v.$text-body;
+  font-weight: v.$weight-semibold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: v.$navy-400;
+}
+.nl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 6px 14px;
+    border: 1px solid v.$navy-100;
+    border-radius: v.$radius-full;
+    background: v.$neutral-0;
+    font-size: 15px;
+    font-weight: v.$weight-medium;
+    color: v.$navy-500;
+  }
+}
+.nl-figure {
+  margin: 0;
+}
+// A preview, not the whole issue: cut at a fixed height and faded into the page.
+.nl-issue {
+  position: relative;
+  max-width: 600px;
+  max-height: 720px;
+  overflow: hidden;
+  border: 1px solid v.$navy-100;
+  border-radius: v.$radius-lg;
+  box-shadow: 0 12px 32px rgba(v.$navy-500, 0.12);
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 160px;
+    background: linear-gradient(rgba(v.$color-bg-page, 0), v.$color-bg-page);
+  }
+}
+.nl-caption {
+  margin: 12px 0 0;
+  font-size: v.$text-body;
+  color: v.$navy-400;
+}
+
+// ---- The card at the end of a blog post ----
+.nl-card {
+  margin: 48px 0 8px;
+  padding: 32px;
+  border-radius: v.$radius-lg;
+  background: v.$navy-500;
+  color: v.$neutral-0;
+
+  .nl-kicker {
+    margin-bottom: 8px;
+  }
+  .nl-field .form-control {
+    border-color: transparent;
+  }
+}
+.nl-card-title {
+  margin: 0 0 8px;
+  font-size: 26px;
+  line-height: 34px;
+  font-weight: v.$weight-semibold;
+  color: v.$neutral-0;
+}
+.nl-lead {
+  margin: 0 0 20px;
+  max-width: 560px;
+  font-size: 16px;
+  line-height: 24px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+@media (max-width: $nl-stack) {
+  .nl-sub {
+    font-size: 18px;
+    line-height: 27px;
+  }
+  .nl-row {
+    flex-direction: column;
+    align-items: stretch;
+
+    .btn {
+      width: 100%;
+    }
+  }
+  .nl-field {
+    flex: none;
+  }
+  .nl-sources {
+    grid-template-columns: 1fr;
+  }
+  .nl-issue {
+    max-height: 520px;
+  }
+  .nl-card {
+    padding: 24px 20px;
+  }
+  .nl-card-title {
+    font-size: 22px;
+    line-height: 30px;
+  }
+}

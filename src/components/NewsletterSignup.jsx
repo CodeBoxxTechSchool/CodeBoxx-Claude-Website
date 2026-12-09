@@ -1,20 +1,18 @@
 import React from 'react';
 import { Button, Form, Spinner } from 'react-bootstrap';
 import { localizedHref } from '../lib/i18nRoutes';
-import { NEWSLETTER_CONSENT_VERSION, newsletterShown } from '../lib/newsletter';
+import { NEWSLETTER_CONSENT_VERSION, NEWSLETTER_LIVE, newsletterShown } from '../lib/newsletter';
 import { pageUrl, useRelaySubmit } from '../lib/useRelaySubmit';
 
-// The AI newsletter's sign-up box, in the footer. The visitor is subscribed in the page's language;
-// pressing Subscribe after the consent sentence is the consent, so there is no checkbox. Posts to
-// the relay's /api/newsletter, which passes it to the portal with the wording's version.
-export default function NewsletterSignup({ lang, pathname, t }) {
-  // Decided in the browser, because ?newsletter=pilot isn't known when the page is prerendered.
-  const [shown, setShown] = React.useState(false);
-  React.useEffect(() => setShown(newsletterShown(location.search)), []);
+// The AI newsletter's sign-up form. The visitor is subscribed in the page's language; pressing
+// Subscribe after the consent sentence is the consent, so there is no checkbox. Posts to the
+// relay's /api/newsletter, which passes it to the portal with the wording's version.
+// `prefix` names the classes: the footer's box keeps its own look (_chrome.scss), the page and the
+// post card share theirs (_newsletter.scss). `free` is the line shown above the consent sentence.
+function NewsletterForm({ lang, pathname, t, prefix, free }) {
   const [email, setEmail] = React.useState('');
   const [website, setWebsite] = React.useState('');
   const { status, submit } = useRelaySubmit('/api/newsletter');
-  if (!shown) return null;
 
   const invalid = email.length > 0 && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim());
   const sending = status === 'sending';
@@ -33,6 +31,78 @@ export default function NewsletterSignup({ lang, pathname, t }) {
   const note = { sent: t.sent, error: t.error, busy: t.busy }[status];
 
   return (
+    <Form className={prefix + '-form'} noValidate onSubmit={send}>
+      <div className={prefix + '-row'}>
+        <Form.Group className={prefix + '-field'}>
+          <Form.Control
+            type="email"
+            aria-label={t.emailLabel}
+            placeholder={t.emailLabel}
+            autoComplete="email"
+            maxLength={254}
+            value={email}
+            isInvalid={invalid}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <Form.Control.Feedback type="invalid">{t.invalidEmail}</Form.Control.Feedback>
+        </Form.Group>
+        <Button type="submit" disabled={!email.trim() || invalid || sending}>
+          {sending && <Spinner size="sm" aria-hidden="true" />}
+          {sending ? t.sending : t.submit}
+        </Button>
+      </div>
+      <div className="enroll-hp" aria-hidden="true">
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={website}
+          onChange={(e) => setWebsite(e.target.value)}
+        />
+      </div>
+      {free && <p className={prefix + '-free'}>{free}</p>}
+      <p className={prefix + '-consent'}>
+        {t.consent} <a href={localizedHref('/privacy-policy', lang, pathname)}>{t.privacyLink}</a>
+      </p>
+      <p
+        className={prefix + '-note' + (status === 'sent' ? ' sent' : note ? ' error' : '')}
+        aria-live="polite"
+      >
+        {note}
+      </p>
+    </Form>
+  );
+}
+
+// `variant`: 'footer' (the box in every page's footer), 'page' (the form alone, in the
+// newsletter page's hero) or 'card' (the box at the end of a blog post, with its own heading).
+// `t` is common.js footer.newsletter; `free` and `card` ({ kicker, title, lead }) come from
+// newsletter.js, for the page and the card.
+export default function NewsletterSignup({ lang, pathname, t, variant = 'footer', free, card }) {
+  // Starts at NEWSLETTER_LIVE so a live sign-up is in the prerendered HTML. ?newsletter=pilot isn't
+  // known when the page is prerendered, so the browser has the last word.
+  const [shown, setShown] = React.useState(NEWSLETTER_LIVE);
+  React.useEffect(() => setShown(newsletterShown(location.search)), []);
+  if (!shown) return null;
+
+  if (variant === 'page') {
+    return <NewsletterForm lang={lang} pathname={pathname} t={t} prefix="nl" free={free} />;
+  }
+  if (variant === 'card') {
+    return (
+      // lang: a French post not translated yet is marked English around the card.
+      <aside className="nl-card" lang={lang} aria-labelledby="nl-card-title">
+        <p className="nl-kicker">{card.kicker}</p>
+        <h2 id="nl-card-title" className="nl-card-title">
+          {card.title}
+        </h2>
+        <p className="nl-lead">{card.lead}</p>
+        <NewsletterForm lang={lang} pathname={pathname} t={t} prefix="nl" free={free} />
+      </aside>
+    );
+  }
+  return (
     <section className="footer-newsletter" aria-labelledby="footer-newsletter-title">
       <div className="footer-newsletter-intro">
         <h3 id="footer-newsletter-title" className="footer-newsletter-title">
@@ -40,48 +110,7 @@ export default function NewsletterSignup({ lang, pathname, t }) {
         </h3>
         <p className="footer-newsletter-lead">{t.lead}</p>
       </div>
-      <Form className="footer-newsletter-form" noValidate onSubmit={send}>
-        <div className="footer-newsletter-row">
-          <Form.Group className="footer-newsletter-field">
-            <Form.Control
-              type="email"
-              aria-label={t.emailLabel}
-              placeholder={t.emailLabel}
-              autoComplete="email"
-              maxLength={254}
-              value={email}
-              isInvalid={invalid}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-            <Form.Control.Feedback type="invalid">{t.invalidEmail}</Form.Control.Feedback>
-          </Form.Group>
-          <Button type="submit" disabled={!email.trim() || invalid || sending}>
-            {sending && <Spinner size="sm" aria-hidden="true" />}
-            {sending ? t.sending : t.submit}
-          </Button>
-        </div>
-        <div className="enroll-hp" aria-hidden="true">
-          <input
-            type="text"
-            name="website"
-            tabIndex={-1}
-            autoComplete="off"
-            value={website}
-            onChange={(e) => setWebsite(e.target.value)}
-          />
-        </div>
-        <p className="footer-newsletter-consent">
-          {t.consent} <a href={localizedHref('/privacy-policy', lang, pathname)}>{t.privacyLink}</a>
-        </p>
-        <p
-          className={
-            'footer-newsletter-note' + (status === 'sent' ? ' sent' : note ? ' error' : '')
-          }
-          aria-live="polite"
-        >
-          {note}
-        </p>
-      </Form>
+      <NewsletterForm lang={lang} pathname={pathname} t={t} prefix="footer-newsletter" />
     </section>
   );
 }

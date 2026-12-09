@@ -322,7 +322,9 @@ export function LicensureNotice({ lang, strings, className = 'footer-licensure' 
   );
 }
 
-export function Footer({ lang, pathname, strings }) {
+// `newsletter`: false on the pages with a sign-up form of their own (the newsletter's page, blog
+// posts), so a page never shows two.
+export function Footer({ lang, pathname, strings, newsletter = true }) {
   const footerColumns = buildFooterColumns(lang, pathname, strings);
   return (
     <footer className="site-footer">
@@ -359,7 +361,9 @@ export function Footer({ lang, pathname, strings }) {
             ))}
           </div>
         </div>
-        <NewsletterSignup lang={lang} pathname={pathname} t={strings.footer.newsletter} />
+        {newsletter && (
+          <NewsletterSignup lang={lang} pathname={pathname} t={strings.footer.newsletter} />
+        )}
         <div className="footer-rule" />
         <LicensureNotice lang={lang} strings={strings} />
         <div className="d-flex justify-content-between gap-4 footer-meta">
