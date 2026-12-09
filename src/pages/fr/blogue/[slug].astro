@@ -54,9 +54,17 @@ const articleSchema = blogPostingSchema({
   inLanguage: translated ? 'fr' : 'en',
 });
 
-const heroStyle = post.featuredImage
-  ? 'background-image: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)), url(' +
-    sanityImageUrl(post.featuredImage, { w: 1600 }) +
+// The post's own picture under a 60% scrim; with none, an old post's picture (fallbackImage,
+// see withFallbackImages) under a heavier navy scrim, so it reads as a faded backdrop.
+const heroImage = post.featuredImage || post.fallbackImage;
+const scrim = post.featuredImage ? 'rgba(0,0,0,.6)' : 'rgba(0,47,67,.85)';
+const heroStyle = heroImage
+  ? 'background-image: linear-gradient(' +
+    scrim +
+    ', ' +
+    scrim +
+    '), url(' +
+    sanityImageUrl(heroImage, { w: 1600 }) +
     '); background-size: cover; background-position: center; background-repeat: no-repeat;'
   : undefined;
 
@@ -80,7 +88,7 @@ const textLang = translated ? undefined : 'en';
   hideNewsletter
 >
   <section class="band-dark" style={heroStyle}>
-    {!post.featuredImage && <HeroVideo />}
+    {!heroImage && <HeroVideo />}
     <div class="wrap d-flex flex-column gap-4 align-items-start">
       {post.category ? (
         <span class="badge bg-brand">{blog.categories[post.category] || post.category}</span>

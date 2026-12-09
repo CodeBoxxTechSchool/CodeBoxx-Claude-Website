@@ -454,3 +454,10 @@
 .blog-search-empty {
   margin: 0;
 }
+
+// A post card whose post has no picture shows an old post's (withFallbackImages in
+// lib/postLanguage.js), faded and desaturated so it reads as a backdrop, not the post's own photo.
+.img-borrowed {
+  opacity: 0.35;
+  filter: grayscale(0.6);
+}

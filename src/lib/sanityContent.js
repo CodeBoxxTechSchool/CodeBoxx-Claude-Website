@@ -66,6 +66,7 @@ function toPost(entry) {
 // isTranslated, localizePost and toPostCard (a post trimmed to what a listing card renders)
 // live in postLanguage.js, which has no import.meta.env, so plain Node tests can import them.
 export { isTranslated, localizePost, toPostCard } from './postLanguage.js';
+import { withFallbackImages } from './postLanguage.js';
 
 // Full post list, newest first — used at build time by both the /blog listing
 // page (all of it, filtering/pagination happens client-side over the full set)
@@ -79,10 +80,11 @@ export async function fetchPostList(seed = []) {
       'post',
       ' | order(publishedAt desc) [0...500]' + FEATURED_IMAGE_PROJECTION
     );
-    return rows && rows.length ? rows.map(toPost) : seed;
+    // Posts with no picture borrow a faded one from the oldest posts (withFallbackImages).
+    return withFallbackImages(rows && rows.length ? rows.map(toPost) : seed);
   } catch (err) {
     console.warn('[sanity]', err.message);
-    return seed;
+    return withFallbackImages(seed);
   }
 }
 
