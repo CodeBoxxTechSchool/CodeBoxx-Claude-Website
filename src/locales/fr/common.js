@@ -65,7 +65,7 @@ export default {
       consent:
         'En vous abonnant, vous acceptez de recevoir l’infolettre IA de CodeBoxx par courriel chaque semaine. Vous pouvez vous désabonner en tout temps.',
       privacyLink: 'Politique de confidentialité',
-      sent: 'Merci de votre abonnement. Vous recevrez le prochain numéro par courriel.',
+      sent: 'Merci pour votre abonnement. Vous recevrez le prochain numéro par courriel.',
       error: 'Une erreur est survenue. Veuillez réessayer.',
       busy: 'Trop de tentatives. Veuillez patienter une minute, puis réessayer.',
     },
