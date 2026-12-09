@@ -1,0 +1,21 @@
+---
+// /ai-newsletter/ (EN): the AI newsletter's page. FR twin: src/pages/fr/infolettre-ia.astro.
+// Built even when the newsletter isn't live, since emails link here: it is then noindex and out of
+// the sitemap (src/lib/sitemap.js), and its form shows only with ?newsletter=pilot.
+import Layout from '../layouts/Layout.astro';
+import NewsletterPage from '../components/NewsletterPage.astro';
+import { NEWSLETTER_LIVE } from '../lib/newsletter';
+import common from '../locales/en/common';
+import newsletter from '../locales/en/newsletter';
+---
+
+<Layout
+  lang="en"
+  title={newsletter.seo.title}
+  description={newsletter.seo.description}
+  noindex={!NEWSLETTER_LIVE}
+  strings={common}
+  hideNewsletter
+>
+  <NewsletterPage lang="en" common={common} strings={newsletter} />
+</Layout>

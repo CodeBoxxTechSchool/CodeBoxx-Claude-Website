@@ -43,7 +43,8 @@ a {
   outline: 3px solid v.$blue-text;
   outline-offset: 2px;
 }
-:where(.calendar-band, .band-dark, .sect-navy, .sect-steel, .site-footer, .hero) :focus-visible {
+:where(.calendar-band, .band-dark, .sect-navy, .sect-steel, .site-footer, .hero, .nl-card)
+  :focus-visible {
   outline-color: v.$neutral-0;
 }
 .btn:focus-visible {

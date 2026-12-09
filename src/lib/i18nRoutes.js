@@ -28,6 +28,7 @@ export const ROUTE_TABLE = [
   { en: '/solutions', fr: '/fr/solutions' },
   { en: '/vibe-coaching', fr: '/fr/vibe-coaching' },
   { en: '/crewkit-forge-20/dive-deeper', fr: '/fr/crewkit-forge-20/approfondir' },
+  { en: '/ai-newsletter', fr: '/fr/infolettre-ia' },
 ];
 
 export const HASH_TABLE = {

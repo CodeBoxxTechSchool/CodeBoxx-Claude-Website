@@ -1,0 +1,75 @@
+---
+// The AI newsletter's page, shared by src/pages/ai-newsletter.astro and
+// src/pages/fr/infolettre-ia.astro: a hero with the sign-up form, then the sources it reads and a
+// picture of an issue. The form is the only island (NewsletterSignup.jsx, the footer's form).
+import NewsletterSignup from './NewsletterSignup';
+
+const { lang, common, strings } = Astro.props;
+const pathname = Astro.url.pathname;
+
+// Brand names, the same in both languages.
+const MAKERS = [
+  'Anthropic',
+  'Claude',
+  'OpenAI',
+  'ChatGPT',
+  'Gemini',
+  'Google DeepMind',
+  'xAI',
+  'Mistral',
+  'Ollama',
+];
+const TOOLS = ['Claude Code', 'GitHub', 'VS Code', 'Cursor'];
+const sources = [
+  { title: strings.sources.makers, names: MAKERS },
+  { title: strings.sources.tools, names: TOOLS },
+];
+---
+
+<section class="band-dark nl-hero">
+  <div class="wrap d-flex flex-column align-items-start">
+    <p class="nl-kicker">{strings.kicker}</p>
+    <h1 class="band-title">{strings.title}</h1>
+    <p class="nl-sub">{strings.lead}</p>
+    <NewsletterSignup
+      client:load
+      variant="page"
+      lang={lang}
+      pathname={pathname}
+      t={common.footer.newsletter}
+      free={strings.free}
+    />
+  </div>
+</section>
+
+<section class="sect nl-body">
+  <div class="wrap">
+    <h2 class="nl-heading">{strings.sources.title}</h2>
+    <div class="nl-sources">
+      {sources.map((group) => (
+        <div>
+          <h3 class="nl-sources-title">{group.title}</h3>
+          <ul class="nl-chips">
+            {group.names.map((name) => (
+              <li>{name}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <h2 class="nl-heading">{strings.issue.title}</h2>
+    <figure class="nl-figure">
+      <div class="nl-issue">
+        <img
+          src={strings.issue.src}
+          alt={strings.issue.alt}
+          width="1200"
+          height="2854"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <figcaption class="nl-caption">{strings.issue.caption}</figcaption>
+    </figure>
+  </div>
+</section>

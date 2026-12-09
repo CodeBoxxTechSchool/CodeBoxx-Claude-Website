@@ -8,6 +8,7 @@ import Layout from '../../layouts/Layout.astro';
 import HeroVideo from '../../components/HeroVideo.astro';
 import ShareLinks from '../../components/ShareLinks.astro';
 import PostFooterLinks from '../../components/PostFooterLinks.astro';
+import NewsletterSignup from '../../components/NewsletterSignup';
 import { postUrl } from '../../lib/share';
 import { fetchPostList, isTranslated } from '../../lib/sanityContent';
 import { SEED_POSTS } from '../../lib/blogSeed';
@@ -16,6 +17,7 @@ import { portableTextToHtml } from '../../lib/portableText';
 import { localizedHref } from '../../lib/i18nRoutes';
 import common from '../../locales/en/common';
 import blog from '../../locales/en/blog';
+import newsletter from '../../locales/en/newsletter';
 
 export async function getStaticPaths() {
   const posts = await fetchPostList(SEED_POSTS);
@@ -67,6 +69,7 @@ const contentHtml = post.content ? portableTextToHtml(post.content) : '';
   structuredData={[articleSchema, ...videoSchemas({ post })]}
   translated={isTranslated(post)}
   strings={common}
+  hideNewsletter
 >
   <section class="band-dark" style={heroStyle}>
     {!post.featuredImage && <HeroVideo />}
@@ -93,6 +96,15 @@ const contentHtml = post.content ? portableTextToHtml(post.content) : '';
           </a>
         </div>
       ) : null}
+      <NewsletterSignup
+        client:idle
+        variant="card"
+        lang="en"
+        pathname={pathname}
+        t={common.footer.newsletter}
+        free={newsletter.free}
+        card={newsletter.card}
+      />
       <PostFooterLinks post={post} posts={posts} lang="en" strings={blog} />
       <a href={localizedHref('/blog', 'en', pathname)} class="link-tag mt-40">
         {blog.post.backToCodeBlog}

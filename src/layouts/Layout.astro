@@ -25,6 +25,8 @@ const {
   strings, // current-language common.js content (nav/actions/footer), for ChromeIsland
   hideTopBar = false,
   hideFooter = false,
+  // Drops the footer's newsletter box, on pages with a sign-up form of their own.
+  hideNewsletter = false,
   // Overrides TopBar's computed language-toggle target — needed by pages whose
   // path isn't in i18nRoutes.js's ROUTE_TABLE (e.g. a landingPage document,
   // whose EN/FR slugs are per-document and unrelated to each other).
@@ -73,7 +75,15 @@ const pathname = Astro.url.pathname;
       <main id="main" tabindex="-1">
         <slot />
       </main>
-      {!hideFooter && <Footer client:load lang={lang} pathname={pathname} strings={strings} />}
+      {!hideFooter && (
+        <Footer
+          client:load
+          lang={lang}
+          pathname={pathname}
+          strings={strings}
+          newsletter={!hideNewsletter}
+        />
+      )}
       {hideFooter && (
         <LicensureNotice lang={lang} strings={strings} className="licensure-standalone" />
       )}

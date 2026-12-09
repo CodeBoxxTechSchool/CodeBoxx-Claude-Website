@@ -178,6 +178,7 @@ const CRUMBS = {
   '/crewkit-forge-20/dive-deeper': ['Dive Deeper', 'Approfondir'],
   '/privacy-policy': ['Privacy Policy', 'Politique de confidentialité'],
   '/terms-conditions': ['Terms & Conditions', 'Conditions générales'],
+  '/ai-newsletter': ['AI Newsletter', 'Infolettre IA'],
 };
 
 // BreadcrumbList for the page at `pathname` (either language): Home, then each level of
