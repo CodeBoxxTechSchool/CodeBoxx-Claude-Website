@@ -21,7 +21,7 @@ const ST_PETERSBURG = {
   name: 'CodeBoxx St. Petersburg',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: '1101 4th St S',
+    streetAddress: '1101 4th Street South, Suite 300',
     addressLocality: 'St. Petersburg',
     addressRegion: 'FL',
     postalCode: '33701',
