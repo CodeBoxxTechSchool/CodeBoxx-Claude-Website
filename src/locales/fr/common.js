@@ -39,7 +39,7 @@ export default {
     },
     careers: 'Carrières',
     addresses: [
-      ['St. Pete', '1101 4th St S, St. Petersburg, FL 33701'],
+      ['St. Pete', '1101 4th Street South, Suite 300, St.\u00a0Petersburg, FL 33701'],
       ['Québec', '1020, rue Bouvier, bureau 400, Québec (Québec) G2K 2C9'],
     ],
     phone: { label: 'Téléphone', display: '1-800-887-2497', tel: '+18008872497' },
