@@ -231,7 +231,7 @@ $adr-paper: #fbf9f5;
     color: v.$neutral-0;
   }
   &:focus-visible {
-    outline: 2px solid v.$blue-500;
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
 }
@@ -267,7 +267,7 @@ $adr-paper: #fbf9f5;
     background: $adr-paper;
   }
   &:focus-visible {
-    outline: 2px solid v.$blue-500;
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
 }

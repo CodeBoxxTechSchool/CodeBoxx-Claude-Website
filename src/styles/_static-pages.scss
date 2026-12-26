@@ -67,7 +67,7 @@
     display: none;
   }
   &:focus-visible {
-    outline: 2px solid v.$blue-500;
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
     border-radius: v.$radius-lg;
   }

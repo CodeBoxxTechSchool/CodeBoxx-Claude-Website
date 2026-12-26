@@ -147,7 +147,7 @@ $fd-surface: v.$neutral-0;
     color: v.$neutral-0;
   }
   &:focus-visible {
-    outline: 2px solid v.$blue-500;
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
 }
@@ -234,7 +234,7 @@ $fd-surface: v.$neutral-0;
     color: v.$navy-500;
   }
   &:focus-visible {
-    outline: 2px solid v.$blue-500;
+    outline: 2px solid var(--focus-ring);
     outline-offset: 1px;
   }
   &:hover .fd-tip,
