@@ -438,8 +438,8 @@ export default {
         'Every appliance ships with, and runs on, a 3-year all-inclusive White-Glove service plan.',
       ],
       [
-        'Delivered and installed',
-        'A CodeBoxx deployment coordinator confirms every detail with you before anything ships. We deliver and install it on site.',
+        'Delivered. Installed. Activated.',
+        'A CodeBoxx deployment coordinator confirms every detail with you before anything ships. We deliver, install and activate it on site.',
       ],
       [
         'Forward-deployed engineers',
@@ -489,7 +489,7 @@ export default {
     body: 'Own it outright on delivery, or roll it into one monthly payment and let your cloud and token savings cover it. Every price is itemized before you commit, including the full cost of financing. A fully refundable $2,500 deposit holds your configuration and your place in the deployment queue.',
     primary: 'Configure and reserve',
     secondary: 'Book a conversation',
-    note: 'Made to order. Delivered and installed in the United States, Canada and Europe.',
+    note: 'Made to order. Delivered, installed and activated in the United States, Canada and Europe.',
     europe:
       'In Europe? Book a conversation first: online reservations cover the United States and Canada for now.',
     imageAlt: 'The CodeBoxx hammer striking an anvil of light',

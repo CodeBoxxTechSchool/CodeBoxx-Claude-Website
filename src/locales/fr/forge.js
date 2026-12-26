@@ -447,8 +447,8 @@ export default {
         'Chaque appareil est livré avec un plan de service White-Glove tout inclus de 3 ans.',
       ],
       [
-        'Livré et installé',
-        'Un coordonnateur de déploiement CodeBoxx confirme chaque détail avec vous avant l’expédition. Nous livrons et installons l’appareil sur place.',
+        'Livré. Installé. Activé.',
+        'Un coordonnateur de déploiement CodeBoxx confirme chaque détail avec vous avant l’expédition. Nous livrons, installons et activons l’appareil sur place.',
       ],
       [
         'Ingénieurs déployés sur place',
@@ -499,7 +499,7 @@ export default {
     body: 'Achetez-la comptant à la livraison, ou regroupez-la en un seul paiement mensuel et laissez vos économies d’infonuagique et de jetons le couvrir. Chaque prix est détaillé avant que vous vous engagiez, y compris le coût total du financement. Un dépôt de 2 500 $ entièrement remboursable réserve votre configuration et votre place dans la file de déploiement.',
     primary: 'Configurer et réserver',
     secondary: 'Planifions une conversation',
-    note: 'Fait sur commande. Livré et installé aux États-Unis, au Canada et en Europe.',
+    note: 'Fait sur commande. Livré, installé et activé aux États-Unis, au Canada et en Europe.',
     europe:
       'Vous êtes en Europe? Planifions d’abord une conversation : pour l’instant, la réservation en ligne couvre les États-Unis et le Canada.',
     imageAlt: 'Le marteau CodeBoxx frappant une enclume de lumière',
