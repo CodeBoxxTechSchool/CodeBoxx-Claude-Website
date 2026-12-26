@@ -1607,6 +1607,53 @@ html:not(.lb-js) .lb-needs-js {
   transform: translate(-50%, -50%);
   opacity: 0;
 }
+// Lies over the button in the photograph: Call CodeBoxx, then End Call once the call is live.
+.lb-call-hotspot {
+  position: absolute;
+  top: 42%;
+  left: 47.5%;
+  width: 33%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: box-shadow 0.3s ease;
+
+  // The words under the button count as the button.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 90% 0 -24%;
+  }
+  &:hover {
+    box-shadow: 0 0 70px 6px rgba(67, 180, 240, 0.55);
+  }
+  &:active {
+    box-shadow:
+      0 0 90px 14px rgba(152, 214, 247, 0.8),
+      inset 0 0 50px rgba(67, 180, 240, 0.6);
+  }
+  .is-live & {
+    top: 70.5%;
+    left: 93%;
+    width: max(8%, 44px);
+
+    &::after {
+      content: none;
+    }
+    &:hover {
+      box-shadow: 0 0 24px 2px rgba(255, 90, 90, 0.7);
+    }
+    &:active {
+      box-shadow: 0 0 30px 6px rgba(255, 90, 90, 0.9);
+    }
+  }
+}
 @include motion {
   .lb-call-ring {
     animation: lb-ring 3.2s ease-out infinite;

@@ -1,5 +1,6 @@
 ---
 // "A person, one press away": pressing the button puts the call through on the screen beside it.
+// The buttons in the photographs work too: Call CodeBoxx in the first, End Call in the second.
 const { t, contactHref } = Astro.props;
 const photo = (name, alt, className) => ({
   src: `/assets/forge/${name}.webp`,
@@ -18,6 +19,12 @@ const photo = (name, alt, className) => ({
     <img {...photo('call', t.callAlt, 'lb-call-press')} />
     <img {...photo('coach', t.coachAlt, 'lb-call-coach')} />
     <span class="lb-call-ring" aria-hidden="true"></span>
+    <button
+      type="button"
+      class="lb-call-hotspot lb-needs-js"
+      aria-label={t.press}
+      data-call-hotspot
+    ></button>
   </div>
   <div class="lb-call-side">
     <ol class="lb-call-steps">
@@ -42,9 +49,14 @@ const photo = (name, alt, className) => ({
 <script>
   document.querySelectorAll('[data-call]').forEach((root) => {
     const button = root.querySelector('[data-call-button]');
-    button.addEventListener('click', () => {
+    const hotspot = root.querySelector('[data-call-hotspot]');
+    const toggle = () => {
       const live = root.classList.toggle('is-live');
-      button.textContent = live ? root.dataset.hangUp : root.dataset.press;
-    });
+      const label = live ? root.dataset.hangUp : root.dataset.press;
+      button.textContent = label;
+      hotspot.setAttribute('aria-label', label);
+    };
+    button.addEventListener('click', toggle);
+    hotspot.addEventListener('click', toggle);
   });
 </script>
