@@ -5,6 +5,7 @@ import BusinessContactSection from '../../components/BusinessContactSection.astr
 import ForgeLanding from '../../components/ForgeLanding.astro';
 import { localizedHref } from '../../lib/i18nRoutes';
 import common from '../../locales/fr/common';
+import business from '../../locales/fr/businessContact';
 import forge from '../../locales/fr/forge';
 
 const pathname = Astro.url.pathname;
@@ -20,8 +21,10 @@ const pathname = Astro.url.pathname;
 >
   <ForgeLanding
     t={forge}
+    lang="fr"
     contactHref="#contactus"
+    contactLabel={business.eyebrow}
     deepHref={localizedHref('/crewkit-forge-20/dive-deeper', 'fr', pathname)}
   />
-  <BusinessContactSection lang="fr" topic="factory" index="09" />
+  <BusinessContactSection lang="fr" topic="factory" index="13" />
 </Layout>

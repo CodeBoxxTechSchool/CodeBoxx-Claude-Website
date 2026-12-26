@@ -1,0 +1,65 @@
+---
+// "Define success, Agents build, People sign.": one spoken sentence followed down a line of
+// light through the five things the OS does with it, then the five phases, each signed by hand.
+import Accent from './Accent.astro';
+const { t } = Astro.props;
+
+// Five different hands: nobody's real signature.
+const signatures = [
+  'M6 40C22 6 34 4 30 26 27 44 14 50 18 34 24 14 48 16 50 30 51 40 60 38 66 28 70 22 76 24 74 32 73 40 84 38 90 28 98 16 108 18 104 32 102 42 122 34 154 22',
+  'M8 18C30 8 40 14 26 30 14 44 10 46 22 46 44 46 40 20 56 20 66 20 58 42 70 42 82 42 78 18 92 20 100 22 94 40 106 40 124 40 128 26 152 30',
+  'M10 44C20 10 28 8 30 20 32 34 24 46 38 40 52 34 50 12 60 14 68 16 56 44 68 44 80 44 88 16 98 18 106 20 92 46 108 42 122 38 132 20 152 16',
+  'M6 30C26 28 46 8 40 8 32 8 22 46 34 46 48 46 60 22 68 24 74 26 64 40 74 40 86 40 92 10 100 10 106 10 94 46 104 46 116 46 126 30 154 34',
+  'M12 12C8 30 8 46 16 46 28 46 38 12 46 12 52 12 40 46 50 46 62 46 70 24 80 24 88 24 78 42 90 42 104 42 110 26 118 26 126 26 120 40 152 24',
+];
+---
+
+<div class="lb-factory-head">
+  <h2 class="lb-title">
+    <Accent text={t.title} />
+  </h2>
+  <p class="lb-body">{t.body}</p>
+</div>
+
+<div class="lb-sentence">
+  <figure class="lb-sentence-said">
+    <blockquote>{t.quote}</blockquote>
+    <figcaption>{t.quoteNote}</figcaption>
+  </figure>
+  <ol class="lb-sentence-line">
+    {t.verbs.map(([verb, body]) => (
+      <li data-lit>
+        <h3>{verb}</h3>
+        <p>{body}</p>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<div class="lb-phases-head">
+  <h2 class="lb-title lb-title-sm">
+    <Accent text={t.phasesTitle} />
+  </h2>
+  <p class="lb-body">{t.phasesBody}</p>
+</div>
+<ol class="lb-phases" tabindex="0" aria-label={t.phasesTitle.replaceAll('*', '')}>
+  {t.phases.map(([name, body], i) => (
+    <li class="lb-phase" data-lit style={`--i: ${i}`}>
+      <img
+        src={`/assets/forge/phase-${i + 1}.webp`}
+        alt=""
+        width="560"
+        height="560"
+        loading="lazy"
+      />
+      <h3>{name}</h3>
+      <p>{body}</p>
+      <div class="lb-sign">
+        <svg viewBox="0 0 160 54" aria-hidden="true">
+          <path d={signatures[i]} pathLength="1"></path>
+        </svg>
+        <span>{t.signed}</span>
+      </div>
+    </li>
+  ))}
+</ol>

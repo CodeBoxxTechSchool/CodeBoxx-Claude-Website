@@ -1,227 +1,432 @@
 ---
-// Body of the CodeBoxx w/ CrewKit Forge 20 landing page, shared by
-// src/pages/crewkit-forge-20.astro (EN) and src/pages/fr/crewkit-forge-20.astro
-// (FR) — the two pages only pick the locale and the contact link. Static HTML, no
-// islands: every call to action is a plain link, either to the page's contact form
-// ("Book a conversation", the Google Ads landing goal) or to the public order
-// configurator at buildorder.codeboxx.com. Styles in src/styles/_forge.scss.
-import HeroVideo from './HeroVideo.astro';
-import ForgeCube from './ForgeCube.astro';
+// Body of the CodeBoxx w/ CrewKit Forge 20 page, a "living brochure" shared by
+// src/pages/crewkit-forge-20.astro (EN) and src/pages/fr/crewkit-forge-20.astro (FR): the two
+// pages only pick the locale and the contact link. Chapters alternate Night (.lb-night: the Forge
+// lit in the dark) and Day (.lb-day: a white gallery). Everything reads without JavaScript; each
+// chapter's own script, in src/components/forge/, adds the motion. Every call to action is a plain
+// link, either to the page's contact form ("Book a conversation", the Google Ads landing goal) or
+// to the public order configurator at buildorder.codeboxx.com. Copy in src/locales/*/forge.js,
+// styles in src/styles/_forge.scss (shared) and _forge-brochure.scss (this page).
 // The site's numbered outline pill ("01 — The Pipeline"), rendered at build time.
 import { ScriptTitle } from './landing/shared';
+import Accent from './forge/Accent.astro';
+import ForgeBlueprint from './forge/ForgeBlueprint.astro';
+import ForgeCall from './forge/ForgeCall.astro';
+import ForgeFactory from './forge/ForgeFactory.astro';
+import ForgeIgnition from './forge/ForgeIgnition.astro';
+import ForgeOs from './forge/ForgeOs.astro';
+import ForgePlate from './forge/ForgePlate.astro';
+import ForgeQubit from './forge/ForgeQubit.astro';
+import ForgeRail from './forge/ForgeRail.astro';
+import ForgeRooms from './forge/ForgeRooms.astro';
+import ForgeRouting from './forge/ForgeRouting.astro';
+import ForgeStage from './forge/ForgeStage.astro';
 
-const { t, contactHref, deepHref } = Astro.props;
+// `contactLabel`: the contact section's name in the chapter rail; the section itself (index 13)
+// is BusinessContactSection, placed by the page.
+const { t, lang, contactHref, contactLabel, deepHref } = Astro.props;
 const order = { href: t.buildOrderUrl, target: '_blank', rel: 'noopener' };
+const chapters = [
+  ['sovereignty', t.manifesto.eyebrow],
+  ['inside', t.dataCenter.eyebrow],
+  ['system', t.os.eyebrow],
+  ['rhythm', t.rhythm.eyebrow],
+  ['local', t.local.eyebrow],
+  ['room', t.visible.eyebrow],
+  ['workload', t.workload.eyebrow],
+  ['human', t.human.eyebrow],
+  ['specification', t.spec.eyebrow],
+  ['quantum', t.quantum.eyebrow],
+  ['included', t.included.eyebrow],
+  ['reserve', t.cta.eyebrow],
+  ['contactus', contactLabel],
+];
+const num = (id) => String(chapters.findIndex(([c]) => c === id) + 1).padStart(2, '0');
 ---
 
-<section class="band-dark fg-hero">
-  <HeroVideo
-    webm="/assets/crewkit-forge-20.webm"
-    mp4="/assets/crewkit-forge-20.mp4"
-    poster="/assets/crewkit-forge-20.webp"
-    overlay="linear-gradient(90deg, rgba(0, 14, 20, 0.92) 0%, rgba(0, 14, 20, 0.7) 55%, rgba(0, 14, 20, 0.35) 100%)"
-  />
-  <div class="wrap fg-hero-inner">
-    <img
-      src="/assets/crewkit_wh.webp"
-      alt="CrewKit"
-      width="210"
-      height="100"
-      class="fg-hero-logo"
-    />
-    <span class="pill">{t.hero.pill}</span>
-    <h1 class="fg-hero-title">{t.hero.title}</h1>
-    <p class="fg-hero-lede">{t.hero.lede}</p>
-    <div class="fg-actions">
-      <a class="btn btn-primary btn-lg" href={contactHref} data-contact-topic="factory">
-        {t.hero.ctaPrimary}
-      </a>
-      <a class="btn btn-outline-light btn-lg" {...order}>
-        {t.hero.ctaReserve}
-      </a>
-      <a class="btn btn-outline-light btn-lg" href="#inside">
-        {t.hero.ctaSecondary}
-      </a>
-    </div>
-    <p class="fg-note">{t.hero.note}</p>
-  </div>
-</section>
+<script is:inline>
+  document.documentElement.classList.add('lb-js');
+</script>
+<div class="lb-book">
+  <ForgeRail label={t.chaptersLabel} chapters={chapters} />
 
-<section class="fg-manifesto">
-  <div class="wrap d-flex flex-column gap-5">
-    <div class="d-flex flex-column gap-3">
-      <ScriptTitle index="01" dark>
-        {t.manifesto.eyebrow}
-      </ScriptTitle>
-      <h2 class="fg-manifesto-line">{t.manifesto.line}</h2>
-    </div>
-    <div class="grid3 fg-pillars">
-      {t.manifesto.pillars.map(([title, body]) => (
-        <div class="fg-pillar">
-          <h3 class="fg-pillar-title">{title}</h3>
-          <p class="fg-pillar-body">{body}</p>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
-
-<section class="sect fg-dc" id="inside">
-  <div class="wrap grid2 fg-dc-grid">
-    <div class="d-flex flex-column gap-4">
-      <ScriptTitle index="02">{t.dataCenter.eyebrow}</ScriptTitle>
-      <h2 class="h2 fg-h2">{t.dataCenter.title}</h2>
-      <p class="lede lede-640">{t.dataCenter.body}</p>
-      <dl class="fg-specs">
-        {t.dataCenter.specs.map(([value, unit, detail]) => (
-          <div class="fg-spec">
-            <dt>
-              <span class="fg-spec-value">{value}</span>
-              <span class="fg-spec-unit">{unit}</span>
-            </dt>
-            <dd>{detail}</dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-    <figure class="fg-cube-figure">
-      <ForgeCube labels={t.dataCenter.cubeLabels} title={t.dataCenter.cubeTitle} />
-      <figcaption class="fg-footnote">{t.dataCenter.footnote}</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="sect fg-rhythm">
-  <div class="wrap d-flex flex-column gap-5">
-    <div class="d-flex flex-column gap-3">
-      <ScriptTitle index="03">{t.rhythm.eyebrow}</ScriptTitle>
-      <h2 class="h2 fg-h2">{t.rhythm.title}</h2>
-    </div>
-    <ol class="grid4 fg-steps">
-      {t.rhythm.steps.map(([word, body]) => (
-        <li class="fg-step">
-          <span class="fg-step-word">{word}</span>
-          <p class="pbody">{body}</p>
-        </li>
-      ))}
-    </ol>
-  </div>
-</section>
-
-<section class="sect sect-navy fg-local">
-  <div class="wrap grid2 fg-local-grid">
-    <div class="d-flex flex-column gap-4">
-      <ScriptTitle index="04" dark>
-        {t.local.eyebrow}
-      </ScriptTitle>
-      <h2 class="h2 h2-inverse fg-h2">{t.local.title}</h2>
-      {t.local.body.map((p) => (
-        <p class="fg-local-body">{p}</p>
-      ))}
-    </div>
-    <ul class="fg-lanes">
-      {t.local.lanes.map(([label, body], i) => (
-        <li class={'fg-lane fg-lane-' + i}>
-          <span class="fg-lane-label">{label}</span>
-          <span class="fg-lane-body">{body}</span>
-        </li>
-      ))}
-    </ul>
-  </div>
-</section>
-
-<section class="fg-visible">
-  <img
-    class="fg-visible-img"
-    src="/assets/crewkit-forge-20.webp"
-    alt={t.visible.imageAlt}
-    loading="lazy"
-    width="1628"
-    height="960"
-  />
-  <div class="fg-visible-scrim" aria-hidden="true"></div>
-  <div class="wrap fg-visible-inner">
-    <ScriptTitle index="05" dark>
-      {t.visible.eyebrow}
-    </ScriptTitle>
-    <blockquote class="fg-quote">{t.visible.quote}</blockquote>
-    <p class="fg-visible-body">{t.visible.body}</p>
-  </div>
-</section>
-
-<section class="sect fg-workload">
-  <div class="wrap d-flex flex-column gap-5">
-    <div class="d-flex flex-column gap-3">
-      <ScriptTitle index="06">{t.workload.eyebrow}</ScriptTitle>
-      <h2 class="h2 fg-h2">{t.workload.title}</h2>
-    </div>
-    <div class="grid2">
-      {t.workload.plans.map((plan) => (
-        <a class="panel fg-plan" {...order}>
-          <span class="kicker">{plan.kicker}</span>
-          <span class="fg-plan-name">{plan.name}</span>
-          <p class="pbody">{plan.body}</p>
-          <span class="fg-plan-go" aria-hidden="true">
-            →
-          </span>
+  <section class="lb-night lb-hero">
+    <ForgeIgnition alt={t.hero.imageAlt} />
+    <div class="wrap lb-hero-inner">
+      <img
+        src="/assets/crewkit_wh.webp"
+        alt="CrewKit"
+        width="210"
+        height="100"
+        class="fg-hero-logo"
+      />
+      <span class="pill">{t.hero.pill}</span>
+      <h1 class="lb-title lb-hero-title">
+        <Accent text={t.hero.title} />
+      </h1>
+      <p class="fg-hero-lede">{t.hero.lede}</p>
+      <div class="fg-actions">
+        <a class="btn btn-primary btn-lg" href={contactHref} data-contact-topic="factory">
+          {t.hero.ctaPrimary}
         </a>
-      ))}
+        <a class="btn btn-outline-light btn-lg" {...order}>
+          {t.hero.ctaReserve}
+        </a>
+        <a class="btn btn-outline-light btn-lg" href="#inside">
+          {t.hero.ctaSecondary}
+        </a>
+      </div>
+      <p class="fg-note">{t.hero.note}</p>
     </div>
-    <div class="d-flex flex-column gap-3">
-      <h3 class="fg-options-title">{t.workload.optionsTitle}</h3>
-      <div class="grid3">
-        {t.workload.options.map(([name, body]) => (
-          <div class="fg-option">
-            <span class="fg-option-name">{name}</span>
-            <p class="pbody">{body}</p>
+  </section>
+
+  <section class="lb-night lb-foreword">
+    <div class="wrap" data-lit>
+      <p class="lb-foreword-lines">
+        {t.foreword.lines.map((line) => (
+          <span>
+            <Accent text={line} />
+          </span>
+        ))}
+      </p>
+      <p class="lb-body">{t.foreword.body}</p>
+    </div>
+  </section>
+
+  <section class="lb-night lb-manifesto" id="sovereignty">
+    <div class="wrap lb-stack">
+      <div class="lb-head">
+        <ScriptTitle index={num('sovereignty')} dark>
+          {t.manifesto.eyebrow}
+        </ScriptTitle>
+        <h2 class="lb-title">
+          <Accent text={t.manifesto.line} />
+        </h2>
+      </div>
+      <div class="grid3 lb-pillars">
+        {t.manifesto.pillars.map(([title, body], i) => (
+          <div class="lb-pillar" data-lit style={`--i: ${i}`}>
+            <h3>{title}</h3>
+            <p>{body}</p>
           </div>
         ))}
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="sect fg-included">
-  <div class="wrap d-flex flex-column gap-5">
-    <div class="d-flex flex-column gap-3">
-      <ScriptTitle index="07">{t.included.eyebrow}</ScriptTitle>
-      <h2 class="h2 fg-h2">{t.included.title}</h2>
-    </div>
-    <div class="grid4">
-      {t.included.items.map(([title, body]) => (
-        <div class="fg-included-item">
-          <h3 class="ptitle">{title}</h3>
-          <p class="pbody">{body}</p>
+  <section class="lb-day lb-dc" id="inside">
+    <div class="wrap lb-stack">
+      <div class="lb-head lb-head-split">
+        <div>
+          <ScriptTitle index={num('inside')}>{t.dataCenter.eyebrow}</ScriptTitle>
+          <h2 class="lb-title">
+            <Accent text={t.dataCenter.title} />
+          </h2>
         </div>
+        <p class="lb-body">{t.dataCenter.body}</p>
+      </div>
+      <ForgeStage t={t.dataCenter} />
+      <div class="lb-totals" data-lit>
+        <h3 class="lb-kicker">{t.dataCenter.specsTitle}</h3>
+        <dl>
+          {t.dataCenter.specs.map(([value, unit, detail]) => (
+            <div>
+              <dt>
+                <span class="lb-total-value" data-count={/^\d+$/.test(value) ? '' : undefined}>
+                  {value}
+                </span>
+                <span class="lb-total-unit">{unit}</span>
+              </dt>
+              <dd>{detail}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="lb-small">{t.dataCenter.footnote}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lb-night lb-os" id="system">
+    <img
+      class="lb-os-photo"
+      src="/assets/forge/cockpit.webp"
+      srcset="/assets/forge/cockpit-sm.webp 900w, /assets/forge/cockpit.webp 1920w"
+      sizes="(max-width: 1000px) 140vw, 100vw"
+      alt={t.os.imageAlt}
+      width="1920"
+      height="1080"
+      loading="lazy"
+    />
+    <div class="wrap lb-stack">
+      <div class="lb-head">
+        <ScriptTitle index={num('system')} dark>
+          {t.os.eyebrow}
+        </ScriptTitle>
+        <h2 class="lb-title">
+          <Accent text={t.os.title} />
+        </h2>
+        <p class="lb-body">{t.os.body}</p>
+      </div>
+      <ForgeOs t={t.os} />
+    </div>
+  </section>
+
+  <section class="lb-day lb-rhythm" id="rhythm">
+    <div class="wrap lb-stack">
+      <div class="lb-head">
+        <ScriptTitle index={num('rhythm')}>{t.rhythm.eyebrow}</ScriptTitle>
+        <h2 class="lb-title">
+          <Accent text={t.rhythm.title} />
+        </h2>
+      </div>
+      <ol class="grid4 lb-method">
+        {t.rhythm.steps.map(([word, body], i) => (
+          <li data-lit style={`--i: ${i}`}>
+            <h3>{word}</h3>
+            <p>{body}</p>
+          </li>
+        ))}
+      </ol>
+      <ForgeFactory t={t.factory} />
+    </div>
+  </section>
+
+  <section class="lb-night lb-local" id="local">
+    <div class="wrap lb-stack">
+      <div class="grid2 lb-local-grid">
+        <div class="lb-head">
+          <ScriptTitle index={num('local')} dark>
+            {t.local.eyebrow}
+          </ScriptTitle>
+          <h2 class="lb-title">
+            <Accent text={t.local.title} />
+          </h2>
+          {t.local.body.map((p) => (
+            <p class="lb-body">{p}</p>
+          ))}
+        </div>
+        <ForgeRouting t={t.local} />
+      </div>
+      <ul class="fg-lanes lb-lanes">
+        {t.local.lanes.map(([label, body], i) => (
+          <li class={'fg-lane fg-lane-' + i}>
+            <span class="fg-lane-label">{label}</span>
+            <span class="fg-lane-body">{body}</span>
+          </li>
+        ))}
+      </ul>
+      <figure class="lb-principle" data-lit>
+        <blockquote>{t.local.principle}</blockquote>
+        <figcaption>{t.local.principleSource}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <ForgeRooms t={t.visible} index={num('room')} />
+
+  <section class="lb-day lb-workload" id="workload">
+    <div class="wrap lb-stack">
+      <div class="lb-head">
+        <ScriptTitle index={num('workload')}>{t.workload.eyebrow}</ScriptTitle>
+        <h2 class="lb-title">
+          <Accent text={t.workload.title} />
+        </h2>
+      </div>
+      <div class="grid2 lb-plans">
+        {t.workload.plans.map((plan) => (
+          <a class="lb-plan" data-lit {...order}>
+            <span class="lb-kicker">{plan.kicker}</span>
+            <span class="lb-plan-name">{plan.name}</span>
+            <span class="lb-plan-tier">{plan.tier}</span>
+            <span class="lb-streams" aria-hidden="true">
+              {Array.from({ length: 20 }, (_, i) => (
+                <i class:list={[i < plan.streams && 'is-on']} style={`--i: ${i}`} />
+              ))}
+            </span>
+            <span class="lb-plan-streams">
+              <strong>{plan.streams}</strong> {t.workload.streamsLabel}
+            </span>
+            <span class="lb-plan-body">{plan.body}</span>
+            <span class="lb-plan-facts">
+              {plan.facts.map((fact) => (
+                <span>{fact}</span>
+              ))}
+            </span>
+            <span class="lb-plan-go" aria-hidden="true">
+              →
+            </span>
+          </a>
+        ))}
+      </div>
+      <div class="lb-price">
+        <p class="lb-price-from">{t.workload.price.from}</p>
+        <div>
+          <p class="lb-price-service">{t.workload.price.service}</p>
+          <p class="lb-body">{t.workload.price.note}</p>
+          <a class="btn btn-secondary btn-lg" {...order}>
+            {t.workload.price.cta}
+          </a>
+        </div>
+      </div>
+      <div class="lb-options">
+        <h3 class="lb-kicker">{t.workload.optionsTitle}</h3>
+        <div class="grid3">
+          {t.workload.options.map(([name, body]) => (
+            <div class="lb-option">
+              <h4>{name}</h4>
+              <p>{body}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lb-night lb-human" id="human">
+    <div class="wrap lb-stack">
+      <div class="lb-head">
+        <ScriptTitle index={num('human')} dark>
+          {t.human.eyebrow}
+        </ScriptTitle>
+        <h2 class="lb-title">
+          <Accent text={t.human.title} />
+        </h2>
+        <p class="lb-body">{t.human.body}</p>
+      </div>
+      <ForgeCall t={t.human} contactHref={contactHref} />
+    </div>
+  </section>
+
+  <section class="lb-day lb-spec" id="specification">
+    <div class="wrap lb-stack">
+      <div class="lb-head">
+        <ScriptTitle index={num('specification')}>{t.spec.eyebrow}</ScriptTitle>
+        <h2 class="lb-title">
+          <Accent text={t.spec.title} />
+        </h2>
+      </div>
+      <ForgeBlueprint t={t.spec} lang={lang} />
+      <div class="lb-revision">
+        <div>
+          <p class="lb-kicker">{t.revision.eyebrow}</p>
+          <h3 class="lb-title lb-title-sm">
+            <Accent text={t.revision.title} />
+          </h3>
+        </div>
+        <p class="lb-body">{t.revision.body}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lb-night lb-quantum" id="quantum">
+    <div class="wrap lb-stack">
+      <div class="lb-head">
+        <ScriptTitle index={num('quantum')} dark>
+          {t.quantum.eyebrow}
+        </ScriptTitle>
+        <h2 class="lb-title">
+          <Accent text={t.quantum.title} />
+        </h2>
+        <p class="lb-body">{t.quantum.body}</p>
+      </div>
+      <ForgeQubit t={t.quantum} />
+    </div>
+  </section>
+
+  <section class="lb-day lb-included" id="included">
+    <div class="wrap lb-stack">
+      <div class="lb-head">
+        <ScriptTitle index={num('included')}>{t.included.eyebrow}</ScriptTitle>
+        <h2 class="lb-title">
+          <Accent text={t.included.title} />
+        </h2>
+      </div>
+      <div class="grid4">
+        {t.included.items.map(([title, body]) => (
+          <div class="lb-option">
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </div>
+        ))}
+      </div>
+      <div class="lb-ownership">
+        <div class="lb-head lb-head-split">
+          <h3 class="lb-title lb-title-sm">{t.included.ownership.title}</h3>
+          <p class="lb-body">{t.included.ownership.body}</p>
+        </div>
+        <p class="lb-lead">
+          <span>{t.included.ownership.leadTime[0]}</span> {t.included.ownership.leadTime[1]}
+        </p>
+        <ol class="lb-road" data-lit>
+          {t.included.ownership.line.map(([name, body], i) => (
+            <li style={`--i: ${i}`}>
+              <h4>{name}</h4>
+              <p>{body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="lb-proof">
+        <img
+          src="/assets/forge/live.webp"
+          srcset="/assets/forge/live-sm.webp 800w, /assets/forge/live.webp 1600w"
+          sizes="(max-width: 1000px) 100vw, 50vw"
+          alt={t.proof.imageAlt}
+          width="1600"
+          height="900"
+          loading="lazy"
+        />
+        <div>
+          <p class="lb-kicker">{t.proof.eyebrow}</p>
+          <h3 class="lb-title lb-title-sm">
+            <Accent text={t.proof.title} />
+          </h3>
+          <p class="lb-body">{t.proof.body}</p>
+          <a class="fg-proof-link" href={deepHref}>
+            {t.proof.deepLink}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lb-night lb-keepsake lb-needs-js">
+    <div class="wrap">
+      <ForgePlate t={t.keepsake} contactHref={contactHref} cta={t.cta.secondary} />
+    </div>
+  </section>
+
+  <section class="lb-night lb-cta" id="reserve">
+    <div class="lb-strike" data-lit>
+      {[1, 2, 3, 4].map((frame) => (
+        <img
+          src={`/assets/forge/strike-${frame}.webp`}
+          alt={frame === 4 ? t.cta.imageAlt : ''}
+          width="1400"
+          height="788"
+          loading="lazy"
+        />
       ))}
     </div>
-    <div class="fg-proof">
-      <p class="eyebrow">{t.proof.eyebrow}</p>
-      <h3 class="fg-proof-title">{t.proof.title}</h3>
-      <p class="pbody">{t.proof.body}</p>
-      <a class="fg-proof-link" href={deepHref}>
-        {t.proof.deepLink}
-      </a>
+    <div class="wrap lb-cta-inner">
+      <ScriptTitle index={num('reserve')} dark>
+        {t.cta.eyebrow}
+      </ScriptTitle>
+      <h2 class="lb-title">
+        <Accent text={t.cta.title} />
+      </h2>
+      <p class="lb-cta-kicker">{t.cta.kicker}</p>
+      <p class="lb-body">{t.cta.body}</p>
+      <div class="fg-actions">
+        <a class="btn btn-primary btn-lg" {...order}>
+          {t.cta.primary}
+        </a>
+        <a class="btn btn-outline-light btn-lg" href={contactHref} data-contact-topic="factory">
+          {t.cta.secondary}
+        </a>
+      </div>
+      <p class="fg-note">{t.cta.note}</p>
+      <p class="lb-small">{t.cta.europe}</p>
     </div>
-  </div>
-</section>
-
-<section class="fg-cta">
-  <div class="wrap fg-cta-inner">
-    <ScriptTitle index="08" dark>
-      {t.cta.eyebrow}
-    </ScriptTitle>
-    <h2 class="fg-cta-title">{t.cta.title}</h2>
-    <p class="fg-cta-kicker">{t.cta.kicker}</p>
-    <p class="fg-cta-body">{t.cta.body}</p>
-    <div class="fg-actions">
-      <a class="btn btn-primary btn-lg" {...order}>
-        {t.cta.primary}
-      </a>
-      <a class="btn btn-outline-light btn-lg" href={contactHref} data-contact-topic="factory">
-        {t.cta.secondary}
-      </a>
-    </div>
-    <p class="fg-note">{t.cta.note}</p>
-  </div>
-</section>
+  </section>
+</div>

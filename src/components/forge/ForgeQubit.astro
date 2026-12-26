@@ -1,0 +1,130 @@
+---
+// The Quantum Gateway's five steps beside a Bloch sphere: each step turns the qubit's state to
+// a new direction. Drawn at build time in its first state, so it stands without a script.
+const { t } = Astro.props;
+---
+
+<div class="lb-qubit" data-qubit>
+  <svg viewBox="0 0 440 440" role="img" aria-labelledby="lb-qubit-title" data-lit>
+    <title id="lb-qubit-title">{t.sphereTitle}</title>
+    <defs>
+      <radialGradient id="lb-qubit-glow" cx="50%" cy="50%">
+        <stop offset="0" stop-color="#43b4f0" stop-opacity="0.28"></stop>
+        <stop offset="1" stop-color="#43b4f0" stop-opacity="0"></stop>
+      </radialGradient>
+    </defs>
+    <g aria-hidden="true">
+      <circle cx="220" cy="220" r="210" fill="url(#lb-qubit-glow)"></circle>
+      <circle class="qb-sphere" cx="220" cy="220" r="160"></circle>
+      <g data-grid></g>
+      <path class="qb-axis" d="M220 40V400"></path>
+      <text x="220" y="30" text-anchor="middle">
+        |0⟩
+      </text>
+      <text x="220" y="424" text-anchor="middle">
+        |1⟩
+      </text>
+      <path class="qb-trail" data-trail d=""></path>
+      <path class="qb-state" data-state d="M220 220L220 60"></path>
+      <circle class="qb-tip" data-tip cx="220" cy="60" r="8"></circle>
+      <circle class="qb-core" cx="220" cy="220" r="4"></circle>
+    </g>
+  </svg>
+  <ol class="lb-qubit-steps">
+    {t.steps.map(([name, body]) => (
+      <li>
+        <h3>{name}</h3>
+        <p>{body}</p>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  const R = 160;
+  const TILT = 0.36;
+  // Where each step points the state, as [polar, azimuth] in radians.
+  const STATES = [
+    [0.02, 0],
+    [Math.PI / 2, 0.5],
+    [Math.PI / 2.7, 2.2],
+    [Math.PI / 1.5, 3.7],
+    [Math.PI - 0.02, 5.4],
+  ];
+
+  document.querySelectorAll('[data-qubit]').forEach((root) => {
+    const at = (name) => root.querySelector(`[data-${name}]`);
+    const steps = [...root.querySelectorAll('li')];
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let spin = 0.4;
+    const project = (polar, azimuth) => {
+      const x = Math.sin(polar) * Math.cos(azimuth + spin);
+      const depth = Math.sin(polar) * Math.sin(azimuth + spin);
+      const up = Math.cos(polar);
+      return [220 + R * x, 220 - R * (up * Math.cos(TILT) - depth * Math.sin(TILT))];
+    };
+    const curve = (points) =>
+      'M' + points.map((p) => p.map((n) => n.toFixed(1)).join(' ')).join('L');
+    const range = (n, fn) => Array.from({ length: n + 1 }, (_, i) => fn((i / n) * Math.PI * 2));
+    const grid = at('grid');
+    const lines = Array.from({ length: 5 }, () => {
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('class', 'qb-grid');
+      grid.append(path);
+      return path;
+    });
+
+    const now = [...STATES[0]];
+    let goal = STATES[0];
+    let trail = [];
+    let visible = false;
+    let raf = 0;
+    let last = 0;
+
+    const draw = () => {
+      [Math.PI / 2, Math.PI / 4, (Math.PI * 3) / 4].forEach((polar, i) =>
+        lines[i].setAttribute('d', curve(range(48, (a) => project(polar, a))))
+      );
+      [0, Math.PI / 2].forEach((azimuth, i) =>
+        lines[3 + i].setAttribute('d', curve(range(48, (a) => project(a, azimuth))))
+      );
+      const [x, y] = project(...now);
+      at('state').setAttribute('d', `M220 220L${x.toFixed(1)} ${y.toFixed(1)}`);
+      at('tip').setAttribute('cx', x.toFixed(1));
+      at('tip').setAttribute('cy', y.toFixed(1));
+      if (trail.length > 1) at('trail').setAttribute('d', curve(trail.map((s) => project(...s))));
+    };
+    const tick = (time) => {
+      const dt = Math.min(0.05, (time - (last || time)) / 1000);
+      last = time;
+      spin += dt * 0.22;
+      now.forEach((v, i) => (now[i] = v + (goal[i] - v) * (1 - Math.exp(-dt * 2.6))));
+      trail = [...trail.slice(-46), [...now]];
+      draw();
+      raf = visible ? requestAnimationFrame(tick) : 0;
+    };
+    const go = (i) => {
+      steps.forEach((s, n) => s.classList.toggle('is-current', n === i));
+      goal = STATES[i];
+      if (reduced) {
+        now.splice(0, 2, ...goal);
+        draw();
+      }
+    };
+
+    go(0);
+    draw();
+    steps.forEach((s, i) => s.addEventListener('pointerenter', () => go(i)));
+    const reading = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && go(steps.indexOf(e.target))),
+      { rootMargin: '-44% 0px -50% 0px' }
+    );
+    steps.forEach((s) => reading.observe(s));
+    if (!reduced)
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        last = 0;
+        if (visible && !raf) raf = requestAnimationFrame(tick);
+      }).observe(root);
+  });
+</script>

@@ -1,0 +1,6 @@
+---
+// A chapter title with the *asterisked* words in the light bars' blue.
+const { text } = Astro.props;
+---
+
+{text.split('*').map((part, i) => (i % 2 ? <em class="lb-accent">{part}</em> : part))}

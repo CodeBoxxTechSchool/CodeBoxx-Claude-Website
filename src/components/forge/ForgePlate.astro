@@ -1,0 +1,175 @@
+---
+// The keepsake: the visitor's company name engraved on a photograph of the Forge's panel, on a
+// canvas in the browser. Nothing is sent anywhere, nothing is stored. An illustration only.
+import Accent from './Accent.astro';
+const { t, contactHref, cta } = Astro.props;
+---
+
+<div
+  class="lb-plate"
+  data-plate
+  data-commissioned={t.commissioned}
+  data-placeholder={t.placeholder}
+  data-file={t.file}
+>
+  <div class="lb-plate-photo">
+    <img src="/assets/forge/plate.webp" alt="" width="1920" height="1080" loading="lazy" />
+    <canvas width="1920" height="1080" role="img" aria-label={t.canvasAlt}></canvas>
+  </div>
+  <form class="lb-plate-form">
+    <h2 class="lb-title lb-title-sm">
+      <Accent text={t.title} />
+    </h2>
+    <p class="lb-body">{t.body}</p>
+    <label class="lb-field">
+      <span>{t.label}</span>
+      <input
+        type="text"
+        maxlength="60"
+        autocomplete="organization"
+        placeholder={t.placeholder}
+        data-clarity-mask="true"
+      />
+    </label>
+    <div class="fg-actions">
+      <button type="submit" class="btn btn-outline-light btn-lg" disabled>
+        {t.download}
+      </button>
+      <a class="btn btn-primary btn-lg" href={contactHref} data-contact-topic="factory">
+        {cta}
+      </a>
+    </div>
+    <p class="lb-small">{t.note}</p>
+  </form>
+</div>
+
+<script>
+  document.querySelectorAll('[data-plate]').forEach((root) => {
+    const canvas = root.querySelector('canvas');
+    const photo = root.querySelector('img');
+    const input = root.querySelector('input');
+    const save = root.querySelector('button');
+    const ctx = canvas.getContext('2d');
+    const { commissioned, placeholder, file } = root.dataset;
+    const { width: W, height: H } = canvas;
+    const X = W * 0.514;
+
+    // Cut into the metal: a dark upper edge, a lit lower edge, and the letter's own floor.
+    const engrave = (text, y, size, weight, spacing, strength) => {
+      ctx.font = `${weight} ${size}px Inter, sans-serif`;
+      ctx.letterSpacing = `${spacing}px`;
+      const x = X + spacing / 2;
+      ctx.fillStyle = 'rgba(0,0,0,0.95)';
+      ctx.fillText(text, x, y - 2.5);
+      ctx.fillStyle = `rgba(120,205,255,${0.6 * strength})`;
+      ctx.fillText(text, x, y + 2);
+      const metal = ctx.createLinearGradient(0, y - size * 0.8, 0, y);
+      metal.addColorStop(0, `rgba(158,174,184,${strength})`);
+      metal.addColorStop(1, `rgba(233,244,250,${strength})`);
+      ctx.fillStyle = metal;
+      ctx.fillText(text, x, y);
+    };
+    // The name plate under the logo: the cube's plan again, a rectangle with cut corners.
+    const plate = () => {
+      const [w, h, c] = [W * 0.56, H * 0.235, 26];
+      const [l, t] = [X - w / 2, H * 0.6];
+      ctx.beginPath();
+      ctx.moveTo(l + c, t);
+      for (const [x, y] of [
+        [l + w - c, t],
+        [l + w, t + c],
+        [l + w, t + h - c],
+        [l + w - c, t + h],
+        [l + c, t + h],
+        [l, t + h - c],
+        [l, t + c],
+      ])
+        ctx.lineTo(x, y);
+      ctx.closePath();
+      const satin = ctx.createLinearGradient(l, t, l + w, t + h);
+      satin.addColorStop(0, '#10161a');
+      satin.addColorStop(0.46, '#1b2329');
+      satin.addColorStop(0.6, '#12181c');
+      satin.addColorStop(1, '#0a0e11');
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,0.9)';
+      ctx.shadowBlur = 34;
+      ctx.shadowOffsetY = 8;
+      ctx.fillStyle = satin;
+      ctx.fill();
+      ctx.restore();
+      const edge = ctx.createLinearGradient(l, 0, l + w, 0);
+      edge.addColorStop(0, 'rgba(110,200,255,0.75)');
+      edge.addColorStop(0.3, 'rgba(110,200,255,0.12)');
+      edge.addColorStop(0.7, 'rgba(110,200,255,0.12)');
+      edge.addColorStop(1, 'rgba(110,200,255,0.75)');
+      ctx.strokeStyle = edge;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    };
+    const draw = () => {
+      if (!photo.naturalWidth) return;
+      const name = input.value.trim();
+      ctx.drawImage(photo, 0, 0, W, H);
+      ctx.textAlign = 'center';
+      plate();
+      // Larger on phones, where the whole canvas is some 340px wide.
+      engrave(
+        commissioned.toUpperCase(),
+        H * 0.67,
+        canvas.clientWidth < 600 ? 36 : 22,
+        500,
+        7,
+        0.75
+      );
+      let lines = [name || placeholder];
+      let size = 96;
+      ctx.letterSpacing = '1px';
+      const width = (text) => {
+        ctx.font = `300 ${size}px Inter, sans-serif`;
+        return ctx.measureText(text).width;
+      };
+      const fit = (min) => {
+        while (size > min && lines.some((line) => width(line) > W * 0.5)) size -= 2;
+      };
+      fit(56);
+      // Still too long for one line: two, broken at the space nearest the middle.
+      if (width(lines[0]) > W * 0.5) {
+        const [text] = lines;
+        const spaces = [...text.matchAll(/\s+/g)].map((m) => m.index);
+        const middle = spaces.sort(
+          (a, b) => Math.abs(a - text.length / 2) - Math.abs(b - text.length / 2)
+        )[0];
+        if (middle) lines = [text.slice(0, middle), text.slice(middle).trim()];
+        fit(24);
+      }
+      lines.forEach((line, i) => {
+        const y = H * 0.745 + size * 0.36 + (i - (lines.length - 1) / 2) * size * 1.2;
+        engrave(line, y + (lines.length - 1) * 8, size, 300, 1, name ? 1 : 0.45);
+      });
+      root.classList.add('is-drawn');
+    };
+
+    const start = async () => {
+      await document.fonts?.load('300 80px Inter').catch(() => {});
+      draw();
+    };
+    if (photo.complete) start();
+    else photo.addEventListener('load', start);
+    input.addEventListener('input', () => {
+      save.disabled = !input.value.trim();
+      draw();
+    });
+    root.querySelector('form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!input.value.trim()) return;
+      canvas.toBlob((blob) => {
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `${file}.png`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 5000);
+      }, 'image/png');
+    });
+  });
+</script>
