@@ -1,0 +1,31 @@
+---
+// The hero's photograph, powered on by CSS alone: one studio still under a veil, and the same
+// still shown through four light masks (bars, base, screens, ring) that come on in turn before
+// the veil lifts. No script and no video; reduced motion shows the lit photograph at once.
+const { alt } = Astro.props;
+const src = '/assets/forge/hero.webp';
+const small = '/assets/forge/hero-sm.webp';
+---
+
+<div class="lb-ignition">
+  <div class="lb-ignition-frame">
+    <img
+      src={src}
+      srcset={`${small} 1000w, ${src} 1920w`}
+      sizes="(max-width: 1000px) 150vw, 100vw"
+      alt={alt}
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+      class="lb-ignition-photo"
+    />
+    <span class="lb-ignition-veil" aria-hidden="true"></span>
+    {['bars', 'under', 'screens', 'ring'].map((light) => (
+      <span
+        class={`lb-ignition-light lb-ignition-${light}`}
+        style={`--mask: url(/assets/forge/mask-${light}.webp)`}
+        aria-hidden="true"
+      />
+    ))}
+  </div>
+</div>

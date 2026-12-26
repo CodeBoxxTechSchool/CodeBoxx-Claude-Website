@@ -1,0 +1,133 @@
+---
+// Front and side elevations from the Rev K general arrangement, in millimetres (1 unit = 1 mm),
+// drawn line by line when they scroll into view. Then the specification itself.
+const { t, lang } = Astro.props;
+const mm = (n) => n.toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-US');
+const H = 1880;
+const y = (height) => H - height;
+
+// A dimension line with its ticks: [x1, y1, x2, y2, value, text x, text y, vertical?].
+const front = [
+  [-1240, y(0), -1240, y(1880), 1880, -1275, y(940), true],
+  [1130, y(0), 1130, y(250), 250, 1165, y(125) + 25],
+  [1130, y(280), 1130, y(1280), 1000, 1165, y(780) + 25],
+  [1130, y(1280), 1130, y(1880), 600, 1165, y(1580) + 25],
+  [-1000, y(-170), 1000, y(-170), 2000, 0, y(-290)],
+];
+const side = [
+  [-750, y(-170), 750, y(-170), 1500, 0, y(-290)],
+  [-500, y(1980), 500, y(1980), 1000, 0, y(2020)],
+];
+const chamfer = (x) => `M${x} ${y(280)}V${y(1280)}`;
+const feet = (xs) => xs.map((x) => `M${x - 35} ${y(0)}h70l-12 -45h-46z`).join('');
+---
+
+<div class="lb-blueprint" data-lit>
+  <svg viewBox="-1480 -290 3060 2550" role="img" aria-labelledby="lb-bp-title">
+    <title id="lb-bp-title">{t.drawingTitle}</title>
+    <g aria-hidden="true">
+      <path class="bp-ground" d={`M-1480 ${y(0)}H1560`} pathLength="1"></path>
+      <path d={`M-1000 ${y(45)}V${y(250)}H1000V${y(45)}Z`} pathLength="1"></path>
+      <path class="bp-thin" d={feet([-900, -450, 0, 450, 900])} pathLength="1"></path>
+      <path
+        class="bp-bar"
+        d={`M-960 ${y(80)}V${y(215)}M960 ${y(80)}V${y(215)}`}
+        pathLength="1"
+      ></path>
+      <path d={`M-500 ${y(280)}H500V${y(1280)}H-500Z`} pathLength="1"></path>
+      <path class="bp-thin" d={chamfer(-410) + chamfer(410)} pathLength="1"></path>
+      <path
+        class="bp-bar"
+        d={[-473, -437, 437, 473].map((x) => `M${x} ${y(345)}V${y(1215)}`).join('')}
+        pathLength="1"
+      ></path>
+      <path d={`M-385 ${y(548)}H385V${y(1012)}H-385Z`} pathLength="1"></path>
+      <path class="bp-thin" d={`M-354 ${y(581)}H354V${y(979)}H-354Z`} pathLength="1"></path>
+      <path d={`M-310 ${y(1280)}V${y(1862)}H310V${y(1280)}`} pathLength="1"></path>
+      <path
+        class="bp-thin"
+        d={`M-264 ${y(1318)}H264V${y(1573)}H-264ZM-264 ${y(1598)}H264V${y(1850)}H-264Z`}
+        pathLength="1"
+      ></path>
+      <path d={`M-55 ${y(1862)}V${y(1880)}H55V${y(1862)}`} pathLength="1"></path>
+      {front.map(([x1, y1, x2, y2, value, tx, ty, vertical]) => (
+        <g class="bp-dim">
+          <path
+            d={
+              x1 === x2
+                ? `M${x1} ${y1}V${y2}M${x1 - 28} ${y1}h56M${x1 - 28} ${y2}h56`
+                : `M${x1} ${y1}H${x2}M${x1} ${y1 - 28}v56M${x2} ${y1 - 28}v56`
+            }
+          />
+          <text
+            x={tx}
+            y={ty}
+            text-anchor={vertical || x1 !== x2 ? 'middle' : 'start'}
+            transform={vertical ? `rotate(-90 ${tx} ${ty})` : undefined}
+          >
+            {mm(value)}
+          </text>
+        </g>
+      ))}
+      <text class="bp-view" x="-1480" y="-90">
+        {t.front}
+      </text>
+    </g>
+  </svg>
+  <svg viewBox="-1000 -290 2000 2550" aria-hidden="true">
+    <path class="bp-ground" d={`M-1000 ${y(0)}H1000`} pathLength="1"></path>
+    <path d={`M-750 ${y(45)}V${y(250)}H750V${y(45)}Z`} pathLength="1"></path>
+    <path class="bp-thin" d={feet([-680, 680])} pathLength="1"></path>
+    <path d={`M-500 ${y(280)}H500V${y(1280)}H-500Z`} pathLength="1"></path>
+    <path class="bp-thin" d={chamfer(-410) + chamfer(410)} pathLength="1"></path>
+    <path
+      class="bp-bar"
+      d={[-473, -437, 437, 473].map((x) => `M${x} ${y(345)}V${y(1215)}`).join('')}
+      pathLength="1"
+    ></path>
+    <path d={`M-385 ${y(548)}H385V${y(1012)}H-385Z`} pathLength="1"></path>
+    <path
+      d={`M-460 ${y(1280)}L-182 ${y(1550)}L0 ${y(1880)}H43L60 ${y(1280)}`}
+      pathLength="1"
+    ></path>
+    {side.map(([x1, y1, x2, , value, tx, ty]) => (
+      <g class="bp-dim">
+        <path d={`M${x1} ${y1}H${x2}M${x1} ${y1 - 28}v56M${x2} ${y1 - 28}v56`} />
+        <text x={tx} y={ty} text-anchor="middle">
+          {mm(value)}
+        </text>
+      </g>
+    ))}
+    <text class="bp-view" x="-1000" y="-90">
+      {t.side}
+    </text>
+  </svg>
+</div>
+<p class="lb-small">{t.drawingNote}</p>
+
+<div class="lb-specs" data-specs>
+  {t.groups.map(([name, rows]) => (
+    <details class="lb-spec-group" open>
+      <summary>
+        <h3>{name}</h3>
+      </summary>
+      <dl>
+        {rows.map(([label, value]) => (
+          <div>
+            <dt>{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </details>
+  ))}
+</div>
+<p class="lb-small">{t.estimates}</p>
+
+<script>
+  // Phones start with the first group open; the rest is one tap away.
+  if (matchMedia('(max-width: 700px)').matches)
+    document
+      .querySelectorAll('[data-specs] details:not(:first-child)')
+      .forEach((group) => group.removeAttribute('open'));
+</script>

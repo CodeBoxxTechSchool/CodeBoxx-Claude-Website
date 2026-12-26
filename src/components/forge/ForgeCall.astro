@@ -1,0 +1,50 @@
+---
+// "A person, one press away": pressing the button puts the call through on the screen beside it.
+const { t, contactHref } = Astro.props;
+const photo = (name, alt, className) => ({
+  src: `/assets/forge/${name}.webp`,
+  srcset: `/assets/forge/${name}-sm.webp 800w, /assets/forge/${name}.webp 1600w`,
+  sizes: '(max-width: 1000px) 100vw, 58vw',
+  width: 1600,
+  height: 900,
+  loading: 'lazy',
+  alt,
+  class: className,
+});
+---
+
+<div class="lb-call" data-call data-press={t.press} data-hang-up={t.hangUp}>
+  <div class="lb-call-screen">
+    <img {...photo('call', t.callAlt, 'lb-call-press')} />
+    <img {...photo('coach', t.coachAlt, 'lb-call-coach')} />
+    <span class="lb-call-ring" aria-hidden="true"></span>
+  </div>
+  <div class="lb-call-side">
+    <ol class="lb-call-steps">
+      {t.steps.map(([title, body]) => (
+        <li>
+          <h3>{title}</h3>
+          <p>{body}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="fg-actions">
+      <button type="button" class="btn btn-outline-light btn-lg lb-needs-js" data-call-button>
+        {t.press}
+      </button>
+      <a class="btn btn-primary btn-lg" href={contactHref} data-contact-topic="factory">
+        {t.cta}
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll('[data-call]').forEach((root) => {
+    const button = root.querySelector('[data-call-button]');
+    button.addEventListener('click', () => {
+      const live = root.classList.toggle('is-live');
+      button.textContent = live ? root.dataset.hangUp : root.dataset.press;
+    });
+  });
+</script>

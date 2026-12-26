@@ -1,14 +1,14 @@
 // /crewkit-forge-20/dive-deeper — the evidence and business case behind the
-// CrewKit Forge 20 appliance. Numbers live in src/lib/forgeEvidence.js; this file
+// CodeBoxx Forge appliance. Numbers live in src/lib/forgeEvidence.js; this file
 // holds only words. Case names default to the Investment Memo's anonymized study
 // names; src/lib/forgeEvidence.js explains why no client names ship.
 export default {
   seo: {
     title: 'Dive Deeper — The AI-Native Software Factory, in Numbers',
     description:
-      'Seven platforms delivered by the CodeBoxx software factory: 5.2× faster and 78% cheaper than a traditional team, $14.9M saved. Build the business case for your own CrewKit Forge 20.',
+      'Seven platforms delivered by the CodeBoxx software factory: 5.2× faster and 78% cheaper than a traditional team, $14.9M saved. Build the business case for your own CodeBoxx Forge.',
   },
-  back: '← CrewKit Forge 20',
+  back: '← CodeBoxx Forge',
   hero: {
     pill: 'Dive deeper · The evidence',
     title: 'The factory already delivered. Here are the receipts.',
@@ -215,8 +215,8 @@ export default {
   bridge: {
     eyebrow: 'From evidence to your building',
     title: 'The same factory, in one cubic meter you own.',
-    body: 'Every result on this page came from CrewKit orchestrating AI-native delivery. CrewKit Forge 20 puts that factory on your premises: local-first, fully owned, governed, with your code and data staying in the building.',
+    body: 'Every result on this page came from CrewKit orchestrating AI-native delivery. CodeBoxx Forge puts that factory on your premises: local-first, fully owned, governed, with your code and data staying in the building.',
     primary: 'Reserve your Factory',
-    secondary: 'Back to CrewKit Forge 20',
+    secondary: 'Back to CodeBoxx Forge',
   },
 };

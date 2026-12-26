@@ -1,0 +1,54 @@
+---
+// "Beautiful things move into the light": the Forge in three rooms, one full-bleed photograph at
+// a time. The buttons choose the room.
+import Accent from './Accent.astro';
+import { ScriptTitle } from '../landing/shared';
+const { t, index } = Astro.props;
+const names = ['office', 'boardroom', 'quiet'];
+---
+
+<section class="lb-night lb-rooms" id="room" data-rooms>
+  <div class="lb-rooms-photos">
+    {t.rooms.map(([, alt], i) => (
+      <img
+        src={`/assets/forge/room-${names[i]}.webp`}
+        srcset={`/assets/forge/room-${names[i]}-sm.webp 900w, /assets/forge/room-${names[i]}.webp 1920w`}
+        sizes="(max-width: 1000px) 140vw, 100vw"
+        alt={alt}
+        width="1920"
+        height="1080"
+        loading="lazy"
+        class:list={[i === 0 && 'is-on']}
+      />
+    ))}
+  </div>
+  <div class="wrap lb-rooms-inner">
+    <ScriptTitle index={index} dark>
+      {t.eyebrow}
+    </ScriptTitle>
+    <blockquote class="lb-quote">
+      <Accent text={t.quote} />
+    </blockquote>
+    <p class="lb-body">{t.body}</p>
+    <div class="lb-tabs" role="group" aria-label={t.roomsLabel}>
+      {t.rooms.map(([name], i) => (
+        <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>
+          {name}
+        </button>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('[data-rooms]').forEach((root) => {
+    const photos = root.querySelectorAll('img');
+    const tabs = root.querySelectorAll('.lb-tabs button');
+    tabs.forEach((tab, on) =>
+      tab.addEventListener('click', () => {
+        tabs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === on)));
+        photos.forEach((p, i) => p.classList.toggle('is-on', i === on));
+      })
+    );
+  });
+</script>

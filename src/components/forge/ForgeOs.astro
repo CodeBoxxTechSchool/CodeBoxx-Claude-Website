@@ -1,0 +1,77 @@
+---
+// "You can buy parts": the operating system as three nested plans of the cube (a square with
+// chamfered corners), each lighting up around the last, then the update that rolled itself back.
+const { t } = Astro.props;
+
+// The cube's plan, centred on 280,280.
+const plan = (size, chamfer) => {
+  const a = 280 - size / 2;
+  const b = 280 + size / 2;
+  const c = chamfer;
+  return `M${a + c} ${a}H${b - c}L${b} ${a + c}V${b - c}L${b - c} ${b}H${a + c}L${a} ${b - c}V${a + c}Z`;
+};
+// Twenty workstreams on the crew's ring.
+const nodes = Array.from({ length: 20 }, (_, i) => {
+  const angle = (i / 20) * Math.PI * 2 + Math.PI / 20;
+  // Project the circle onto a square of half-side 158 so the dots follow the plan.
+  const k = 158 / Math.max(Math.abs(Math.cos(angle)), Math.abs(Math.sin(angle)));
+  const r = Math.min(k, 194);
+  return [280 + Math.cos(angle) * r, 280 + Math.sin(angle) * r];
+});
+---
+
+<div class="lb-os-grid" data-lit>
+  <svg class="lb-os-plan" viewBox="0 0 560 560" aria-hidden="true">
+    <g class="lb-os-ring lb-os-ring-2">
+      <path d={plan(520, 47)}></path>
+      <path class="lb-os-run" d={plan(520, 47)} pathLength="100"></path>
+    </g>
+    <g class="lb-os-ring lb-os-ring-1">
+      <path d={plan(396, 36)}></path>
+      {nodes.map(([x, y], i) => (
+        <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r="5" style={`--i: ${i}`} />
+      ))}
+    </g>
+    <g class="lb-os-ring lb-os-ring-0">
+      <path d={plan(170, 16)}></path>
+      <path
+        class="lb-os-core"
+        d="M280 236l38 22v44l-38 22-38-22v-44zM242 258l38 22 38-22M280 280v44"
+      ></path>
+    </g>
+  </svg>
+  <div>
+    <h3 class="lb-kicker">{t.stagesTitle}</h3>
+    <ol class="lb-os-stages">
+      {t.stages.map(([name, body], i) => (
+        <li data-ring={i}>
+          <h4>{name}</h4>
+          <p>{body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</div>
+
+<figure class="lb-rollback" data-lit>
+  <svg viewBox="0 0 220 96" aria-hidden="true">
+    <g class="lb-slot lb-slot-a">
+      <rect x="4" y="8" width="212" height="32" rx="3"></rect>
+      <rect class="lb-slot-fill" x="4" y="8" width="212" height="32" rx="3"></rect>
+      <text x="18" y="30">
+        A
+      </text>
+    </g>
+    <g class="lb-slot lb-slot-b">
+      <rect x="4" y="56" width="212" height="32" rx="3"></rect>
+      <rect class="lb-slot-fill" x="4" y="56" width="212" height="32" rx="3"></rect>
+      <text x="18" y="78">
+        B
+      </text>
+    </g>
+  </svg>
+  <figcaption>
+    <span class="lb-kicker">{t.proofLabel}</span>
+    <p>{t.proof}</p>
+  </figcaption>
+</figure>

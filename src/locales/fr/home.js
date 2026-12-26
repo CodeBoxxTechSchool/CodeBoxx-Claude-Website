@@ -15,12 +15,12 @@ export default {
     words: ['À vous.', 'Éprouvée.', 'Responsable.'],
     lede: 'L’usine logicielle IA-native qui peut vous appartenir, les résultats qu’elle a déjà livrés, et la norme à laquelle nous la soumettons.',
     forge: {
-      kicker: 'À vous · CrewKit Forge 20',
+      kicker: 'À vous · CodeBoxx Forge',
       title: 'Reprenez le contrôle de vos logiciels d’entreprise.',
       body: 'Une usine logicielle autonome et entièrement à vous, dans un mètre cube. Local d’abord, le nuage quand c’est avantageux.',
-      cta: 'Découvrir le Forge 20',
+      cta: 'Découvrir le CodeBoxx Forge',
       reserve: 'Réserver le vôtre',
-      imageAlt: 'L’appareil CrewKit Forge 20 dans une salle du conseil',
+      imageAlt: 'L’appareil CodeBoxx Forge dans une salle du conseil',
       // Le titre défile : `title` d’abord, puis ces six titres de
       // buildorder.codeboxx.com, dans son ordre.
       reel: {
@@ -287,7 +287,7 @@ export default {
   referenceLabel: 'Référence',
   forge: {
     superhead: 'Diriger. Réfléchir. Écrire. Exécuter.',
-    heading: 'CodeBoxx : CrewKit Forge 20',
+    heading: 'CodeBoxx Forge',
     body: "Planifiez, construisez et exploitez votre logiciel dans une seule coque, deux voies de déploiement. Un châssis exécutif, cinq surfaces tactiles intégrées, un traitement local économique par défaut, avec bascule vers l'infonuagique au besoin. Jusqu'à 20 chantiers logiciels lourds en parallèle : une équipe complète de développement logiciel de bout en bout dans un seul appareil.",
     features: [
       ['Inférence locale', 'Gardez votre base de code, votre logiciel et vos données à proximité.'],
@@ -303,7 +303,7 @@ export default {
     buildYourOwn: 'Construisez le vôtre',
     learnMore: 'En savoir plus',
     // See learnMoreAbout in the EN locale.
-    learnMoreAbout: ' sur CrewKit Forge 20',
+    learnMoreAbout: ' sur CodeBoxx Forge',
   },
   academy: {
     role: 'La filière de talents',

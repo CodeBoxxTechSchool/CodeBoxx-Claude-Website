@@ -174,7 +174,7 @@ const CRUMBS = {
   '/pinellas-residents': ['Pinellas Residents', 'Résidents de Pinellas'],
   '/ventures': ['Ventures', 'Ventures'],
   '/ai-done-right': ['#AIDoneRight', '#AIDoneRight'],
-  '/crewkit-forge-20': ['CrewKit Forge 20', 'CrewKit Forge 20'],
+  '/crewkit-forge-20': ['CodeBoxx Forge', 'CodeBoxx Forge'],
   '/crewkit-forge-20/dive-deeper': ['Dive Deeper', 'Approfondir'],
   '/privacy-policy': ['Privacy Policy', 'Politique de confidentialité'],
   '/terms-conditions': ['Terms & Conditions', 'Conditions générales'],

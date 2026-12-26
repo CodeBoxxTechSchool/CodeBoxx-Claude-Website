@@ -1,0 +1,73 @@
+---
+// The routing principle, drawn: work loops between the team and the Forge inside the building,
+// a few jobs leave through a gate that writes the decision down, the rest stops at the wall.
+// An illustration, not a measurement: it shows no quantities.
+const { t } = Astro.props;
+---
+
+<figure class="lb-routing" data-lit>
+  <svg viewBox="16 28 744 400" role="img" aria-labelledby="lb-routing-title">
+    <title id="lb-routing-title">{t.diagram.title}</title>
+    <g aria-hidden="true">
+      <path class="fr-room" d="M50 70H430L454 94V396L430 420H50L26 396V94Z"></path>
+      <path class="fr-wall" d="M50 70H430L454 94V148M454 208V396L430 420H50L26 396V94L50 70"></path>
+      <text x="30" y="48">
+        {t.diagram.building}
+      </text>
+
+      <path
+        class="fr-line"
+        d="M128 212C170 150 250 150 300 196M300 276C250 326 170 326 128 268"
+      ></path>
+      <path class="fr-jobs fr-local" d="M128 212C170 150 250 150 300 196"></path>
+      <path class="fr-jobs fr-local" d="M300 276C250 326 170 326 128 268"></path>
+
+      <g class="fr-node">
+        <circle cx="104" cy="240" r="30"></circle>
+        <circle cx="104" cy="231" r="8"></circle>
+        <path d="M89 256c2-20 28-20 30 0"></path>
+      </g>
+      <text x="104" y="306" text-anchor="middle">
+        {t.diagram.team}
+      </text>
+
+      <g class="fr-node fr-forge">
+        <path d="M300 186H372L382 196V276L372 286H300L290 276V196Z"></path>
+        <path class="fr-bar" d="M296 200V272M376 200V272"></path>
+        <path d="M312 206H360V240H312ZM318 186L326 158H346L354 186"></path>
+      </g>
+      <text x="336" y="322" text-anchor="middle">
+        {t.diagram.forge}
+      </text>
+
+      <path class="fr-line" d="M382 214C420 200 430 178 454 178H622"></path>
+      <path class="fr-jobs fr-out" d="M382 214C420 200 430 178 454 178H622"></path>
+      <g class="fr-gate">
+        <path d="M454 148V208"></path>
+        <path d="M480 72H548V130H480Z"></path>
+        {[86, 98, 110].map((y, i) => (
+          <path class="fr-entry" style={`--i: ${i}`} d={`M490 ${y}H538`} pathLength="1" />
+        ))}
+      </g>
+      <text x="480" y="56">
+        {t.diagram.gate}
+      </text>
+
+      <g class="fr-node fr-frontier">
+        <circle cx="660" cy="178" r="38"></circle>
+        <circle cx="660" cy="178" r="20"></circle>
+        <circle cx="660" cy="178" r="4"></circle>
+      </g>
+      <text x="750" y="250" text-anchor="end">
+        {t.diagram.frontier}
+      </text>
+
+      <path class="fr-line fr-line-stop" d="M364 286C376 346 410 352 444 352"></path>
+      <path class="fr-jobs fr-stop" d="M364 286C376 346 410 352 444 352"></path>
+      <path class="fr-cross" d="M446 344l16 16M462 344l-16 16"></path>
+      <text class="fr-stop-label" x="480" y="358">
+        {t.diagram.stopped}
+      </text>
+    </g>
+  </svg>
+</figure>

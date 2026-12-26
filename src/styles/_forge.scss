@@ -8,7 +8,9 @@
 // Type follows the site's design system, like /solutions: section titles at the homepage's
 // statement size (.pipe-title), the hero at /academy's (.page-hero-title/-lede), card titles at
 // .pipe-name, body text on the dark bands at the lede size; numbered pills over the titles.
-// Also used by /crewkit-forge-20/dive-deeper (ForgeDeep.astro) and /corporate-training.
+// Also used by /crewkit-forge-20/dive-deeper (ForgeDeep.astro) and /corporate-training. The
+// Forge page's own chapters (day and night bands, 3D stage, infographics) are in
+// _forge-brochure.scss, prefixed lb-.
 
 $fg-ink: v.$navy-900;
 
@@ -114,142 +116,7 @@ $fg-ink: v.$navy-900;
   color: rgba(255, 255, 255, 0.9);
 }
 
-// ---- Who needs a Data Center? ----
-.fg-dc {
-  background: v.$neutral-50;
-  scroll-margin-top: calc(80px + var(--social-bar-h));
-}
-.fg-dc-grid {
-  align-items: center;
-  gap: 48px;
-}
-.fg-specs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px 24px;
-  margin: 8px 0 0;
-}
-.fg-spec {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-top: 14px;
-  border-top: 1px solid v.$neutral-200;
-
-  dt {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  dd {
-    margin: 0;
-    font-size: 13px;
-    line-height: 18px;
-    color: v.$color-text-secondary;
-  }
-}
-.fg-spec-value {
-  font-size: 44px;
-  font-weight: v.$weight-black;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
-  color: v.$navy-500;
-}
-.fg-spec-unit {
-  font-size: v.$text-caption;
-  font-weight: v.$weight-bold;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  color: v.$blue-text;
-}
-.fg-cube-figure {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.fg-footnote {
-  font-size: v.$text-caption;
-  line-height: 18px;
-  color: v.$color-text-secondary;
-}
-
-// The drawing itself. Dark satin body on the light section, blue glass screens.
-.forge-cube {
-  width: 100%;
-  height: auto;
-  overflow: visible;
-
-  .fx-body polygon {
-    stroke: v.$neutral-700;
-    stroke-width: 1;
-    stroke-linejoin: round;
-  }
-  .fx-top {
-    fill: v.$neutral-800;
-  }
-  .fx-side-l {
-    fill: v.$neutral-900;
-  }
-  .fx-side-r {
-    fill: v.$neutral-950;
-  }
-  .fx-chamfer {
-    fill: v.$neutral-800;
-  }
-  .fx-screen {
-    fill: v.$blue-900;
-    stroke: v.$blue-500 !important;
-    stroke-width: 1.5 !important;
-  }
-  .fx-screen-top {
-    fill: v.$blue-800;
-  }
-  .fx-glow {
-    fill: v.$blue-500;
-    stroke: none !important;
-  }
-  .fx-caster {
-    fill: v.$neutral-900;
-  }
-  .fx-callouts {
-    polyline {
-      fill: none;
-      stroke: v.$navy-300;
-      stroke-width: 1;
-    }
-    circle {
-      fill: v.$blue-500;
-    }
-  }
-  .fx-label {
-    font-size: 16px;
-    font-weight: v.$weight-bold;
-    fill: v.$navy-500;
-  }
-  .fx-sub {
-    font-size: 13px;
-    fill: v.$color-text-secondary;
-  }
-  .fx-dim {
-    line {
-      stroke: v.$neutral-400;
-      stroke-width: 1;
-    }
-    text {
-      font-size: 14px;
-      font-weight: v.$weight-bold;
-      fill: v.$neutral-500;
-    }
-  }
-}
-
 // ---- Lead. Think. Write. Run. ----
-.fg-rhythm {
-  background: v.$neutral-0;
-}
 .fg-steps {
   list-style: none;
   margin: 0;
@@ -281,10 +148,6 @@ $fg-ink: v.$navy-900;
 }
 
 // ---- Local-first ----
-.fg-local-grid {
-  align-items: center;
-  gap: 48px;
-}
 .fg-local-body {
   margin: 0;
   max-width: 560px;
@@ -334,55 +197,6 @@ $fg-ink: v.$navy-900;
   color: v.$neutral-0;
 }
 
-// ---- Why it looks like that ----
-.fg-visible {
-  position: relative;
-  overflow: hidden;
-  background: $fg-ink;
-}
-.fg-visible-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 65% center;
-}
-.fg-visible-scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(0, 14, 20, 0.94) 0%,
-    rgba(0, 14, 20, 0.78) 45%,
-    rgba(0, 14, 20, 0.2) 100%
-  );
-}
-.fg-visible-inner {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding-block: 160px;
-}
-.fg-quote {
-  margin: 0;
-  max-width: 17ch;
-  font-size: clamp(30px, 4vw, 54px);
-  font-weight: v.$weight-black;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  color: v.$neutral-0;
-  text-wrap: balance;
-}
-.fg-visible-body {
-  margin: 0;
-  max-width: 480px;
-  font-size: v.$text-body;
-  line-height: 20px;
-  color: rgba(255, 255, 255, 0.9);
-}
-
 // ---- Workload ----
 .fg-workload {
   background: v.$neutral-50;
@@ -422,14 +236,6 @@ $fg-ink: v.$navy-900;
   font-weight: v.$weight-bold;
   color: v.$blue-text;
 }
-.fg-options-title {
-  margin: 0;
-  font-size: v.$text-caption;
-  font-weight: v.$weight-bold;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: v.$color-text-tertiary;
-}
 .fg-option {
   display: flex;
   flex-direction: column;
@@ -463,13 +269,6 @@ $fg-ink: v.$navy-900;
   border-left: 4px solid v.$blue-500;
   background: v.$neutral-50;
 }
-.fg-proof-title {
-  margin: 0;
-  font-size: 26px;
-  font-weight: v.$weight-black;
-  letter-spacing: -0.01em;
-  color: v.$navy-500;
-}
 
 // ---- Closing call to action ----
 .fg-cta {
@@ -499,12 +298,6 @@ $fg-ink: v.$navy-900;
   text-wrap: balance;
   color: v.$neutral-0;
 }
-.fg-cta-kicker {
-  margin: 0;
-  font-size: 22px;
-  font-weight: v.$weight-bold;
-  color: v.$blue-400;
-}
 .fg-cta-body {
   margin: 0;
   max-width: 620px;
@@ -520,25 +313,5 @@ $fg-ink: v.$navy-900;
   .fg-manifesto,
   .fg-cta {
     padding: 88px 0;
-  }
-  .fg-specs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .fg-spec-value {
-    font-size: 36px;
-  }
-  .fg-visible-inner {
-    padding-block: 96px;
-  }
-  .fg-visible-scrim {
-    background: rgba(0, 14, 20, 0.82);
-  }
-}
-
-// On phones the drawing scales down until its callout text is unreadable; the
-// spec tiles right above it carry the same facts, so show just the drawing.
-@media (max-width: 600px) {
-  .forge-cube .fx-callouts {
-    display: none;
   }
 }

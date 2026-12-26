@@ -1,0 +1,78 @@
+---
+// The brochure's running index: a thin rail of chapters on wide screens, and a line of light
+// under the header that fills as you read on every screen. Also switches on the lights: every
+// [data-lit] element gets .is-lit the first time it scrolls into view (_forge-brochure.scss).
+const { label, chapters } = Astro.props;
+---
+
+<nav class="lb-rail" aria-label={label} data-rail>
+  <ol>
+    {chapters.map(([id, name], i) => (
+      <li>
+        <a href={`#${id}`}>
+          <span class="lb-rail-name">{name}</span>
+          <span class="lb-rail-num">{String(i + 1).padStart(2, '0')}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<script>
+  const lit = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-lit');
+        entry.target.querySelectorAll('[data-count]').forEach(count);
+        lit.unobserve(entry.target);
+      }
+    },
+    { threshold: 0.2, rootMargin: '0px 0px -8% 0px' }
+  );
+  document.querySelectorAll('[data-lit]').forEach((el) => lit.observe(el));
+
+  // Whole numbers count up once; the final figure is already in the HTML.
+  function count(el) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const target = Number(el.textContent);
+    const start = performance.now();
+    const tick = (time) => {
+      const p = Math.min(1, (time - start) / 1500);
+      el.textContent = String(Math.round(target * (1 - (1 - p) ** 4)));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  const rail = document.querySelector('[data-rail]');
+  const links = [...rail.querySelectorAll('a')];
+  const sections = links.map((a) => document.getElementById(a.hash.slice(1))).filter(Boolean);
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const middle = innerHeight / 2;
+    const at = sections.findLastIndex((s) => s.getBoundingClientRect().top < middle);
+    links.forEach((a, i) => {
+      if (i === at) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+    // The rail takes the colours of the chapter behind it (none yet: the hero, at night).
+    rail.classList.toggle('is-day', Boolean(sections[at]?.classList.contains('lb-day')));
+    // The contact form gets the whole width.
+    rail.classList.toggle('is-out', at === sections.length - 1);
+    const last = sections.at(-1).getBoundingClientRect();
+    const total = last.top + scrollY - middle;
+    rail.style.setProperty('--read', String(Math.min(1, Math.max(0, scrollY / total))));
+  };
+  addEventListener(
+    'scroll',
+    () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    },
+    { passive: true }
+  );
+  update();
+</script>

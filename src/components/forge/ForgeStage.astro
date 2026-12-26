@@ -1,0 +1,107 @@
+---
+// The Forge in 3D, held in place while its five steps scroll past: each step sends the model
+// (src/lib/forgeStage.js) to the matching view. three.js is only downloaded when the stage comes
+// close to the viewport. Without WebGL or JavaScript the photograph stays, with every step's text.
+const { t } = Astro.props;
+const screen = (name) => `/assets/forge/screen-${name}.webp`;
+const screens = Object.fromEntries(
+  ['front', 'left', 'right', 'upper', 'lower'].map((name) => [name, screen(name)])
+);
+---
+
+<div class="lb-stage-grid" data-forge-stage data-screens={JSON.stringify(screens)}>
+  <div class="lb-stage-hold">
+    <div class="lb-stage" data-stage-box>
+      <img
+        class="lb-stage-photo"
+        src="/assets/forge/room-quiet.webp"
+        alt={t.stage.fallbackAlt}
+        width="1920"
+        height="1080"
+        loading="lazy"
+      />
+      <canvas class="lb-stage-canvas" role="img" aria-label={t.stage.label}></canvas>
+      <div class="lb-stage-bar">
+        <span class="lb-stage-hint">{t.stage.hint}</span>
+        <button
+          type="button"
+          class="lb-switch"
+          role="switch"
+          aria-checked="false"
+          aria-label={`${t.stage.light} : ${t.stage.night}`}
+        >
+          <span>{t.stage.day}</span>
+          <span class="lb-switch-track" aria-hidden="true"></span>
+          <span>{t.stage.night}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <ol class="lb-stage-steps">
+    {t.steps.map(([title, body], i) => (
+      <li class:list={['lb-stage-step', i === 0 && 'is-current']} data-step={i}>
+        <span class="lb-stage-num" aria-hidden="true">
+          {i + 1}
+        </span>
+        <h3>{title}</h3>
+        <p>{body}</p>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  document.querySelectorAll('[data-forge-stage]').forEach((root) => {
+    const canvas = root.querySelector('canvas');
+    const box = root.querySelector('[data-stage-box]');
+    const toggle = root.querySelector('.lb-switch');
+    const steps = [...root.querySelectorAll('.lb-stage-step')];
+    let stage;
+    let step = 0;
+
+    const load = new IntersectionObserver(
+      async ([entry]) => {
+        if (!entry.isIntersecting) return;
+        load.disconnect();
+        try {
+          const { mountForgeStage } = await import('../../lib/forgeStage.js');
+          stage = mountForgeStage(canvas, {
+            screens: JSON.parse(root.dataset.screens),
+            reduced: matchMedia('(prefers-reduced-motion: reduce)').matches,
+          });
+          stage.setStep(step);
+          box.classList.add('is-3d');
+        } catch {
+          // No WebGL: the photograph and the text carry the chapter.
+        }
+      },
+      { rootMargin: '600px 0px' }
+    );
+    load.observe(box);
+
+    // The step nearest the reading line drives the model.
+    const watch = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          step = Number(entry.target.dataset.step);
+          steps.forEach((s, i) => s.classList.toggle('is-current', i === step));
+          stage?.setStep(step);
+        }
+      },
+      {
+        rootMargin: matchMedia('(max-width: 1000px)').matches
+          ? '-68% 0px -26% 0px'
+          : '-46% 0px -48% 0px',
+      }
+    );
+    steps.forEach((s) => watch.observe(s));
+
+    toggle.addEventListener('click', () => {
+      const night = toggle.getAttribute('aria-checked') !== 'true';
+      toggle.setAttribute('aria-checked', String(night));
+      box.classList.toggle('is-night', night);
+      stage?.setNight(night);
+    });
+  });
+</script>
