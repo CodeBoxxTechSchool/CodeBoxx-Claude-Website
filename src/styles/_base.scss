@@ -38,16 +38,37 @@ a {
 // ---- Accessibility ----
 
 // Clearly visible keyboard focus ring (WCAG 2.4.7 / 2.4.13): 3px, offset so it
-// never sits on top of the control's own border, light variant on dark bands.
-:focus-visible {
-  outline: 3px solid v.$blue-text;
+// never sits on top of the control's own border. --focus-ring is its colour: dark by
+// default, light on the dark bands. Buttons, nav links and the menu button are named
+// because Bootstrap drops their outline with a stronger selector.
+:root {
+  --focus-ring: #{v.$blue-text};
+}
+.calendar-band,
+.band-dark,
+.sect-navy,
+.sect-steel,
+.site-footer,
+.hero,
+.nl-card,
+.gw,
+.sol-lead,
+.fd-hero,
+.fg-cta,
+.adr-hero,
+.adr-quotes,
+.adr-cta {
+  --focus-ring: #{v.$neutral-0};
+}
+:focus-visible,
+.btn:focus-visible,
+.nav-link:focus-visible,
+.navbar-toggler:focus-visible {
+  outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
 }
-:where(.calendar-band, .band-dark, .sect-navy, .sect-steel, .site-footer, .hero, .nl-card)
-  :focus-visible {
-  outline-color: v.$neutral-0;
-}
-.btn:focus-visible {
+.btn:focus-visible,
+.nav-link:focus-visible {
   box-shadow: none;
 }
 // Skip-link target: focused programmatically, so no ring around the whole page.
