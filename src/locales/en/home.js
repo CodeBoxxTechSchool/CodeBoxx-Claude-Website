@@ -15,12 +15,12 @@ export default {
     words: ['Owned.', 'Proven.', 'Accountable.'],
     lede: 'The AI-native software factory you can own, the results it has already delivered, and the standard we hold it to.',
     forge: {
-      kicker: 'Owned · CrewKit Forge 20',
+      kicker: 'Owned · CodeBoxx Forge',
       title: 'Take back control of your enterprise software.',
       body: 'A self-contained, fully owned software factory in one cubic meter. Local-first, cloud when it wins.',
-      cta: 'Discover Forge 20',
+      cta: 'Discover CodeBoxx Forge',
       reserve: 'Reserve yours',
-      imageAlt: 'The CrewKit Forge 20 appliance in a boardroom',
+      imageAlt: 'The CodeBoxx Forge appliance in a boardroom',
       // The title cycles: `title` first, then these six headlines of
       // buildorder.codeboxx.com, in its order.
       reel: {
@@ -281,7 +281,7 @@ export default {
   referenceLabel: 'Reference',
   forge: {
     superhead: 'Lead. Think. Write. Run.',
-    heading: 'CodeBoxx w/ CrewKit Forge 20',
+    heading: 'CodeBoxx Forge',
     body: 'Plan, build and run your software in one shell, two deployment paths. One executive chassis, five integrated touch surfaces, low-cost local computing by default and cloud escalation when warranted. Up to 20 heavy software workstreams in parallel: a complete end-to-end software development team in one appliance.',
     features: [
       ['Local Inference', 'Keep your foundational code, your software and your data close.'],
@@ -291,7 +291,7 @@ export default {
     buildYourOwn: 'Build Your Own',
     learnMore: 'Learn More',
     // Screen-reader-only end of the link text, so the link says where it goes.
-    learnMoreAbout: ' about CrewKit Forge 20',
+    learnMoreAbout: ' about CodeBoxx Forge',
   },
   academy: {
     role: 'The Talent Pipeline',

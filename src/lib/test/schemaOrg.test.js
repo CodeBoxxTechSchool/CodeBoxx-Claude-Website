@@ -224,7 +224,7 @@ test('breadcrumbSchema: home, then each level, in the page language', () => {
   ]);
   assert.deepEqual(crumbs('/fr/crewkit-forge-20/approfondir/', 'fr'), [
     [1, 'Accueil', 'https://codeboxx.ai/fr/'],
-    [2, 'CrewKit Forge 20', 'https://codeboxx.ai/fr/crewkit-forge-20/'],
+    [2, 'CodeBoxx Forge', 'https://codeboxx.ai/fr/crewkit-forge-20/'],
     [3, 'Approfondir', 'https://codeboxx.ai/fr/crewkit-forge-20/approfondir/'],
   ]);
 });

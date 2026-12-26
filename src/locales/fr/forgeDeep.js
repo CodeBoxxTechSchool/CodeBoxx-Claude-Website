@@ -3,9 +3,9 @@ export default {
   seo: {
     title: 'Approfondir — L’usine logicielle native en IA, en chiffres',
     description:
-      'Sept plateformes livrées par l’usine logicielle CodeBoxx : 5,2× plus vite et 78 % moins cher qu’une équipe traditionnelle, 14,9 M$ économisés. Bâtissez l’analyse de rentabilité de votre CrewKit Forge 20.',
+      'Sept plateformes livrées par l’usine logicielle CodeBoxx : 5,2× plus vite et 78 % moins cher qu’une équipe traditionnelle, 14,9 M$ économisés. Bâtissez l’analyse de rentabilité de votre CodeBoxx Forge.',
   },
-  back: '← CrewKit Forge 20',
+  back: '← CodeBoxx Forge',
   hero: {
     pill: 'Approfondir · Les preuves',
     title: 'L’usine a déjà livré. Voici les reçus.',
@@ -226,8 +226,8 @@ export default {
   bridge: {
     eyebrow: 'Des preuves à vos locaux',
     title: 'La même usine, dans un mètre cube qui vous appartient.',
-    body: 'Chaque résultat de cette page vient de CrewKit orchestrant une livraison native en IA. Le CrewKit Forge 20 installe cette usine chez vous : local d’abord, entièrement à vous, gouvernée, avec votre code et vos données qui restent dans l’édifice.',
+    body: 'Chaque résultat de cette page vient de CrewKit orchestrant une livraison native en IA. Le CodeBoxx Forge installe cette usine chez vous : local d’abord, entièrement à vous, gouvernée, avec votre code et vos données qui restent dans l’édifice.',
     primary: 'Réservez votre usine',
-    secondary: 'Retour au CrewKit Forge 20',
+    secondary: 'Retour au CodeBoxx Forge',
   },
 };

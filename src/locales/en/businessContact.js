@@ -37,7 +37,7 @@ export default {
     {
       value: 'factory',
       label: 'The software factory',
-      hint: 'CrewKit Forge 20, owned and on site.',
+      hint: 'CodeBoxx Forge, owned and on site.',
       placeholder: 'How many workstreams would it run, and where?',
     },
     {

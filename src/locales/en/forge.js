@@ -1,4 +1,4 @@
-// /crewkit-forge-20 landing page — CodeBoxx w/ CrewKit Forge 20 appliance.
+// /crewkit-forge-20 landing page — the CodeBoxx Forge appliance.
 // Narrative from the public Wix page (www.codeboxx.com/crewkit-forge-20) and the
 // public order configurator (buildorder.codeboxx.com); facts and the brochure chapters
 // (foreword, os, factory, human, quantum, spec, revision, ownership) from the "CodeBoxx Forge
@@ -12,15 +12,15 @@
 // *Asterisks* mark the words a chapter title shows in blue (src/components/forge/Accent.astro).
 export default {
   seo: {
-    title: 'CodeBoxx w/ CrewKit Forge 20 — Your Software Factory, On-Premise',
+    title: 'CodeBoxx Forge — Your Software Factory, On-Premise',
     description:
       'A self-contained, fully owned AI software factory in one cubic meter. Local-first by default, cloud when it wins. Take back control of your enterprise software.',
   },
   buildOrderUrl: 'https://buildorder.codeboxx.com/',
   hero: {
-    pill: 'CodeBoxx w/ CrewKit Forge 20',
+    pill: 'CodeBoxx Forge',
     title: 'Take back *control* of your enterprise software.',
-    lede: 'A software factory. One cubic meter. Yours. Forge 20 runs your code, your models and your repos in your own building, without asking anyone’s cloud for permission.',
+    lede: 'A software factory. One cubic meter. Yours. CodeBoxx Forge runs your code, your models and your repos in your own building, without asking anyone’s cloud for permission.',
     ctaPrimary: 'Book a conversation',
     ctaReserve: 'Reserve your Factory',
     ctaSecondary: 'See what’s inside',
@@ -54,7 +54,7 @@ export default {
   dataCenter: {
     eyebrow: 'Who needs a Data Center?',
     title: 'The whole factory fits in *one cubic meter.*',
-    body: 'Forge 20 is an installed object, not a rack you rent. A one-meter chamfered cube of satin-black aluminum and smoked glass, it can stand on a walk-on pedestal, levelled on ten feet, that carries its UPS and batteries. Put it in the boardroom, the open space or the CEO’s office.',
+    body: 'CodeBoxx Forge is an installed object, not a rack you rent. A one-meter chamfered cube of satin-black aluminum and smoked glass, it can stand on a walk-on pedestal, levelled on ten feet, that carries its UPS and batteries. Put it in the boardroom, the open space or the CEO’s office.',
     specsTitle: 'Forge 20 totals, up to',
     specs: [
       ['96', 'cores', 'CPU cores'],
@@ -466,7 +466,7 @@ export default {
   proof: {
     eyebrow: 'Proven in live delivery',
     title: 'Built by a software factory, *for yours.*',
-    body: 'CodeBoxx built CrewKit inside its own delivery business, used it to navigate a 2024 demand shock and returned to profitability in 2025. Forge 20 puts that same factory in your building.',
+    body: 'CodeBoxx built CrewKit inside its own delivery business, used it to navigate a 2024 demand shock and returned to profitability in 2025. CodeBoxx Forge puts that same factory in your building.',
     deepLink: 'Dive deeper: see the numbers →',
     imageAlt:
       'Nicolas Genest presenting the Forge live to an audience, the appliance lit beside him',

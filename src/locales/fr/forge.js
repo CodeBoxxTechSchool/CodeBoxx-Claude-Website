@@ -2,15 +2,15 @@
 // discipline.
 export default {
   seo: {
-    title: 'CodeBoxx avec CrewKit Forge 20 — votre usine logicielle, sur place',
+    title: 'CodeBoxx Forge — votre usine logicielle, sur place',
     description:
       'Une usine logicielle IA autonome et entièrement à vous, dans un mètre cube. Local d’abord, infonuagique quand c’est avantageux. Reprenez le contrôle de vos logiciels d’entreprise.',
   },
   buildOrderUrl: 'https://buildorder.codeboxx.com/',
   hero: {
-    pill: 'CodeBoxx avec CrewKit Forge 20',
+    pill: 'CodeBoxx Forge',
     title: 'Reprenez *le contrôle* de vos logiciels d’entreprise.',
-    lede: 'Une usine logicielle. Un mètre cube. La vôtre. Le Forge 20 exécute votre code, vos modèles et vos dépôts dans vos propres locaux, sans demander la permission au nuage de qui que ce soit.',
+    lede: 'Une usine logicielle. Un mètre cube. La vôtre. Le CodeBoxx Forge exécute votre code, vos modèles et vos dépôts dans vos propres locaux, sans demander la permission au nuage de qui que ce soit.',
     ctaPrimary: 'Planifions une conversation',
     ctaReserve: 'Réservez votre usine',
     ctaSecondary: 'Voir ce qu’il y a dedans',
@@ -44,7 +44,7 @@ export default {
   dataCenter: {
     eyebrow: 'Qui a besoin d’un centre de données?',
     title: 'Toute l’usine tient dans *un mètre cube.*',
-    body: 'Le Forge 20 est un objet installé, pas une baie que vous louez. Ce cube chanfreiné d’un mètre, en aluminium noir satiné et en verre fumé, peut reposer sur un socle praticable, mis à niveau sur dix pieds, qui abrite ses onduleurs et ses batteries. Installez-le dans la salle du conseil, l’aire ouverte ou le bureau de la direction.',
+    body: 'Le CodeBoxx Forge est un objet installé, pas une baie que vous louez. Ce cube chanfreiné d’un mètre, en aluminium noir satiné et en verre fumé, peut reposer sur un socle praticable, mis à niveau sur dix pieds, qui abrite ses onduleurs et ses batteries. Installez-le dans la salle du conseil, l’aire ouverte ou le bureau de la direction.',
     specsTitle: 'Totaux du Forge 20, jusqu’à',
     specs: [
       ['96', 'cœurs', 'Cœurs de processeur'],
@@ -474,7 +474,7 @@ export default {
   proof: {
     eyebrow: 'Éprouvé en livraison réelle',
     title: 'Conçu par une usine logicielle, *pour la vôtre.*',
-    body: 'CodeBoxx a bâti CrewKit au sein de ses propres activités de livraison, s’en est servi pour traverser une chute de la demande en 2024 et est revenue à la rentabilité en 2025. Le Forge 20 installe cette même usine dans vos locaux.',
+    body: 'CodeBoxx a bâti CrewKit au sein de ses propres activités de livraison, s’en est servi pour traverser une chute de la demande en 2024 et est revenue à la rentabilité en 2025. Le CodeBoxx Forge installe cette même usine dans vos locaux.',
     deepLink: 'Approfondir : voir les chiffres →',
     imageAlt: 'Nicolas Genest présente le Forge devant un auditoire, l’appareil allumé à ses côtés',
   },

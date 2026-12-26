@@ -1327,7 +1327,7 @@ function CodeBlog() {
 }
 
 // "Start here" entry window, right under the hero: one doorway each to the
-// CrewKit Forge 20 page (owned), its Dive Deeper evidence page (proven) and the
+// CodeBoxx Forge page (owned), its Dive Deeper evidence page (proven) and the
 // #AIDoneRight standard (accountable). The Owned card's title cycles: it opens
 // on the thesis, then runs the six headlines of the build-order funnel with the
 // funnel's own transitions (CyclingHeadline). Each card is one big link (Bootstrap's
@@ -1457,7 +1457,7 @@ function ForgeTeaser() {
       <div className="wrap band-dark-inner">
         <img
           src="/assets/crewkit_wh.webp"
-          alt="CodeBoxx w/ CrewKit Forge 20 appliance"
+          alt="CrewKit"
           width={210}
           height={100}
           className="forge-logo"
