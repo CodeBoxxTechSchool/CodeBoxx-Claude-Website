@@ -10,18 +10,18 @@ export default {
   hero: {
     pill: 'CodeBoxx Forge',
     title: 'Reprenez *le contrôle* de vos logiciels d’entreprise.',
-    lede: 'Une usine logicielle. Un mètre cube. La vôtre. Le CodeBoxx Forge exécute votre code, vos modèles et vos dépôts dans vos propres locaux, sans demander la permission au nuage de qui que ce soit.',
+    lede: 'Une usine logicielle. Un mètre cube. La vôtre. CodeBoxx Forge exécute votre code, vos modèles et vos dépôts dans vos propres locaux, sans demander la permission au nuage de qui que ce soit.',
     ctaPrimary: 'Planifions une conversation',
     ctaReserve: 'Réservez votre usine',
     ctaSecondary: 'Voir ce qu’il y a dedans',
     note: 'Dépôt de 2 500 $ entièrement remboursable · Livraison aux États-Unis, au Canada et en Europe',
     imageAlt:
-      'Le CodeBoxx Forge allumé dans un studio sombre, ses barres lumineuses et ses écrans tactiles éclairés de bleu',
+      'CodeBoxx Forge sous tension dans un studio sombre, ses barres lumineuses et ses écrans tactiles éclairés de bleu',
   },
   chaptersLabel: 'Chapitres',
   foreword: {
-    lines: ['Certaines choses s’achètent.', 'Le CodeBoxx Forge *se commande.*'],
-    body: 'Nous construisons chaque Forge pour un seul propriétaire et son immeuble. Les chapitres qui suivent décrivent comment il est fait, ce qu’il contient et comment nous en prenons soin pour vous.',
+    lines: ['Certaines choses s’achètent.', 'CodeBoxx Forge *se commande.*'],
+    body: 'Nous construisons chaque CodeBoxx Forge pour un seul propriétaire et son immeuble. Les chapitres qui suivent décrivent sa fabrication, son contenu et le soin que nous en prenons pour vous.',
   },
   manifesto: {
     eyebrow: 'La souveraineté, livrée',
@@ -44,8 +44,8 @@ export default {
   dataCenter: {
     eyebrow: 'Qui a besoin d’un centre de données?',
     title: 'Toute l’usine tient dans *un mètre cube.*',
-    body: 'Le CodeBoxx Forge est un objet installé, pas une baie que vous louez. Ce cube chanfreiné d’un mètre, en aluminium noir satiné et en verre fumé, peut reposer sur un socle praticable, mis à niveau sur dix pieds, qui abrite ses onduleurs et ses batteries. Installez-le dans la salle du conseil, l’aire ouverte ou le bureau de la direction.',
-    specsTitle: 'Totaux du Forge 20, jusqu’à',
+    body: 'CodeBoxx Forge est un objet installé, pas une baie que vous louez. Ce cube chanfreiné d’un mètre, en aluminium noir satiné et en verre fumé, peut reposer sur un socle praticable, mis à niveau sur dix pieds, qui abrite ses onduleurs et ses batteries. Installez-le dans la salle du conseil, l’aire ouverte ou le bureau de la direction.',
+    specsTitle: 'Totaux Forge 20, jusqu’à',
     specs: [
       ['96', 'cœurs', 'Cœurs de processeur'],
       ['192', 'Go', 'Mémoire d’accélérateur IA'],
@@ -55,12 +55,12 @@ export default {
       ['10 à 20', 'flux de travail', 'Gouvernés et parallèles, sous un seul plan de contrôle'],
     ],
     stage: {
-      label: 'Modèle 3D interactif du Forge',
+      label: 'Modèle 3D interactif de CodeBoxx Forge',
       hint: 'Glissez pour le faire tourner',
       day: 'Jour',
       night: 'Nuit',
       light: 'Éclairage du studio',
-      fallbackAlt: 'Le CodeBoxx Forge vu de l’angle avant dans une pièce sombre',
+      fallbackAlt: 'CodeBoxx Forge dans une pièce sombre, vue de l’angle avant',
     },
     steps: [
       [
@@ -103,14 +103,14 @@ export default {
       ],
       [
         'Le système d’exploitation',
-        'Aujourd’hui, un système d’exploitation distribué qui gouverne les agents, les modèles, le traitement, l’inférence, la mémoire et le stockage de chaque nœud du Forge.',
+        'Aujourd’hui, un système d’exploitation distribué qui gouverne les agents, les modèles, le traitement, l’inférence, la mémoire et le stockage de chaque nœud de CodeBoxx Forge.',
       ],
     ],
     proofLabel: 'Éprouvé sur le matériel Forge actuel',
     proof:
-      'Le 2 novembre 2026, une mise à jour logicielle a échoué. Le Forge est revenu de lui-même à la dernière bonne version, sans intervention humaine.',
+      'Le 2 novembre 2026, une mise à jour logicielle a échoué. CodeBoxx Forge a rétabli la dernière bonne version, sans intervention humaine.',
     imageAlt:
-      'La console du Forge dans le noir, ses deux écrans tactiles montrant l’usine au travail',
+      'La console CodeBoxx Forge dans le noir, ses deux écrans tactiles montrant l’usine au travail',
   },
   rhythm: {
     eyebrow: 'Diriger. Réfléchir. Écrire. Exécuter.',
@@ -136,7 +136,7 @@ export default {
   },
   factory: {
     title: 'Définissez le succès. *Les agents construisent.* Les gens signent.',
-    body: 'Un équipage gouverné d’agents de codage fait l’analyse, la conception, le code et les tests, avec le calcul et les modèles du Forge. Des personnes dirigent l’équipage : elles fixent le cap, répondent à ses questions et approuvent le travail.',
+    body: 'Un équipage gouverné d’agents de codage fait l’analyse, la conception, le code et les tests, avec le calcul et les modèles de CodeBoxx Forge. Des personnes dirigent l’équipage : elles fixent le cap, répondent à ses questions et approuvent le travail.',
     quote: '« Construisez-moi un portail de réclamations de garantie pour nos concessionnaires. »',
     quoteNote: 'Une phrase, dite devant l’appareil. Voici ce que le système en fait.',
     verbs: [
@@ -158,7 +158,7 @@ export default {
       ],
       [
         'Livre',
-        'Les applications terminées tournent sur le Forge lui-même, à une adresse que votre équipe peut ouvrir. Votre code et vos données restent chez vous.',
+        'Les applications terminées tournent directement sur CodeBoxx Forge, à une adresse que votre équipe peut ouvrir. Votre code et vos données restent chez vous.',
       ],
     ],
     phasesTitle: 'Cinq phases, chacune *signée.*',
@@ -180,7 +180,7 @@ export default {
       ],
       [
         'Développement',
-        'L’équipage écrit le code et les tests, flux par flux, avec le calcul du Forge. Des personnes répondent à ses questions jusqu’à la signature de la version.',
+        'L’équipage écrit le code et les tests, flux par flux, avec le calcul de CodeBoxx Forge. Des personnes répondent à ses questions jusqu’à la signature de la version.',
       ],
       [
         'Déploiement',
@@ -209,7 +209,7 @@ export default {
     principleSource: 'Le principe de routage CrewKit',
     diagram: {
       title:
-        'Schéma : le travail circule entre votre équipe et le Forge, dans votre édifice. Quelques tâches passent une porte où la décision est consignée avant d’atteindre un modèle de pointe. Tout ce qui n’a pas de décision consignée est arrêté au mur.',
+        'Schéma : le travail circule entre votre équipe et CodeBoxx Forge, dans votre édifice. Quelques tâches passent une porte où la décision est consignée avant d’atteindre un modèle de pointe. Tout ce qui n’a pas de décision consignée est arrêté au mur.',
       building: 'Votre édifice',
       team: 'Votre équipe',
       forge: 'Forge',
@@ -227,15 +227,15 @@ export default {
     rooms: [
       [
         'Bureau de direction',
-        'Le Forge près d’un bureau de direction, la nuit, ses écrans allumés',
+        'CodeBoxx Forge près d’un bureau de direction, la nuit, ses écrans allumés',
       ],
       [
         'Salle du conseil',
-        'Le Forge au bout d’une table de conseil, ses barres lumineuses allumées',
+        'CodeBoxx Forge au bout d’une table de conseil, ses barres lumineuses allumées',
       ],
       [
         'Pièce tranquille',
-        'Le Forge seul dans une pièce sombre et tranquille, éclairé par ses propres barres lumineuses',
+        'CodeBoxx Forge dans une pièce sombre et tranquille, à la seule lumière de ses propres barres lumineuses',
       ],
     ],
   },
@@ -256,8 +256,9 @@ export default {
     press: 'Appuyer sur Call CodeBoxx',
     hangUp: 'Terminer l’appel',
     callAlt:
-      'Un doigt sur le point d’appuyer sur le bouton lumineux Call CodeBoxx de la console du Forge',
-    coachAlt: 'Une coach souriante avec un casque d’écoute, en appel vidéo sur l’écran du Forge',
+      'Un doigt sur le point d’appuyer sur le bouton lumineux Call CodeBoxx de la console CodeBoxx Forge',
+    coachAlt:
+      'Une coach souriante avec un casque d’écoute, en appel vidéo sur l’écran de CodeBoxx Forge',
     cta: 'Planifions une conversation',
   },
   workload: {
@@ -317,11 +318,11 @@ export default {
       ],
       [
         'Simuler',
-        'Les équipes apprennent la programmation quantique sur des simulateurs qui tournent sur le Forge, avant qu’une seule tâche touche du vrai matériel.',
+        'Les équipes apprennent la programmation quantique sur des simulateurs qui tournent sur CodeBoxx Forge, avant qu’une seule tâche touche du vrai matériel.',
       ],
       [
         'Hybrider',
-        'Le classique et le quantique travaillent côte à côte. Le Forge prépare et vérifie chaque tâche; un processeur quantique ne prend que la part qu’il fait le mieux.',
+        'Le classique et le quantique travaillent côte à côte. CodeBoxx Forge prépare et vérifie chaque tâche; un processeur quantique ne prend que la part qu’il fait le mieux.',
       ],
       [
         'Protéger',
@@ -337,7 +338,7 @@ export default {
     eyebrow: 'Fiche technique',
     title: 'Fait pour être *mesuré.*',
     drawingTitle:
-      'Élévations avant et latérale du Forge sur son socle : cube de 1 000 mm de large et 1 000 mm de haut, console de 600 mm, socle de 2 000 sur 1 500 sur 250 mm, 1 880 mm au total.',
+      'Élévations avant et latérale de CodeBoxx Forge sur son socle : cube de 1 000 mm de large et 1 000 mm de haut, console de 600 mm, socle de 2 000 sur 1 500 sur 250 mm, 1 880 mm au total.',
     drawingNote:
       'Élévations avant et latérale, Rev K. Dimensions en millimètres. Conception remise à l’ingénierie de production le 5 décembre 2026.',
     front: 'Avant',
@@ -435,7 +436,7 @@ export default {
   revision: {
     eyebrow: 'La politique de révision CodeBoxx',
     title: 'Conçu pour *s’améliorer.*',
-    body: 'Chaque composant du CodeBoxx Forge peut être mis à niveau ou changé pour des raisons d’économie, de performance, d’approvisionnement, de technologie ou de partenariat. Tout au long de son programme de révisions matérielles, CodeBoxx peut remplacer un composant par un autre de capacité équivalente ou supérieure.',
+    body: 'Chaque composant de CodeBoxx Forge peut être mis à niveau ou changé pour des raisons d’économie, de performance, d’approvisionnement, de technologie ou de partenariat. Tout au long de son programme de révisions matérielles, CodeBoxx peut remplacer un composant par un autre de capacité équivalente ou supérieure.',
   },
   included: {
     eyebrow: 'Vendu comme un programme, pas comme une boîte',
@@ -460,7 +461,7 @@ export default {
     ],
     ownership: {
       title: 'La propriété commence au premier démarrage.',
-      body: 'Un Forge quitte notre chaîne sans propriétaire, sans compte et sans données de test. Sur place, une cérémonie d’accueil le lie à son propriétaire. À partir de là, nous en prenons soin pour vous.',
+      body: 'Chaque CodeBoxx Forge quitte notre chaîne sans propriétaire, sans compte et sans données de test. Sur place, une cérémonie d’accueil lie l’appareil à son propriétaire. À partir de là, nous en prenons soin pour vous.',
       leadTime: ['2 à 3 mois', 'de la commande à l’activation, tout compris'],
       line: [
         ['Commande', 'Votre configuration est confirmée'],
@@ -474,9 +475,10 @@ export default {
   proof: {
     eyebrow: 'Éprouvé en livraison réelle',
     title: 'Conçu par une usine logicielle, *pour la vôtre.*',
-    body: 'CodeBoxx a bâti CrewKit au sein de ses propres activités de livraison, s’en est servi pour traverser une chute de la demande en 2024 et est revenue à la rentabilité en 2025. Le CodeBoxx Forge installe cette même usine dans vos locaux.',
+    body: 'CodeBoxx a bâti CrewKit au sein de ses propres activités de livraison, s’en est servi pour traverser une chute de la demande en 2024 et est revenue à la rentabilité en 2025. CodeBoxx Forge installe cette même usine dans vos locaux.',
     deepLink: 'Approfondir : voir les chiffres →',
-    imageAlt: 'Nicolas Genest présente le Forge devant un auditoire, l’appareil allumé à ses côtés',
+    imageAlt:
+      'Nicolas Genest présente CodeBoxx Forge devant un auditoire, l’appareil allumé à ses côtés',
   },
   keepsake: {
     title: 'Voyez *votre nom* dessus.',
@@ -486,7 +488,8 @@ export default {
     commissioned: 'Commandé pour',
     download: 'Garder l’image',
     note: 'Illustration seulement. Le nom reste dans votre navigateur : rien ne nous est envoyé.',
-    canvasAlt: 'Illustration : un panneau noir satiné du Forge gravé au nom de votre entreprise',
+    canvasAlt:
+      'Illustration : un panneau noir satiné de CodeBoxx Forge, gravé au nom de votre entreprise',
     file: 'codeboxx-forge',
   },
   cta: {
