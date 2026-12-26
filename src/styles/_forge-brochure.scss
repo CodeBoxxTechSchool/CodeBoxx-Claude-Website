@@ -51,16 +51,6 @@ $header: calc(var(--header-h) + var(--social-bar-h));
     0 0 22px rgba(67, 180, 240, 0.55);
 }
 
-// The site's ring (_base.scss), light on the night bands; buttons included, which Bootstrap
-// leaves without one.
-.lb-book :focus-visible {
-  outline: 3px solid v.$blue-text;
-  outline-offset: 2px;
-}
-.lb-book .lb-night :focus-visible {
-  outline-color: v.$neutral-0;
-}
-
 html:not(.lb-js) .lb-needs-js {
   display: none;
 }
@@ -77,6 +67,7 @@ html:not(.lb-js) .lb-needs-js {
   scroll-margin-top: calc(#{$header} - 1px);
 }
 .lb-night {
+  --focus-ring: #{v.$neutral-0};
   background: $night;
   color: rgba(255, 255, 255, 0.82);
 }
@@ -239,6 +230,7 @@ html:not(.lb-js) .lb-needs-js {
 // ---- Chapter rail ----
 .lb-rail {
   --read: 0;
+  --focus-ring: #{v.$neutral-0};
 
   &::before {
     content: '';
@@ -321,6 +313,8 @@ html:not(.lb-js) .lb-needs-js {
     pointer-events: none;
   }
   &.is-day {
+    --focus-ring: #{v.$blue-text};
+
     a {
       color: v.$neutral-500;
     }
@@ -1436,6 +1430,10 @@ html:not(.lb-js) .lb-needs-js {
   }
   &:hover .lb-plan-go {
     transform: translateX(10px);
+  }
+  // Inside the card: its cut corners would clip a ring drawn around it.
+  &:focus-visible {
+    outline-offset: -15px;
   }
 }
 .lb-plan-name {
