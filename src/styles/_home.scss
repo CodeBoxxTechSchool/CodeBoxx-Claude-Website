@@ -842,6 +842,12 @@ $gw-gold: #c9a46b;
   padding: 28px;
 }
 
+// Light cards on the dark band: the focus ring goes back to dark.
+.gw-deep,
+.gw-adr {
+  --focus-ring: #{v.$blue-text};
+}
+
 // Proven — Dive Deeper: light card, to-scale cost bars.
 .gw-deep {
   background: v.$neutral-0;
