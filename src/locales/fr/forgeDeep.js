@@ -226,8 +226,8 @@ export default {
   bridge: {
     eyebrow: 'Des preuves à vos locaux',
     title: 'La même usine, dans un mètre cube qui vous appartient.',
-    body: 'Chaque résultat de cette page vient de CrewKit orchestrant une livraison native en IA. Le CodeBoxx Forge installe cette usine chez vous : local d’abord, entièrement à vous, gouvernée, avec votre code et vos données qui restent dans l’édifice.',
+    body: 'Chaque résultat de cette page vient de CrewKit orchestrant une livraison native en IA. CodeBoxx Forge installe cette usine chez vous : local d’abord, entièrement à vous, gouvernée, avec votre code et vos données qui restent dans l’édifice.',
     primary: 'Réservez votre usine',
-    secondary: 'Retour au CodeBoxx Forge',
+    secondary: 'Retour à CodeBoxx Forge',
   },
 };

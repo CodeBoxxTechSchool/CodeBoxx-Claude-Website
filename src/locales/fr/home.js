@@ -18,7 +18,7 @@ export default {
       kicker: 'À vous · CodeBoxx Forge',
       title: 'Reprenez le contrôle de vos logiciels d’entreprise.',
       body: 'Une usine logicielle autonome et entièrement à vous, dans un mètre cube. Local d’abord, le nuage quand c’est avantageux.',
-      cta: 'Découvrir le CodeBoxx Forge',
+      cta: 'Découvrir CodeBoxx Forge',
       reserve: 'Réserver le vôtre',
       imageAlt: 'L’appareil CodeBoxx Forge dans une salle du conseil',
       // Le titre défile : `title` d’abord, puis ces six titres de

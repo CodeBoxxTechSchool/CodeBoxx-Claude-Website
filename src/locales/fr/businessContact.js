@@ -35,7 +35,7 @@ export default {
     {
       value: 'factory',
       label: 'La fabrique logicielle',
-      hint: 'Le CodeBoxx Forge, à vous et sur place.',
+      hint: 'CodeBoxx Forge, à vous et sur place.',
       placeholder: 'Combien de chantiers ferait-elle rouler, et où ?',
     },
     {
