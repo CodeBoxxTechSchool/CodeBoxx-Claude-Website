@@ -7,6 +7,7 @@
 import theater from '../../data/forge-theater.json';
 import { clock, embedUrl } from '../../lib/forgeTheater';
 import Accent from '../forge/Accent.astro';
+import ForgeBrochure from '../forge/ForgeBrochure.astro';
 import BoothControls from './BoothControls.astro';
 import Icon from './Icon.astro';
 import Screen from './Screen.astro';
@@ -244,6 +245,7 @@ const link = (film) => film.vimeo['16:9'] || Object.values(film.vimeo)[0];
         ))}
       </ul>
     </div>
+    <ForgeBrochure lang={lang} />
   </div>
 </section>
 

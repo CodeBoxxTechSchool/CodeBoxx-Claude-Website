@@ -7,6 +7,7 @@ import home from '../locales/en/home.js';
 import { CAMPUSES, OFFICES, PROGRAM_FACTS, upcomingStarts } from '../lib/academyPrograms.js';
 import { buildStarts } from '../lib/cohorts.js';
 import { ADR_PDF } from '../lib/aiDoneRight.js';
+import { FORGE_BROCHURE } from '../lib/forgeBrochure.js';
 import { fetchTeam } from '../lib/sanityContent.js';
 
 // Leadership: the homepage's Studio team from Sanity (teamMember, group "studio", in the
@@ -84,7 +85,7 @@ ${academy.programs.items.map((p) => programLine(p, starts)).join('\n')}
 - [Corporate Training](https://codeboxx.ai/corporate-training/): CodeBoxx for Businesses, tailor-made AI-native technology training for company teams (enterprise cohorts, intensive workshops, fractional CTO and advisory, hiring from the Academy), on-site or online. French: https://codeboxx.ai/fr/formation-entreprise/.
 - [CodeBoxx Solutions](https://codeboxx.ai/solutions/): The Studio's services: fractional CTO, agentic AI, tailor-made software and developers as a service, built with Claude Code, Codex, Cursor and Antigravity; leadership, clients and Vibe Coaching. Replaces solutions.codeboxx.com. French: https://codeboxx.ai/fr/solutions/.
 - [Case Studies](https://codeboxx.ai/case-studies/): Partner success stories (eBay, Lucky Brand, Amsale, Humania Assurance, Full Harvest and more), from MVP to production, with the teams and technology behind each. French: https://codeboxx.ai/fr/etudes-de-cas/.
-- [CodeBoxx Forge](https://codeboxx.ai/crewkit-forge-20/): The CodeBoxx Forge appliance, an on-premise AI software factory in one cubic meter (local-first, cloud when it wins), and how to reserve one at buildorder.codeboxx.com.
+- [CodeBoxx Forge](https://codeboxx.ai/crewkit-forge-20/): The CodeBoxx Forge appliance, an on-premise AI software factory in one cubic meter (local-first, cloud when it wins), and how to reserve one at buildorder.codeboxx.com. Brochure with the full specification (PDF, English): https://codeboxx.ai${FORGE_BROCHURE.href}.
 - [CodeBoxx Forge Movie Theater](https://codeboxx.ai/crewkit-forge-20/theater/): Every CodeBoxx Forge film, from the founder's story to 15-second clips, played one after the other, with controls to show them on trade-show screens. French: https://codeboxx.ai/fr/crewkit-forge-20/cinema/.
 - [CodeBoxx Forge, Dive Deeper](https://codeboxx.ai/crewkit-forge-20/dive-deeper/): Delivery evidence from seven platforms built by the CodeBoxx software factory (time and cost versus a traditional 2022 team) and an interactive business-case builder.
 - [#AIDoneRight](https://codeboxx.ai/ai-done-right/): AI Done Right v2.1 (October 31, 2026), CodeBoxx's open, human-first standard for accountable AI (13 Articles, conformance ladder, public label and pledge, and a ranking of global AI ethics initiatives by traction), with the full PDF at https://codeboxx.ai${ADR_PDF.href}. French: https://codeboxx.ai/fr/ai-done-right/.

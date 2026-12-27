@@ -11,6 +11,7 @@ import { ENROLL_OPEN_EVENT } from '../lib/enrollDrawer';
 import { PORTFOLIO } from '../lib/forgeEvidence';
 import { money } from '../lib/forgeFormat';
 import { ADR_PDF } from '../lib/aiDoneRight';
+import { FORGE_BROCHURE } from '../lib/forgeBrochure';
 
 // The homepage (replaced the old react-router Home.jsx).
 //
@@ -1498,6 +1499,9 @@ function ForgeTeaser() {
             <span className="visually-hidden">{home.forge.learnMoreAbout}</span>
           </Button>
         </div>
+        <a className="forge-brochure" href={FORGE_BROCHURE.href} download={FORGE_BROCHURE.file}>
+          {home.forge.brochure}
+        </a>
       </div>
     </section>
   );

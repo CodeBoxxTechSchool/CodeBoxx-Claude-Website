@@ -94,6 +94,14 @@ Local builds read `COHORTS_URL`; the deploy reads the relay over SSH and passes 
 the dates it has. `npm run dev` warns and shows the page without dates. A copy the relay got from
 the portal more than two days ago (`asOf`) gets a warning in the build log, not a failure.
 
+### The Forge brochure
+
+The brochure people download from the Forge pages, the movie theater and the homepage is described
+in `src/lib/forgeBrochure.js`. To publish a new edition, put its PDF in `public/docs/` under a new
+name (the edition's date), update that file and the cover pictures it names, and redirect the
+previous PDF's URL in both `src/lib/siteRedirects.js` and `ops/nginx/conf.d/codeboxx-redirects.conf`. Use a screen version of the PDF: trimmed, without
+the printer's bleed and blank inside covers.
+
 ### The Forge movie theater
 
 `/crewkit-forge-20/theater` (French: `/fr/crewkit-forge-20/cinema`) plays the films listed in

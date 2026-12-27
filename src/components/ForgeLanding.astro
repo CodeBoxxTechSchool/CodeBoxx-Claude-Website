@@ -12,6 +12,7 @@ import { ScriptTitle } from './landing/shared';
 import theater from '../data/forge-theater.json';
 import Accent from './forge/Accent.astro';
 import ForgeBlueprint from './forge/ForgeBlueprint.astro';
+import ForgeBrochure from './forge/ForgeBrochure.astro';
 import ForgeCall from './forge/ForgeCall.astro';
 import ForgeFactory from './forge/ForgeFactory.astro';
 import ForgeIgnition from './forge/ForgeIgnition.astro';
@@ -317,6 +318,7 @@ const num = (id) => String(chapters.findIndex(([c]) => c === id) + 1).padStart(2
         </h2>
       </div>
       <ForgeBlueprint t={t.spec} lang={lang} />
+      <ForgeBrochure lang={lang} />
       <div class="lb-revision">
         <div>
           <p class="lb-kicker">{t.revision.eyebrow}</p>
@@ -436,6 +438,7 @@ const num = (id) => String(chapters.findIndex(([c]) => c === id) + 1).padStart(2
           {t.cta.secondary}
         </a>
       </div>
+      <ForgeBrochure lang={lang} quiet />
       <p class="fg-note">{t.cta.note}</p>
       <p class="lb-small">{t.cta.europe}</p>
     </div>

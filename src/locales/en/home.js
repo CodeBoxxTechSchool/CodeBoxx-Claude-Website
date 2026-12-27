@@ -290,6 +290,7 @@ export default {
     ],
     buildYourOwn: 'Build Your Own',
     watchFilms: 'Watch the Films',
+    brochure: 'Download the brochure (PDF)',
     learnMore: 'Learn More',
     // Screen-reader-only end of the link text, so the link says where it goes.
     learnMoreAbout: ' about CodeBoxx Forge',
