@@ -28,6 +28,8 @@ export const ROUTE_TABLE = [
   { en: '/solutions', fr: '/fr/solutions' },
   { en: '/vibe-coaching', fr: '/fr/vibe-coaching' },
   { en: '/crewkit-forge-20/dive-deeper', fr: '/fr/crewkit-forge-20/approfondir' },
+  { en: '/crewkit-forge-20/theater', fr: '/fr/crewkit-forge-20/cinema' },
+  { en: '/crewkit-forge-20/theater/screen', fr: '/fr/crewkit-forge-20/cinema/ecran' },
   { en: '/ai-newsletter', fr: '/fr/infolettre-ia' },
 ];
 

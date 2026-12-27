@@ -33,6 +33,14 @@ export default {
     lines: ['Some things are bought.', 'CodeBoxx Forge is *commissioned.*'],
     body: 'We build each Forge for one owner and its building. The chapters below describe how it is made, what it holds and how we look after it for you.',
   },
+  // The way into the movie theater (/crewkit-forge-20/theater).
+  theater: {
+    link: 'Watch the films',
+    kicker: 'Movie Theater',
+    title: 'See it on the *big screen.*',
+    body: '{n} films, from fifteen seconds to six minutes: the hardware, the people and the day the Forge walks into the boardroom.',
+    cta: 'Enter the theater',
+  },
   manifesto: {
     eyebrow: 'Sovereignty, delivered',
     line: 'Stop aspiring to sovereignty and *mean it.*',

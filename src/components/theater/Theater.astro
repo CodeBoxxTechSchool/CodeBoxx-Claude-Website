@@ -1,0 +1,458 @@
+---
+// The Forge's Movie Theater, shared by src/pages/crewkit-forge-20/theater/index.astro (EN) and
+// src/pages/fr/crewkit-forge-20/cinema/index.astro (FR): the room (the ambiance film, the big
+// screen, its controls and the curved reel), the programme and the booth controls. The films are
+// listed in src/data/forge-theater.json. Without JavaScript the programme's links open each film
+// on Vimeo. Styles in src/styles/_forge-theater.scss.
+import theater from '../../data/forge-theater.json';
+import { clock, embedUrl } from '../../lib/forgeTheater';
+import Accent from '../forge/Accent.astro';
+import BoothControls from './BoothControls.astro';
+import Icon from './Icon.astro';
+import Screen from './Screen.astro';
+
+const { t, lang, screenHref } = Astro.props;
+const films = theater.films.map((film) => ({
+  ...film,
+  name: film.title[lang],
+  still: `/assets/forge/theater/${film.poster}-sm.webp`,
+}));
+const minutes = Math.round(films.reduce((sum, f) => sum + f.seconds, 0) / 60);
+// What the scripts need, and nothing of the notes kept in the list (the Drive file names).
+const cast = films.map(({ id, name, kind, seconds, vimeo, still }) => ({
+  id,
+  name,
+  kind,
+  seconds,
+  vimeo,
+  still,
+}));
+// The clips come in two lengths: one card each, with a button per length, longest first.
+const clips = Map.groupBy(
+  films.filter((f) => f.kind === 'clip').sort((a, b) => b.seconds - a.seconds),
+  (f) => f.name
+);
+const link = (film) => film.vimeo['16:9'] || Object.values(film.vimeo)[0];
+---
+
+<script is:inline>
+  document.documentElement.classList.add('ft-js');
+</script>
+<script type="application/json" id="ft-films" set:html={JSON.stringify(cast)}></script>
+<script
+  type="application/json"
+  id="ft-text"
+  set:html={JSON.stringify({ controls: t.controls, screen: t.screen, room: t.room })}
+></script>
+<section
+  class="ft-room lb-night"
+  id="theater"
+  data-theater
+  data-state="lobby"
+  aria-label={t.room.label}
+>
+  <div class="ft-ambiance" aria-hidden="true">
+    <img src="/assets/forge/theater/theater.webp" alt="" width="1920" height="1080" />
+    {theater.ambiance.vimeo && (
+      <div
+        class="ft-loop"
+        data-ambiance={embedUrl(theater.ambiance.vimeo, { background: 1, muted: 1, loop: 1 })}
+      />
+    )}
+  </div>
+
+  <div class="ft-lobby wrap" data-lobby>
+    <span class="pill">{t.room.pill}</span>
+    <h1 class="lb-title">
+      <Accent text={t.room.title} />
+    </h1>
+    <p class="fg-hero-lede">{t.room.lede}</p>
+    <div class="fg-actions">
+      <button type="button" class="btn btn-primary btn-lg ft-start" data-start>
+        <Icon name="play" />
+        {t.room.start}
+      </button>
+      <a class="btn btn-outline-light btn-lg" href="#programme">
+        {t.room.programme}
+      </a>
+    </div>
+    <p class="fg-note">
+      {t.room.count.replace('{films}', films.length).replace('{minutes}', minutes)}
+    </p>
+  </div>
+  {theater.ambiance.vimeo && (
+    <button
+      type="button"
+      class="ft-button ft-ambiance-toggle"
+      data-ambiance-toggle
+      aria-label={t.room.pauseAmbiance}
+      hidden
+    >
+      <Icon name="pause" class="ft-on" />
+      <Icon name="play" class="ft-off" />
+    </button>
+  )}
+
+  <div class="ft-stage" data-stage inert>
+    <Screen t={t.screen} />
+    <div class="ft-deck" data-deck role="group" aria-label={t.controls.label}>
+      <div class="ft-deck-main">
+        <button type="button" class="ft-button" data-previous aria-label={t.controls.previous}>
+          <Icon name="previous" />
+        </button>
+        <button
+          type="button"
+          class="ft-button ft-button-play"
+          data-play
+          aria-label={t.controls.play}
+        >
+          <Icon name="pause" class="ft-on" />
+          <Icon name="play" class="ft-off" />
+        </button>
+        <button type="button" class="ft-button" data-next aria-label={t.controls.next}>
+          <Icon name="next" />
+        </button>
+      </div>
+      <p class="ft-deck-title" data-title></p>
+      <div class="ft-scrub">
+        <input
+          type="range"
+          min="0"
+          max="1000"
+          value="0"
+          step="1"
+          data-scrub
+          aria-label={t.controls.position}
+        />
+        <span class="ft-time" data-time aria-hidden="true"></span>
+      </div>
+      <div class="ft-deck-side">
+        <button type="button" class="ft-button ft-repeat" data-repeat aria-pressed="false">
+          <Icon name="repeat" />
+          <span data-repeat-label>{t.controls.repeat}</span>
+        </button>
+        <button type="button" class="ft-button" data-sound aria-label={t.controls.mute}>
+          <Icon name="sound" class="ft-on" />
+          <Icon name="muted" class="ft-off" />
+        </button>
+        <button type="button" class="ft-button" data-full aria-label={t.controls.full}>
+          <Icon name="exit" class="ft-on" />
+          <Icon name="full" class="ft-off" />
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ft-reel" data-reel role="group" aria-label={t.reel.label}>
+    <ul>
+      {films.map((film, i) => (
+        <li>
+          <button
+            type="button"
+            tabindex={i ? -1 : 0}
+            aria-label={t.reel.playFilm
+              .replace('{title}', film.name)
+              .replace('{length}', clock(film.seconds))}
+          >
+            <img src={film.still} alt="" width="480" height="270" draggable="false" />
+            <span class="ft-length">{clock(film.seconds)}</span>
+            <span class="ft-live" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+          </button>
+          <span class="ft-name" aria-hidden="true">
+            {film.name}
+          </span>
+        </li>
+      ))}
+    </ul>
+    <button type="button" class="ft-button ft-turn" data-reel-previous aria-label={t.reel.previous}>
+      <Icon name="left" />
+    </button>
+    <button
+      type="button"
+      class="ft-button ft-turn ft-turn-next"
+      data-reel-next
+      aria-label={t.reel.next}
+    >
+      <Icon name="right" />
+    </button>
+  </div>
+  <p class="visually-hidden" aria-live="polite" data-live></p>
+</section>
+
+<section class="ft-programme" id="programme">
+  <div class="wrap lb-stack">
+    <div class="lb-head">
+      <p class="lb-kicker">{t.programme.kicker}</p>
+      <h2 class="lb-title">
+        <Accent text={t.programme.title} />
+      </h2>
+    </div>
+    {['story', 'minute'].map((kind) => (
+      <div class="ft-group">
+        <h3 class="lb-kicker">{t.programme[kind]}</h3>
+        <ul class="ft-films">
+          {films
+            .filter((f) => f.kind === kind)
+            .map((film) => (
+              <li>
+                <a class="ft-film" href={link(film)} data-film={film.id}>
+                  <span class="ft-thumb">
+                    <img src={film.still} alt="" width="480" height="270" loading="lazy" />
+                    <Icon name="play" />
+                    <span class="ft-length">{clock(film.seconds)}</span>
+                  </span>
+                  <span class="ft-film-name">{film.name}</span>
+                  <span class="ft-film-about">{film.about?.[lang]}</span>
+                </a>
+              </li>
+            ))}
+        </ul>
+      </div>
+    ))}
+    <div class="ft-group">
+      <h3 class="lb-kicker">{t.programme.clip}</h3>
+      <ul class="ft-films">
+        {[...clips].map(([name, versions]) => (
+          <li class="ft-clip">
+            <a class="ft-film" href={link(versions[0])} data-film={versions[0].id}>
+              <span class="ft-thumb">
+                <img src={versions[0].still} alt="" width="480" height="270" loading="lazy" />
+                <Icon name="play" />
+              </span>
+              <span class="ft-film-name">{name}</span>
+              <span class="ft-film-about">{versions[0].about?.[lang]}</span>
+            </a>
+            <span class="ft-versions">
+              {versions.map((film) => (
+                <a
+                  href={link(film)}
+                  data-film={film.id}
+                  aria-label={t.reel.playFilm
+                    .replace('{title}', name)
+                    .replace('{length}', clock(film.seconds))}
+                >
+                  <Icon name="play" />
+                  {t.programme.seconds.replace('{n}', film.seconds)}
+                </a>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<BoothControls t={t} films={films} screenHref={screenHref} />
+
+<script>
+  import Player from '@vimeo/player';
+  import { clock } from '../../lib/forgeTheater.js';
+  import { cinema, dressScreen, stayAwake, swipe, wakeful } from './house.js';
+  import { Projector } from './projector.js';
+  import { createReel } from './reel.js';
+
+  const room = document.querySelector<HTMLElement>('[data-theater]')!;
+  const $ = <T extends HTMLElement = HTMLElement>(name: string) =>
+    room.querySelector<T>(`[data-${name}]`)!;
+  const json = (id: string) => JSON.parse(document.getElementById(id)!.textContent!);
+  const films = json('ft-films');
+  const text = json('ft-text');
+  const t = text.controls;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const scrub = $<HTMLInputElement>('scrub');
+  const screen = $('screen');
+
+  const projector: any = new Projector({
+    box: $('box'),
+    screen,
+    mount: $('mount'),
+    films,
+  });
+  dressScreen(room, projector, text.screen);
+  stayAwake(projector);
+  const reel = createReel($('reel'), { onPick: (i: number) => play(i) });
+
+  // A link to one film: /crewkit-forge-20/theater/?film=founder
+  const asked = films.findIndex(
+    (f: any) => f.id === new URLSearchParams(location.search).get('film')
+  );
+  let first = Math.max(0, asked);
+  if (asked > 0) reel.center(asked);
+
+  // ---- The ambiance film ----
+  let ambiance: any = null;
+  let ambianceWanted = !calm.matches;
+  const loop = room.querySelector<HTMLElement>('[data-ambiance]');
+  const loopToggle = room.querySelector<HTMLButtonElement>('[data-ambiance-toggle]');
+  function runAmbiance() {
+    if (!ambiance) return;
+    // Behind a playing film it stays on only where there is room to see it.
+    const seen =
+      ambianceWanted &&
+      !house.active() &&
+      (room.dataset.state === 'lobby' || matchMedia('(min-width: 1100px)').matches);
+    (seen ? ambiance.play() : ambiance.pause()).catch(() => {});
+    loopToggle!.toggleAttribute('data-off', !ambianceWanted);
+    loopToggle!.ariaLabel = ambianceWanted ? text.room.pauseAmbiance : text.room.playAmbiance;
+  }
+  const saver = (navigator as any).connection?.saveData;
+  if (loop && !saver) {
+    const load = () => {
+      const frame = document.createElement('iframe');
+      frame.src = loop.dataset.ambiance!;
+      frame.allow = 'autoplay';
+      frame.tabIndex = -1;
+      loop.append(frame);
+      ambiance = new Player(frame);
+      ambiance.on('playing', () => loop.classList.add('is-running'));
+      loopToggle!.hidden = false;
+      runAmbiance();
+    };
+    if (calm.matches) loopToggle!.hidden = true;
+    else if (document.readyState === 'complete') load();
+    else addEventListener('load', load, { once: true });
+  }
+  loopToggle?.addEventListener('click', () => {
+    ambianceWanted = !ambianceWanted;
+    runAmbiance();
+  });
+
+  // ---- Full screen ----
+  const controls = wakeful(room);
+  const house = cinema(room, (on: boolean) => {
+    const full = $('full');
+    full.toggleAttribute('data-on', on);
+    full.ariaLabel = on ? t.exit : t.full;
+    if (on) controls.wake();
+    runAmbiance();
+  });
+  // A phone turned on its side while a film plays: the picture takes the whole screen.
+  const sideways = matchMedia('(orientation: landscape) and (max-height: 500px)');
+  let turned = false;
+  const turn = () => {
+    const showing = room.dataset.state === 'show';
+    if (sideways.matches && showing && !house.active()) {
+      turned = true;
+      house.fake(true);
+    } else if (!sideways.matches && turned) {
+      turned = false;
+      house.fake(false);
+    }
+  };
+  sideways.addEventListener('change', turn);
+
+  // ---- The show ----
+  function play(index: number) {
+    if (room.dataset.state === 'lobby') {
+      room.dataset.state = 'show';
+      $('stage').inert = false;
+      $('lobby').inert = true;
+      if (loopToggle) loopToggle.hidden = true;
+      runAmbiance();
+      turn();
+    }
+    projector.show(index);
+  }
+  $('start').addEventListener('click', () => {
+    play(first);
+    $('play').focus({ preventScroll: true });
+  });
+  document.querySelectorAll<HTMLElement>('[data-film]').forEach((a) =>
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      room.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth' });
+      play(films.findIndex((f: any) => f.id === a.dataset.film));
+      $('play').focus({ preventScroll: true });
+    })
+  );
+
+  // ---- The controls ----
+  let scrubbing = false;
+  const drawTime = () => {
+    const { time, length } = projector;
+    if (!scrubbing) scrub.value = String(length ? (time / length) * 1000 : 0);
+    const now = scrubbing ? (Number(scrub.value) / 1000) * length : time;
+    scrub.style.setProperty('--at', Number(scrub.value) / 10 + '%');
+    scrub.ariaValueText = t.positionText
+      .replace('{time}', clock(now))
+      .replace('{length}', clock(length));
+    $('time').textContent = `${clock(now)} / ${clock(length)}`;
+  };
+  projector.addEventListener('film', () => {
+    reel.mark(projector.index);
+    $('title').textContent = projector.film.name;
+    $('live').textContent = t.nowPlaying.replace('{title}', projector.film.name);
+    drawTime();
+  });
+  projector.addEventListener('time', drawTime);
+  projector.addEventListener('state', () => {
+    const { wanted, muted, repeat } = projector;
+    $('play').toggleAttribute('data-on', wanted);
+    $('play').ariaLabel = wanted ? t.pause : t.play;
+    $('sound').toggleAttribute('data-on', !muted);
+    $('sound').ariaLabel = muted ? t.unmute : t.mute;
+    $('repeat').ariaPressed = String(repeat);
+    $('repeat-label').textContent = repeat ? t.repeatOn : t.repeat;
+    room.toggleAttribute('data-playing', wanted);
+  });
+  const act: Record<string, () => void> = {
+    play: () => projector.toggle(),
+    previous: () => projector.previous(),
+    next: () => projector.next(),
+    repeat: () => projector.setRepeat(!projector.repeat),
+    sound: () => projector.setMuted(!projector.muted),
+    full: () => house.toggle(),
+  };
+  for (const name in act) $(name).addEventListener('click', act[name]);
+  scrub.addEventListener('input', () => {
+    scrubbing = true;
+    drawTime();
+  });
+  scrub.addEventListener('change', () => {
+    scrubbing = false;
+    projector.seek((Number(scrub.value) / 1000) * projector.length);
+  });
+
+  let lastTap = 0;
+  swipe($('hit'), screen, {
+    onSwipe: (by: number) => projector.show(projector.index + by),
+    onTap(e: PointerEvent) {
+      if (e.pointerType === 'mouse') {
+        projector.toggle();
+        // Twice in a row: full screen, with the film as it was.
+        if (e.timeStamp - lastTap < 350) house.toggle();
+        lastTap = e.timeStamp;
+      } else if (house.active() && !controls.awake()) controls.wake();
+      else projector.toggle();
+    },
+  });
+
+  const keys: Record<string, string> = {
+    ' ': 'play',
+    k: 'play',
+    ArrowLeft: 'previous',
+    ArrowRight: 'next',
+    l: 'repeat',
+    m: 'sound',
+    f: 'full',
+  };
+  let onStage = false;
+  new IntersectionObserver(([entry]) => (onStage = entry.intersectionRatio > 0.5), {
+    threshold: [0, 0.5, 1],
+  }).observe(room);
+  document.addEventListener('keydown', (e) => {
+    if (room.dataset.state !== 'show' || !onStage || e.metaKey || e.ctrlKey || e.altKey) return;
+    const name = keys[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+    const on = e.target as HTMLElement;
+    if (!name || on.closest('input, textarea, select')) return;
+    if (e.key === ' ' && on.closest('button, a')) return;
+    e.preventDefault();
+    act[name]();
+  });
+</script>

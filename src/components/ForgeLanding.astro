@@ -9,6 +9,7 @@
 // styles in src/styles/_forge.scss (shared) and _forge-brochure.scss (this page).
 // The site's numbered outline pill ("01 — The Pipeline"), rendered at build time.
 import { ScriptTitle } from './landing/shared';
+import theater from '../data/forge-theater.json';
 import Accent from './forge/Accent.astro';
 import ForgeBlueprint from './forge/ForgeBlueprint.astro';
 import ForgeCall from './forge/ForgeCall.astro';
@@ -21,10 +22,12 @@ import ForgeRail from './forge/ForgeRail.astro';
 import ForgeRooms from './forge/ForgeRooms.astro';
 import ForgeRouting from './forge/ForgeRouting.astro';
 import ForgeStage from './forge/ForgeStage.astro';
+import ForgeTheaterDoor from './forge/ForgeTheaterDoor.astro';
+import Icon from './theater/Icon.astro';
 
 // `contactLabel`: the contact section's name in the chapter rail; the section itself (index 13)
 // is BusinessContactSection, placed by the page.
-const { t, lang, contactHref, contactLabel, deepHref } = Astro.props;
+const { t, lang, contactHref, contactLabel, deepHref, theaterHref } = Astro.props;
 const order = { href: t.buildOrderUrl, target: '_blank', rel: 'noopener' };
 const chapters = [
   ['sovereignty', t.manifesto.eyebrow],
@@ -60,7 +63,13 @@ const num = (id) => String(chapters.findIndex(([c]) => c === id) + 1).padStart(2
         height="100"
         class="fg-hero-logo"
       />
-      <span class="pill">{t.hero.pill}</span>
+      <div class="lb-hero-pills">
+        <span class="pill">{t.hero.pill}</span>
+        <a class="lb-hero-films" href={theaterHref}>
+          <Icon name="play" />
+          {t.theater.link}
+        </a>
+      </div>
       <h1 class="lb-title lb-hero-title">
         <Accent text={t.hero.title} />
       </h1>
@@ -92,6 +101,8 @@ const num = (id) => String(chapters.findIndex(([c]) => c === id) + 1).padStart(2
       <p class="lb-body">{t.foreword.body}</p>
     </div>
   </section>
+
+  <ForgeTheaterDoor t={t.theater} href={theaterHref} count={theater.films.length} />
 
   <section class="lb-night lb-manifesto" id="sovereignty">
     <div class="wrap lb-stack">

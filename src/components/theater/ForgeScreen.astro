@@ -1,0 +1,153 @@
+---
+// A booth screen: nothing but the film, edge to edge, round and round. Opened from the theater's
+// booth controls or typed into a TV's browser; its settings are in the address (readScreenQuery in
+// src/lib/forgeTheater.js). It has no menu, no cookie banner and no analytics, and is not indexed.
+// It starts by itself, without sound unless a browser lets it, and starts again after a network
+// failure. Keys: F full screen, M sound, arrows change film, Space pause.
+import '../../styles/main.scss';
+import theater from '../../data/forge-theater.json';
+import Screen from './Screen.astro';
+
+const { t, lang } = Astro.props;
+const cast = theater.films.map((film) => ({
+  id: film.id,
+  name: film.title[lang],
+  kind: film.kind,
+  seconds: film.seconds,
+  vimeo: film.vimeo,
+  still: `/assets/forge/theater/${film.poster}-sm.webp`,
+}));
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#000000" />
+    <title>{t.kiosk.title}</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://player.vimeo.com" />
+  </head>
+  <body class="ft-kiosk">
+    <main class="ft-kiosk-screen lb-night" data-kiosk data-cinema>
+      <h1 class="visually-hidden">{t.kiosk.title}</h1>
+      <Screen t={t.screen} />
+      <p class="ft-kiosk-help">{t.kiosk.help}</p>
+    </main>
+    <script type="application/json" id="ft-films" set:html={JSON.stringify(cast)}></script>
+    <script
+      type="application/json"
+      id="ft-text"
+      set:html={JSON.stringify({ screen: t.screen })}
+    ></script>
+    <script>
+      import { readScreenQuery, reelOf } from '../../lib/forgeTheater.js';
+      import { cinema, dressScreen, stayAwake, swipe, wakeful } from './house.js';
+      import { Projector } from './projector.js';
+
+      const root = document.querySelector<HTMLElement>('[data-kiosk]')!;
+      const $ = (name: string) => root.querySelector<HTMLElement>(`[data-${name}]`)!;
+      const json = (id: string) => JSON.parse(document.getElementById(id)!.textContent!);
+      const films = json('ft-films');
+      let settings = readScreenQuery(location.search);
+
+      const projector: any = new Projector({
+        box: $('box'),
+        screen: $('screen'),
+        mount: $('mount'),
+        films: reelOf(films, settings.reel),
+        unattended: true,
+      });
+      dressScreen(root, projector, json('ft-text').screen);
+      stayAwake(projector);
+      const controls = wakeful(root, 3500);
+      // The page itself is the full screen, so nothing is lost if the TV's browser refuses more.
+      const house = cinema(document.documentElement);
+
+      const dress = () => {
+        root.dataset.turn = String(settings.turn);
+        projector.asked = settings.shape;
+        projector.setRepeat(settings.repeat);
+        projector.setMuted(!settings.sound);
+      };
+      dress();
+      projector.show(0);
+      controls.wake();
+
+      const act: Record<string, () => void> = {
+        toggle: () => projector.toggle(),
+        previous: () => projector.previous(),
+        next: () => projector.next(),
+        repeat: () => projector.setRepeat(!projector.repeat),
+        sound: () => projector.setMuted(!projector.muted),
+        full: () => house.toggle(),
+        close: () => window.close(),
+      };
+      const keys: Record<string, string> = {
+        ' ': 'toggle',
+        k: 'toggle',
+        MediaPlayPause: 'toggle',
+        ArrowLeft: 'previous',
+        ArrowRight: 'next',
+        l: 'repeat',
+        m: 'sound',
+        f: 'full',
+        Enter: 'full',
+      };
+      document.addEventListener('keydown', (e) => {
+        const name = keys[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+        if (!name || e.metaKey || e.ctrlKey || e.altKey) return;
+        if ((e.target as HTMLElement).closest('button, a')) return;
+        e.preventDefault();
+        act[name]();
+      });
+      let last = 0;
+      swipe($('hit'), $('screen'), {
+        onSwipe: (by: number) => projector.show(projector.index + by),
+        onTap(e: PointerEvent) {
+          controls.wake();
+          if (e.timeStamp - last < 400) house.toggle();
+          last = e.timeStamp;
+        },
+      });
+
+      // ---- The control page, when it is open on the same computer ----
+      const channel = new BroadcastChannel('forge-theater');
+      const id = crypto.randomUUID?.() ?? String(Math.random());
+      const report = () =>
+        channel.postMessage({
+          type: 'state',
+          id,
+          film: projector.film.name,
+          time: projector.time,
+          length: projector.length,
+          playing: projector.wanted,
+          muted: projector.muted,
+          repeat: projector.repeat,
+          full: house.active() || innerHeight >= screen.height,
+        });
+      let reported = 0;
+      projector.addEventListener('state', report);
+      projector.addEventListener('film', report);
+      projector.addEventListener('time', () => {
+        if (performance.now() - reported < 900) return;
+        reported = performance.now();
+        report();
+      });
+      document.addEventListener('fullscreenchange', report);
+      setInterval(report, 15000);
+      addEventListener('pagehide', () => channel.postMessage({ type: 'bye', id }));
+      channel.onmessage = ({ data }) => {
+        if (data.to !== id && data.to !== '*') return;
+        if (data.do === 'hello') report();
+        else if (data.do === 'apply') {
+          settings = data.settings;
+          dress();
+          projector.setFilms(reelOf(films, settings.reel));
+          projector.reframe();
+        } else act[data.do]?.();
+      };
+    </script>
+  </body>
+</html>

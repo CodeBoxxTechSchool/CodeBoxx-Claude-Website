@@ -23,6 +23,14 @@ export default {
     lines: ['Certaines choses s’achètent.', 'CodeBoxx Forge *se commande.*'],
     body: 'Nous construisons chaque CodeBoxx Forge pour un seul propriétaire et son immeuble. Les chapitres qui suivent décrivent sa fabrication, son contenu et le soin que nous en prenons pour vous.',
   },
+  // See the EN locale.
+  theater: {
+    link: 'Voir les films',
+    kicker: 'Cinéma',
+    title: 'À voir sur *grand écran.*',
+    body: '{n} films, de quinze secondes à six minutes : le matériel, les gens et le jour où CodeBoxx Forge entre dans la salle du conseil. En anglais.',
+    cta: 'Entrer dans la salle',
+  },
   manifesto: {
     eyebrow: 'La souveraineté, livrée',
     line: 'Cessez d’aspirer à la souveraineté : *exercez-la.*',

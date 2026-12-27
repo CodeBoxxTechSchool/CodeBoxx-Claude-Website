@@ -1,0 +1,27 @@
+---
+// The theater's control icons, 24 × 24, drawn in the current colour.
+const paths = {
+  play: 'M7 4.5v15l13-7.5z',
+  pause: 'M6.5 4.5h4v15h-4zM13.5 4.5h4v15h-4z',
+  previous: 'M5 5h2.5v14H5zM19.5 5v14l-11-7z',
+  next: 'M16.5 5H19v14h-2.5zM4.5 5v14l11-7z',
+  left: 'M15.5 4 17 5.5 10.5 12 17 18.5 15.5 20l-8-8z',
+  right: 'M8.5 4 7 5.5 13.5 12 7 18.5 8.5 20l8-8z',
+  repeat:
+    'M7 6h10a4 4 0 0 1 4 4v2h-2v-2a2 2 0 0 0-2-2H7v3L2.5 7 7 3zm10 12H7a4 4 0 0 1-4-4v-2h2v2a2 2 0 0 0 2 2h10v-3l4.5 4-4.5 4zM11.2 9.5H13v5.2h-1.5v-3.5h-1V10z',
+  sound:
+    'M3 9v6h4l5 4.5v-15L7 9zm11-.800v7.6a4.2 4.2 0 0 0 0-7.6zm0-4.1v2.1a6.2 6.2 0 0 1 0 11.6v2.1a8.2 8.2 0 0 0 0-15.8z',
+  muted:
+    'M3 9v6h4l5 4.5v-15L7 9zm18.5.900L20.1 8.5 17.9 10.7 15.7 8.5 14.3 9.9l2.2 2.1-2.2 2.1 1.4 1.4 2.2-2.2 2.2 2.2 1.4-1.4L19.3 12z',
+  full: 'M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z',
+  exit: 'M8 4h2v6H4V8h4zm6 0h2v4h4v2h-6zM4 14h6v6H8v-4H4zm10 0h6v2h-4v4h-2z',
+  window: 'M3 4h18v12h-8v2h4v2H7v-2h4v-2H3zm2 2v8h14V6z',
+  close:
+    'M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12 19 17.6 17.6 19 12 13.4 6.4 19 5 17.6 10.6 12 5 6.4z',
+};
+const { name, class: className } = Astro.props;
+---
+
+<svg class:list={['ft-icon', className]} viewBox="0 0 24 24" aria-hidden="true">
+  <path d={paths[name]} fill="currentColor" fill-rule="evenodd"></path>
+</svg>

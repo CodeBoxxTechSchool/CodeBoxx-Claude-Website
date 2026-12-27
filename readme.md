@@ -94,6 +94,42 @@ Local builds read `COHORTS_URL`; the deploy reads the relay over SSH and passes 
 the dates it has. `npm run dev` warns and shows the page without dates. A copy the relay got from
 the portal more than two days ago (`asOf`) gets a warning in the build log, not a failure.
 
+### The Forge movie theater
+
+`/crewkit-forge-20/theater` (French: `/fr/crewkit-forge-20/cinema`) plays the films listed in
+`src/data/forge-theater.json`, in that order, round and round. To add, remove or reorder films, edit
+that file, on GitHub if you like: merging to `main` publishes it. One film:
+
+```json
+{
+  "id": "hardware-30",
+  "kind": "clip",
+  "title": { "en": "The Hardware", "fr": "Le matériel" },
+  "about": { "en": "One line for the programme.", "fr": "Une ligne pour le programme." },
+  "seconds": 30,
+  "poster": "hardware-30",
+  "vimeo": {
+    "16:9": "https://vimeo.com/123456789/abcdef1234",
+    "9:16": "https://vimeo.com/…",
+    "4:5": "https://vimeo.com/…"
+  }
+}
+```
+
+- `kind`: `story` (the long films), `minute` or `clip`. Clips with the same title share one card.
+- `vimeo`: the link Vimeo's Share button gives, one per shape. One is enough; each screen gets the
+  shape that fills it best.
+- `poster`: two pictures in `public/assets/forge/theater/`, `<poster>.webp` (1280 × 720) and
+  `<poster>-sm.webp` (480 × 270).
+- `ambiance.vimeo`: the silent footage behind the title; `null` shows a still.
+
+`npm run test:lib` checks the list, and the deploy stops on a mistake. In Vimeo, each video must allow
+embedding on codeboxx.ai.
+
+The page's "On your screens" section opens `/crewkit-forge-20/theater/screen`, a bare full-screen
+player for TVs and tablets, and drives the windows opened on the same computer. Everything it does is
+in the link: `?reel=30&shape=9x16&turn=90&sound=on&repeat=one`.
+
 ## Routes
 
 | Route         | Source                                          | Notes                                                              |

@@ -1,0 +1,383 @@
+{
+  "ambiance": {
+    "name": "Booth Loop",
+    "vimeo": "https://vimeo.com/1258186017",
+    "driveFile": "cbx_booth_loop4k_final_v1 (2160p).mp4"
+  },
+  "films": [
+    {
+      "id": "introduction",
+      "kind": "story",
+      "title": {
+        "en": "Meet CodeBoxx Forge",
+        "fr": "Voici CodeBoxx Forge"
+      },
+      "about": {
+        "en": "“What is this?” The question everyone asks, answered in ninety seconds.",
+        "fr": "« Qu’est-ce que c’est ? » La question que tout le monde pose, et sa réponse en 90 secondes."
+      },
+      "seconds": 89,
+      "poster": "business-card",
+      "vimeo": {
+        "4:5": "https://vimeo.com/1258186019"
+      },
+      "uploaded": "2026-12-27"
+    },
+    {
+      "id": "founder",
+      "kind": "story",
+      "title": {
+        "en": "The Founder’s Story",
+        "fr": "L’histoire du fondateur"
+      },
+      "about": {
+        "en": "Nicolas Genest on why he built it: decades of enterprise software, and the moment to own the factory instead of renting it.",
+        "fr": "Nicolas Genest raconte pourquoi il a créé CodeBoxx Forge : des décennies de logiciels d’entreprise, et le moment de posséder l’usine plutôt que de la louer."
+      },
+      "seconds": 366,
+      "poster": "founder",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1258186018"
+      },
+      "uploaded": "2026-12-27"
+    },
+    {
+      "id": "how-it-works",
+      "kind": "story",
+      "title": {
+        "en": "How It Works",
+        "fr": "Comment ça marche"
+      },
+      "about": {
+        "en": "From an idea said out loud to software running in your building, one signed phase at a time.",
+        "fr": "D’une idée dite à voix haute à un logiciel qui tourne chez vous, une phase signée à la fois."
+      },
+      "seconds": 159,
+      "poster": "explainer-2",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1258187096",
+        "4:5": "https://vimeo.com/1258187103"
+      },
+      "uploaded": "2026-12-27"
+    },
+    {
+      "id": "what-it-is",
+      "kind": "story",
+      "title": {
+        "en": "What It Is",
+        "fr": "Ce que c’est"
+      },
+      "about": {
+        "en": "The appliance, the screens, the software and the people around it, explained from the outside in.",
+        "fr": "L’appareil, les écrans, le logiciel et les gens autour, expliqués de l’extérieur vers l’intérieur."
+      },
+      "seconds": 212,
+      "poster": "explainer-1",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1258187094",
+        "4:5": "https://vimeo.com/1258187095"
+      },
+      "uploaded": "2026-12-27"
+    },
+    {
+      "id": "human-led",
+      "kind": "minute",
+      "title": {
+        "en": "Autonomous. Self-Contained. Human-Led.",
+        "fr": "Autonome. Autosuffisant. Dirigé par des humains."
+      },
+      "about": {
+        "en": "What it does alone, and what stays in your hands.",
+        "fr": "Ce qu’il fait seul, et ce qui reste entre vos mains."
+      },
+      "seconds": 50,
+      "poster": "cutdown-c",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1258186996",
+        "9:16": "https://vimeo.com/1258186975",
+        "4:5": "https://vimeo.com/1258186948"
+      },
+      "uploaded": "2026-12-27"
+    },
+    {
+      "id": "ceo-freedom",
+      "kind": "minute",
+      "title": {
+        "en": "What Does a CEO Free Himself From?",
+        "fr": "De quoi un PDG se libère-t-il ?"
+      },
+      "about": {
+        "en": "The film asks the question, then answers it in 43 seconds.",
+        "fr": "Le film pose la question, puis y répond en 43 secondes."
+      },
+      "seconds": 43,
+      "poster": "cutdown-a",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1258186976",
+        "9:16": "https://vimeo.com/1258187028",
+        "4:5": "https://vimeo.com/1258187008"
+      },
+      "uploaded": "2026-12-27"
+    },
+    {
+      "id": "the-wall",
+      "kind": "minute",
+      "title": {
+        "en": "The Wall Is Finally Gone",
+        "fr": "Le mur est enfin tombé"
+      },
+      "about": {
+        "en": "The person with the idea on one side, the software on the other, and nothing left in between.",
+        "fr": "La personne qui a l’idée d’un côté, le logiciel de l’autre, et plus rien entre les deux."
+      },
+      "seconds": 65,
+      "poster": "cutdown-b",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1258186982",
+        "9:16": "https://vimeo.com/1258187062",
+        "4:5": "https://vimeo.com/1258187060"
+      },
+      "uploaded": "2026-12-27"
+    },
+    {
+      "id": "free-yourself-30",
+      "kind": "clip",
+      "title": {
+        "en": "Free Yourself",
+        "fr": "Libérez-vous"
+      },
+      "about": {
+        "en": "Token bills, cloud lock-in, subscription software: three things to leave behind.",
+        "fr": "Factures de jetons, dépendance au nuage, logiciels par abonnement : trois choses à laisser derrière vous."
+      },
+      "seconds": 30,
+      "poster": "free-yourself-30",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1258186689",
+        "9:16": "https://vimeo.com/1258186816",
+        "4:5": "https://vimeo.com/1258186864"
+      },
+      "uploaded": "2026-12-27"
+    },
+    {
+      "id": "free-yourself-15",
+      "kind": "clip",
+      "title": {
+        "en": "Free Yourself",
+        "fr": "Libérez-vous"
+      },
+      "about": {
+        "en": "Token bills, cloud lock-in, subscription software: three things to leave behind.",
+        "fr": "Factures de jetons, dépendance au nuage, logiciels par abonnement : trois choses à laisser derrière vous."
+      },
+      "seconds": 15,
+      "poster": "free-yourself-15",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1258186690",
+        "9:16": "https://vimeo.com/1258186815",
+        "4:5": "https://vimeo.com/1258186861"
+      },
+      "uploaded": "2026-12-27"
+    },
+    {
+      "id": "lead-think-write-run-30",
+      "kind": "clip",
+      "title": {
+        "en": "Lead. Think. Write. Run.",
+        "fr": "Lead. Think. Write. Run."
+      },
+      "about": {
+        "en": "Four words for the way it works, and who decides: humans.",
+        "fr": "Quatre mots pour dire comment elle fonctionne, et qui décide : les humains."
+      },
+      "seconds": 30,
+      "poster": "lead-think-write-run-30",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1258186688",
+        "9:16": "https://vimeo.com/1258186803",
+        "4:5": "https://vimeo.com/1258186858"
+      },
+      "uploaded": "2026-12-27"
+    },
+    {
+      "id": "lead-think-write-run-15",
+      "kind": "clip",
+      "title": {
+        "en": "Lead. Think. Write. Run.",
+        "fr": "Lead. Think. Write. Run."
+      },
+      "about": {
+        "en": "Four words for the way it works, and who decides: humans.",
+        "fr": "Quatre mots pour dire comment elle fonctionne, et qui décide : les humains."
+      },
+      "seconds": 15,
+      "poster": "lead-think-write-run-15",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1258186943",
+        "9:16": "https://vimeo.com/1258186800",
+        "4:5": "https://vimeo.com/1258186842"
+      },
+      "uploaded": "2026-12-27"
+    },
+    {
+      "id": "data-center-15",
+      "kind": "clip",
+      "title": {
+        "en": "Who Needs a Data Center?",
+        "fr": "Qui a besoin d’un centre de données ?"
+      },
+      "about": {
+        "en": "From a corridor of servers to one cube in your office.",
+        "fr": "D’un couloir de serveurs à un seul cube dans votre bureau."
+      },
+      "seconds": 15,
+      "poster": "data-center-15",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1258186910",
+        "9:16": "https://vimeo.com/1258186787",
+        "4:5": "https://vimeo.com/1258186833"
+      },
+      "uploaded": "2026-12-27"
+    },
+    {
+      "id": "data-center-30",
+      "kind": "clip",
+      "title": {
+        "en": "Who Needs a Data Center?",
+        "fr": "Qui a besoin d’un centre de données ?"
+      },
+      "about": {
+        "en": "From a corridor of servers to one cube in your office.",
+        "fr": "D’un couloir de serveurs à un seul cube dans votre bureau."
+      },
+      "seconds": 30,
+      "poster": "data-center-30",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1258186922",
+        "9:16": "https://vimeo.com/1258186789",
+        "4:5": "https://vimeo.com/1258186836"
+      },
+      "uploaded": "2026-12-27"
+    },
+    {
+      "id": "build-mode-30",
+      "kind": "clip",
+      "title": {
+        "en": "Build Mode",
+        "fr": "Le mode Build"
+      },
+      "about": {
+        "en": "If you can say it, you can build it: one app, from proposal to deployment.",
+        "fr": "Si vous pouvez le dire, vous pouvez le construire : une application, de la proposition au déploiement."
+      },
+      "seconds": 30,
+      "poster": "build-mode-30",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1258186880",
+        "9:16": "https://vimeo.com/1258186765",
+        "4:5": "https://vimeo.com/1258186825"
+      },
+      "uploaded": "2026-12-27"
+    },
+    {
+      "id": "build-mode-15",
+      "kind": "clip",
+      "title": {
+        "en": "Build Mode",
+        "fr": "Le mode Build"
+      },
+      "about": {
+        "en": "If you can say it, you can build it: one app, from proposal to deployment.",
+        "fr": "Si vous pouvez le dire, vous pouvez le construire : une application, de la proposition au déploiement."
+      },
+      "seconds": 15,
+      "poster": "build-mode-15",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1258186876",
+        "9:16": "https://vimeo.com/1258186755",
+        "4:5": "https://vimeo.com/1258186822"
+      },
+      "uploaded": "2026-12-27"
+    },
+    {
+      "id": "hardware-15",
+      "kind": "clip",
+      "title": {
+        "en": "The Hardware",
+        "fr": "Le matériel"
+      },
+      "about": {
+        "en": "Light bars, touch screens, satin-black aluminum. AI you can see, and AI you can touch.",
+        "fr": "Barres lumineuses, écrans tactiles, aluminium noir satiné. Une IA qui se voit et qui se touche."
+      },
+      "seconds": 15,
+      "poster": "hardware-15",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1258186873",
+        "9:16": "https://vimeo.com/1258186687",
+        "4:5": "https://vimeo.com/1258186817"
+      },
+      "uploaded": "2026-12-27"
+    },
+    {
+      "id": "hardware-30",
+      "kind": "clip",
+      "title": {
+        "en": "The Hardware",
+        "fr": "Le matériel"
+      },
+      "about": {
+        "en": "Light bars, touch screens, satin-black aluminum. AI you can see, and AI you can touch.",
+        "fr": "Barres lumineuses, écrans tactiles, aluminium noir satiné. Une IA qui se voit et qui se touche."
+      },
+      "seconds": 30,
+      "poster": "hardware-30",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1258186875",
+        "9:16": "https://vimeo.com/1258186725",
+        "4:5": "https://vimeo.com/1258186820"
+      },
+      "uploaded": "2026-12-27"
+    },
+    {
+      "id": "boardroom-15",
+      "kind": "clip",
+      "title": {
+        "en": "The Boardroom",
+        "fr": "La salle du conseil"
+      },
+      "about": {
+        "en": "The unveiling, in the room where the decisions are made.",
+        "fr": "Le dévoilement, dans la pièce où se prennent les décisions."
+      },
+      "seconds": 15,
+      "poster": "boardroom-15",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1258186909",
+        "9:16": "https://vimeo.com/1258186770",
+        "4:5": "https://vimeo.com/1258186829"
+      },
+      "uploaded": "2026-12-27"
+    },
+    {
+      "id": "boardroom-30",
+      "kind": "clip",
+      "title": {
+        "en": "The Boardroom",
+        "fr": "La salle du conseil"
+      },
+      "about": {
+        "en": "The unveiling, in the room where the decisions are made.",
+        "fr": "Le dévoilement, dans la pièce où se prennent les décisions."
+      },
+      "seconds": 30,
+      "poster": "boardroom-30",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1258186911",
+        "9:16": "https://vimeo.com/1258186786",
+        "4:5": "https://vimeo.com/1258186831"
+      },
+      "uploaded": "2026-12-27"
+    }
+  ]
+}

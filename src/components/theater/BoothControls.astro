@@ -1,0 +1,260 @@
+---
+// The booth's control desk, under the theater: choose the films, the shape and the sound, then open
+// them in a window for a TV or copy the link for another device. The settings live in the link
+// (screenQuery in src/lib/forgeTheater.js), so a screen needs nothing but its address. Screen
+// windows opened on this computer report to this page over a BroadcastChannel and obey it; the
+// other end is ForgeScreen.astro.
+import { SHAPES, TURNS, clock, reelOf } from '../../lib/forgeTheater';
+import Accent from '../forge/Accent.astro';
+import Icon from './Icon.astro';
+
+const { t, films, screenHref } = Astro.props;
+const b = t.booth;
+const reels = ['all', 'story', 'minute', '30', '15', 'pick'];
+const count = (reel) => (reel === 'pick' ? null : reelOf(films, reel).length);
+---
+
+<section class="ft-booth lb-night" id="screens">
+  <div class="wrap lb-stack">
+    <div class="lb-head lb-head-split">
+      <div>
+        <p class="lb-kicker">{b.kicker}</p>
+        <h2 class="lb-title">
+          <Accent text={b.title} />
+        </h2>
+      </div>
+      <p class="lb-body">{b.body}</p>
+    </div>
+
+    <form class="ft-desk" data-desk data-screen-href={screenHref}>
+      <fieldset class="ft-set ft-set-wide">
+        <legend>{b.reel}</legend>
+        <div class="ft-choices">
+          {reels.map((reel) => (
+            <label class="ft-choice">
+              <input type="radio" name="reel" value={reel} checked={reel === 'all'} />
+              <span>
+                {b.reels[reel]}
+                {count(reel) && <small>{count(reel)}</small>}
+              </span>
+            </label>
+          ))}
+        </div>
+        <div class="ft-picks" data-picks role="group" aria-label={b.pick} hidden>
+          {films.map((film) => (
+            <label class="ft-pick">
+              <input type="checkbox" name="film" value={film.id} />
+              <span>
+                {film.name} <small>{clock(film.seconds)}</small>
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset class="ft-set">
+        <legend>{b.shape}</legend>
+        <div class="ft-choices">
+          {SHAPES.map((shape) => (
+            <label class="ft-choice">
+              <input type="radio" name="shape" value={shape} checked={shape === 'auto'} />
+              <span>{b.shapes[shape]}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset class="ft-set">
+        <legend>{b.turn}</legend>
+        <div class="ft-choices" aria-describedby="ft-turn-note">
+          {TURNS.map((turn) => (
+            <label class="ft-choice">
+              <input type="radio" name="turn" value={turn} checked={turn === 0} />
+              <span>{b.turns[turn]}</span>
+            </label>
+          ))}
+        </div>
+        <p class="lb-small" id="ft-turn-note">
+          {b.turnNote}
+        </p>
+      </fieldset>
+      <div class="ft-set ft-switches">
+        <label class="ft-switch">
+          <input type="checkbox" name="sound" role="switch" />
+          <span>{b.sound}</span>
+        </label>
+        <label class="ft-switch">
+          <input type="checkbox" name="repeat" role="switch" />
+          <span>{b.repeat}</span>
+        </label>
+      </div>
+      <div class="ft-launch ft-set-wide">
+        <div class="fg-actions">
+          <button type="submit" class="btn btn-primary btn-lg">
+            <Icon name="window" />
+            {b.open}
+          </button>
+          <button type="button" class="btn btn-outline-light btn-lg" data-copy>
+            {b.copy}
+          </button>
+        </div>
+        <label class="ft-link">
+          <span>{b.link}</span>
+          <input type="text" readonly data-link value={'https://codeboxx.ai' + screenHref} />
+        </label>
+        <p class="lb-small" data-open-note aria-live="polite">
+          {b.openNote}
+        </p>
+      </div>
+    </form>
+
+    <div class="ft-remote" data-remote hidden>
+      <h3 class="lb-kicker">{b.remote}</h3>
+      <p class="lb-small">{b.remoteNote}</p>
+      <ul data-screens></ul>
+      <template data-screen-row>
+        <li class="ft-remote-row">
+          <div class="ft-remote-info">
+            <strong data-name></strong>
+            <span data-now></span>
+            <small data-hint hidden>
+              {b.notFull}
+            </small>
+          </div>
+          <div class="ft-remote-keys">
+            <button
+              type="button"
+              class="ft-button"
+              data-do="previous"
+              aria-label={t.controls.previous}
+            >
+              <Icon name="previous" />
+            </button>
+            <button type="button" class="ft-button" data-do="toggle" aria-label={t.controls.pause}>
+              <Icon name="pause" class="ft-on" />
+              <Icon name="play" class="ft-off" />
+            </button>
+            <button type="button" class="ft-button" data-do="next" aria-label={t.controls.next}>
+              <Icon name="next" />
+            </button>
+            <button
+              type="button"
+              class="ft-button"
+              data-do="repeat"
+              aria-label={t.controls.repeat}
+              aria-pressed="false"
+            >
+              <Icon name="repeat" />
+            </button>
+            <button type="button" class="ft-button" data-do="sound" aria-label={t.controls.unmute}>
+              <Icon name="sound" class="ft-on" />
+              <Icon name="muted" class="ft-off" />
+            </button>
+            <button type="button" class="ft-button ft-remote-apply" data-do="apply">
+              {b.apply}
+            </button>
+            <button type="button" class="ft-button" data-do="close" aria-label={b.closeScreen}>
+              <Icon name="close" />
+            </button>
+          </div>
+        </li>
+      </template>
+    </div>
+  </div>
+  <script
+    type="application/json"
+    id="ft-booth-text"
+    set:html={JSON.stringify({ ...b, controls: t.controls })}
+  ></script>
+</section>
+
+<script>
+  import { clock, screenQuery } from '../../lib/forgeTheater.js';
+
+  const desk = document.querySelector<HTMLFormElement>('[data-desk]')!;
+  const t = JSON.parse(document.getElementById('ft-booth-text')!.textContent!);
+  const picks = desk.querySelector<HTMLElement>('[data-picks]')!;
+  const field = desk.querySelector<HTMLInputElement>('[data-link]')!;
+  const note = desk.querySelector<HTMLElement>('[data-open-note]')!;
+  const copy = desk.querySelector<HTMLButtonElement>('[data-copy]')!;
+
+  function settings() {
+    const data = new FormData(desk);
+    const reel = data.get('reel') as string;
+    return {
+      reel: reel === 'pick' ? data.getAll('film').join(',') || 'all' : reel,
+      shape: data.get('shape') as string,
+      turn: Number(data.get('turn')),
+      sound: data.has('sound'),
+      repeat: data.has('repeat'),
+    };
+  }
+  const address = () => location.origin + desk.dataset.screenHref + screenQuery(settings());
+  const update = () => {
+    picks.hidden = new FormData(desk).get('reel') !== 'pick';
+    field.value = address();
+    copy.textContent = t.copy;
+  };
+  desk.addEventListener('change', update);
+  update();
+
+  desk.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const opened = window.open(address(), '_blank', 'popup,width=1280,height=720');
+    note.textContent = opened ? t.openNote : t.blocked;
+  });
+  field.addEventListener('focus', () => field.select());
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(address());
+      copy.textContent = t.copied;
+    } catch {
+      field.focus();
+    }
+  });
+
+  // ---- The screens open on this computer ----
+  const remote = document.querySelector<HTMLElement>('[data-remote]')!;
+  const list = remote.querySelector<HTMLElement>('[data-screens]')!;
+  const model = remote.querySelector<HTMLTemplateElement>('[data-screen-row]')!;
+  const channel = new BroadcastChannel('forge-theater');
+  const screens = new Map<string, { row: HTMLElement; seen: number }>();
+  let opened = 0;
+
+  const forget = (id: string) => {
+    screens.get(id)?.row.remove();
+    screens.delete(id);
+    remote.hidden = screens.size === 0;
+  };
+  channel.onmessage = ({ data }) => {
+    if (data.type === 'bye') forget(data.id);
+    if (data.type !== 'state') return;
+    let screen = screens.get(data.id);
+    if (!screen) {
+      const row = (model.content.cloneNode(true) as DocumentFragment)
+        .firstElementChild as HTMLElement;
+      row.querySelector('[data-name]')!.textContent = t.screenName.replace('{n}', ++opened);
+      row.addEventListener('click', (e) => {
+        const todo = (e.target as HTMLElement).closest<HTMLElement>('[data-do]')?.dataset.do;
+        if (todo) channel.postMessage({ to: data.id, do: todo, settings: settings() });
+      });
+      screen = { row, seen: 0 };
+      screens.set(data.id, screen);
+      list.append(row);
+      remote.hidden = false;
+    }
+    screen.seen = Date.now();
+    const $ = (name: string) => screen.row.querySelector<HTMLElement>(`[data-${name}]`)!;
+    const key = (name: string) => screen.row.querySelector<HTMLElement>(`[data-do="${name}"]`)!;
+    $('now').textContent = `${data.film} · ${clock(data.time)} / ${clock(data.length)}`;
+    $('hint').hidden = data.full;
+    key('toggle').toggleAttribute('data-on', data.playing);
+    key('toggle').ariaLabel = data.playing ? t.controls.pause : t.controls.play;
+    key('sound').toggleAttribute('data-on', !data.muted);
+    key('sound').ariaLabel = data.muted ? t.controls.unmute : t.controls.mute;
+    key('repeat').ariaPressed = String(data.repeat);
+  };
+  // Screens already open answer; one that stops reporting was closed or lost.
+  channel.postMessage({ to: '*', do: 'hello' });
+  setInterval(() => {
+    for (const [id, { seen }] of screens) if (Date.now() - seen > 70000) forget(id);
+  }, 5000);
+</script>

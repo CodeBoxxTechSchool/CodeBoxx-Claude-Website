@@ -50,6 +50,7 @@ export async function fetchPostIndex({
 const POST_PATH = /^\/(?:fr\/blogue|blog)\/([^/]+)\/$/;
 const FR_POST_PATH = /^\/fr\/blogue\/([^/]+)\/$/;
 const LISTING_PATH = /^\/(?:fr\/blogue|blog)\/$/;
+const SCREEN_PATH = /\/crewkit-forge-20\/(?:theater\/screen|cinema\/ecran)\/$/;
 const NEWSLETTER_PATH = /^\/(?:ai-newsletter|fr\/infolettre-ia)\/$/;
 
 // A post without a French translation has no twin: no hreflang pair (`translated` null: unknown,
@@ -82,11 +83,12 @@ export function makeSerialize(postDates, translated = null) {
 }
 
 // Never list error or utility pages, nor a post's French page until the post is translated (that
-// page names the English post as canonical), nor the newsletter's page before it is live (noindex).
+// page names the English post as canonical), nor the newsletter's page before it is live (noindex),
+// nor the Forge theater's booth screens (noindex).
 export function makeFilter(translated = null, newsletterLive = NEWSLETTER_LIVE) {
   return (page) => {
     const path = new URL(page).pathname;
-    if (/\/404\/?$/.test(path)) return false;
+    if (/\/404\/?$/.test(path) || SCREEN_PATH.test(path)) return false;
     if (!newsletterLive && NEWSLETTER_PATH.test(path)) return false;
     const frPost = path.match(FR_POST_PATH);
     return !(frPost && untranslated(translated, frPost[1]));
