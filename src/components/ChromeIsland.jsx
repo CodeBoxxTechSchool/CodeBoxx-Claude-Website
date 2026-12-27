@@ -36,6 +36,7 @@ const NAV_STRUCTURE = [
     href: '/solutions/',
     items: [
       ['solutionsServices', '/solutions/#services'],
+      ['forge', '/crewkit-forge-20'],
       ['corporateTraining', '/corporate-training'],
       ['solutionsWorks', '#works'],
     ],
@@ -294,6 +295,7 @@ function buildFooterColumns(lang, pathname, strings) {
       title: strings.footer.columns.solutions.title,
       items: [
         { label: nav.solutionsServices, href: href('/solutions/#services') },
+        { label: nav.forge, href: href('/crewkit-forge-20') },
         { label: nav.corporateTraining, href: href('/corporate-training') },
         { label: nav.solutionsWorks, href: href('#works') },
         { label: nav.caseStudies, href: href('/case-studies') },
