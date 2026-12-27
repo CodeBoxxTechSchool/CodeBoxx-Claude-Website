@@ -1,7 +1,7 @@
 {
   "ambiance": {
     "name": "Booth Loop",
-    "vimeo": "https://vimeo.com/1255877758/7fc465baf1",
+    "vimeo": "https://vimeo.com/1258186017",
     "driveFile": "cbx_booth_loop4k_final_v1 (2160p).mp4"
   },
   "films": [
@@ -19,9 +19,9 @@
       "seconds": 89,
       "poster": "business-card",
       "vimeo": {
-        "4:5": "https://vimeo.com/1253859913/8f591b4973"
+        "4:5": "https://vimeo.com/1258186019"
       },
-      "uploaded": "2026-12-09"
+      "uploaded": "2026-12-27"
     },
     {
       "id": "founder",
@@ -37,9 +37,9 @@
       "seconds": 366,
       "poster": "founder",
       "vimeo": {
-        "16:9": "https://vimeo.com/1251653479/e17b877857"
+        "16:9": "https://vimeo.com/1258186018"
       },
-      "uploaded": "2026-12-01"
+      "uploaded": "2026-12-27"
     },
     {
       "id": "how-it-works",
@@ -55,10 +55,10 @@
       "seconds": 159,
       "poster": "explainer-2",
       "vimeo": {
-        "16:9": "https://vimeo.com/1255718955/a26e06d459",
-        "4:5": "https://vimeo.com/1256788810/9f3464cc91"
+        "16:9": "https://vimeo.com/1258187096",
+        "4:5": "https://vimeo.com/1258187103"
       },
-      "uploaded": "2026-12-16"
+      "uploaded": "2026-12-27"
     },
     {
       "id": "what-it-is",
@@ -74,9 +74,10 @@
       "seconds": 212,
       "poster": "explainer-1",
       "vimeo": {
-        "16:9": "https://vimeo.com/1251653089/9e50d51ce1"
+        "16:9": "https://vimeo.com/1258187094",
+        "4:5": "https://vimeo.com/1258187095"
       },
-      "uploaded": "2026-12-01"
+      "uploaded": "2026-12-27"
     },
     {
       "id": "human-led",
@@ -92,11 +93,11 @@
       "seconds": 50,
       "poster": "cutdown-c",
       "vimeo": {
-        "16:9": "https://vimeo.com/1255718956/c872d757fe",
-        "9:16": "https://vimeo.com/1257149925/fcda079704",
-        "4:5": "https://vimeo.com/1257149861/b1481d113e"
+        "16:9": "https://vimeo.com/1258186996",
+        "9:16": "https://vimeo.com/1258186975",
+        "4:5": "https://vimeo.com/1258186948"
       },
-      "uploaded": "2026-12-16"
+      "uploaded": "2026-12-27"
     },
     {
       "id": "ceo-freedom",
@@ -112,11 +113,11 @@
       "seconds": 43,
       "poster": "cutdown-a",
       "vimeo": {
-        "16:9": "https://vimeo.com/1255718954/742112e374",
-        "9:16": "https://vimeo.com/1257149924/46949772b2",
-        "4:5": "https://vimeo.com/1257149860/837ee7648b"
+        "16:9": "https://vimeo.com/1258186976",
+        "9:16": "https://vimeo.com/1258187028",
+        "4:5": "https://vimeo.com/1258187008"
       },
-      "uploaded": "2026-12-16"
+      "uploaded": "2026-12-27"
     },
     {
       "id": "the-wall",
@@ -132,11 +133,11 @@
       "seconds": 65,
       "poster": "cutdown-b",
       "vimeo": {
-        "16:9": "https://vimeo.com/1255718953/c5cfd7d906",
-        "9:16": "https://vimeo.com/1257149923/a29eca95fd",
-        "4:5": "https://vimeo.com/1257149862/228da4d8a2"
+        "16:9": "https://vimeo.com/1258186982",
+        "9:16": "https://vimeo.com/1258187062",
+        "4:5": "https://vimeo.com/1258187060"
       },
-      "uploaded": "2026-12-16"
+      "uploaded": "2026-12-27"
     },
     {
       "id": "free-yourself-30",
@@ -152,11 +153,11 @@
       "seconds": 30,
       "poster": "free-yourself-30",
       "vimeo": {
-        "16:9": "https://vimeo.com/1256306804/e0ea208546",
-        "9:16": "https://vimeo.com/1257220347/0a709ef2e5",
-        "4:5": "https://vimeo.com/1256977873/0a662cd78f"
+        "16:9": "https://vimeo.com/1258186689",
+        "9:16": "https://vimeo.com/1258186816",
+        "4:5": "https://vimeo.com/1258186864"
       },
-      "uploaded": "2026-12-17"
+      "uploaded": "2026-12-27"
     },
     {
       "id": "free-yourself-15",
@@ -172,11 +173,11 @@
       "seconds": 15,
       "poster": "free-yourself-15",
       "vimeo": {
-        "16:9": "https://vimeo.com/1256306798/30b92dc1ac",
-        "9:16": "https://vimeo.com/1257220352/46e22b6478",
-        "4:5": "https://vimeo.com/1256977871/19c3396e0c"
+        "16:9": "https://vimeo.com/1258186690",
+        "9:16": "https://vimeo.com/1258186815",
+        "4:5": "https://vimeo.com/1258186861"
       },
-      "uploaded": "2026-12-17"
+      "uploaded": "2026-12-27"
     },
     {
       "id": "lead-think-write-run-30",
@@ -192,11 +193,11 @@
       "seconds": 30,
       "poster": "lead-think-write-run-30",
       "vimeo": {
-        "16:9": "https://vimeo.com/1256306797/8b04e2e7da",
-        "9:16": "https://vimeo.com/1257220351/c27952569d",
-        "4:5": "https://vimeo.com/1256977869/542a863961"
+        "16:9": "https://vimeo.com/1258186688",
+        "9:16": "https://vimeo.com/1258186803",
+        "4:5": "https://vimeo.com/1258186858"
       },
-      "uploaded": "2026-12-17"
+      "uploaded": "2026-12-27"
     },
     {
       "id": "lead-think-write-run-15",
@@ -212,11 +213,11 @@
       "seconds": 15,
       "poster": "lead-think-write-run-15",
       "vimeo": {
-        "16:9": "https://vimeo.com/1256306799/2feca566d7",
-        "9:16": "https://vimeo.com/1257220353/e69c5f2a8e",
-        "4:5": "https://vimeo.com/1256977853/c816cd110c"
+        "16:9": "https://vimeo.com/1258186943",
+        "9:16": "https://vimeo.com/1258186800",
+        "4:5": "https://vimeo.com/1258186842"
       },
-      "uploaded": "2026-12-17"
+      "uploaded": "2026-12-27"
     },
     {
       "id": "data-center-15",
@@ -232,11 +233,11 @@
       "seconds": 15,
       "poster": "data-center-15",
       "vimeo": {
-        "16:9": "https://vimeo.com/1256309304/e05f7a03af",
-        "9:16": "https://vimeo.com/1257220380/c78a23ed27",
-        "4:5": "https://vimeo.com/1256977823/ec406ba7c9"
+        "16:9": "https://vimeo.com/1258186910",
+        "9:16": "https://vimeo.com/1258186787",
+        "4:5": "https://vimeo.com/1258186833"
       },
-      "uploaded": "2026-12-17"
+      "uploaded": "2026-12-27"
     },
     {
       "id": "data-center-30",
@@ -252,11 +253,11 @@
       "seconds": 30,
       "poster": "data-center-30",
       "vimeo": {
-        "16:9": "https://vimeo.com/1256309305/af04621dc6",
-        "9:16": "https://vimeo.com/1257220379/0552d990c0",
-        "4:5": "https://vimeo.com/1256977840/54d775848b"
+        "16:9": "https://vimeo.com/1258186922",
+        "9:16": "https://vimeo.com/1258186789",
+        "4:5": "https://vimeo.com/1258186836"
       },
-      "uploaded": "2026-12-17"
+      "uploaded": "2026-12-27"
     },
     {
       "id": "build-mode-30",
@@ -272,11 +273,11 @@
       "seconds": 30,
       "poster": "build-mode-30",
       "vimeo": {
-        "16:9": "https://vimeo.com/1256307199/891c032e07",
-        "9:16": "https://vimeo.com/1257220391/85d7d0096b",
-        "4:5": "https://vimeo.com/1256977691/b6ac99a393"
+        "16:9": "https://vimeo.com/1258186880",
+        "9:16": "https://vimeo.com/1258186765",
+        "4:5": "https://vimeo.com/1258186825"
       },
-      "uploaded": "2026-12-17"
+      "uploaded": "2026-12-27"
     },
     {
       "id": "build-mode-15",
@@ -292,11 +293,11 @@
       "seconds": 15,
       "poster": "build-mode-15",
       "vimeo": {
-        "16:9": "https://vimeo.com/1256307209/f06af8583f",
-        "9:16": "https://vimeo.com/1257220405/954797af9f",
-        "4:5": "https://vimeo.com/1256977686/bc757c451d"
+        "16:9": "https://vimeo.com/1258186876",
+        "9:16": "https://vimeo.com/1258186755",
+        "4:5": "https://vimeo.com/1258186822"
       },
-      "uploaded": "2026-12-17"
+      "uploaded": "2026-12-27"
     },
     {
       "id": "hardware-15",
@@ -312,11 +313,11 @@
       "seconds": 15,
       "poster": "hardware-15",
       "vimeo": {
-        "16:9": "https://vimeo.com/1256307208/9b040538a0",
-        "9:16": "https://vimeo.com/1257220413/461e693104",
-        "4:5": "https://vimeo.com/1256977685/e5db5cc597"
+        "16:9": "https://vimeo.com/1258186873",
+        "9:16": "https://vimeo.com/1258186687",
+        "4:5": "https://vimeo.com/1258186817"
       },
-      "uploaded": "2026-12-17"
+      "uploaded": "2026-12-27"
     },
     {
       "id": "hardware-30",
@@ -332,11 +333,11 @@
       "seconds": 30,
       "poster": "hardware-30",
       "vimeo": {
-        "16:9": "https://vimeo.com/1256306982/b7bfdf9938",
-        "9:16": "https://vimeo.com/1257220399/714b1a3de6",
-        "4:5": "https://vimeo.com/1256977692/c93172b589"
+        "16:9": "https://vimeo.com/1258186875",
+        "9:16": "https://vimeo.com/1258186725",
+        "4:5": "https://vimeo.com/1258186820"
       },
-      "uploaded": "2026-12-17"
+      "uploaded": "2026-12-27"
     },
     {
       "id": "boardroom-15",
@@ -352,11 +353,11 @@
       "seconds": 15,
       "poster": "boardroom-15",
       "vimeo": {
-        "16:9": "https://vimeo.com/1256307111/5d1772fedd",
-        "9:16": "https://vimeo.com/1257220385/fde8cd1dac",
-        "4:5": "https://vimeo.com/1256977707/2d2ab48066"
+        "16:9": "https://vimeo.com/1258186909",
+        "9:16": "https://vimeo.com/1258186770",
+        "4:5": "https://vimeo.com/1258186829"
       },
-      "uploaded": "2026-12-17"
+      "uploaded": "2026-12-27"
     },
     {
       "id": "boardroom-30",
@@ -372,11 +373,11 @@
       "seconds": 30,
       "poster": "boardroom-30",
       "vimeo": {
-        "16:9": "https://vimeo.com/1256307194/24707f681b",
-        "9:16": "https://vimeo.com/1257220383/d37c1e6a35",
-        "4:5": "https://vimeo.com/1256977711/20ac682969"
+        "16:9": "https://vimeo.com/1258186911",
+        "9:16": "https://vimeo.com/1258186786",
+        "4:5": "https://vimeo.com/1258186831"
       },
-      "uploaded": "2026-12-17"
+      "uploaded": "2026-12-27"
     }
   ]
 }
