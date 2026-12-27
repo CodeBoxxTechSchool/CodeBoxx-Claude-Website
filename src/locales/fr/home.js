@@ -302,6 +302,7 @@ export default {
     ],
     buildYourOwn: 'Construisez le vôtre',
     watchFilms: 'Voir les films',
+    brochure: 'Télécharger la brochure (PDF, en anglais)',
     learnMore: 'En savoir plus',
     // See learnMoreAbout in the EN locale.
     learnMoreAbout: ' sur CodeBoxx Forge',
