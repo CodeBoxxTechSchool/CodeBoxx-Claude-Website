@@ -1,0 +1,332 @@
+{
+  "ambiance": {
+    "name": "Booth Loop",
+    "vimeo": null,
+    "driveFile": "cbx_booth_loop4k_final_v1 (2160p).mp4"
+  },
+  "films": [
+    {
+      "id": "founder",
+      "kind": "story",
+      "title": {
+        "en": "The Founder’s Story",
+        "fr": "L’histoire du fondateur"
+      },
+      "about": {
+        "en": "Nicolas Genest on why he built it: decades of enterprise software, and the moment to own the factory instead of renting it.",
+        "fr": "Nicolas Genest raconte pourquoi il l’a construite : des décennies de logiciels d’entreprise, et le moment de posséder l’usine plutôt que de la louer."
+      },
+      "seconds": 366,
+      "poster": "founder",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1253859913/8f591b4973"
+      }
+    },
+    {
+      "id": "what-it-is",
+      "kind": "story",
+      "title": {
+        "en": "What It Is",
+        "fr": "Ce que c’est"
+      },
+      "about": {
+        "en": "The appliance, the screens, the software and the people around it, explained from the outside in.",
+        "fr": "L’appareil, les écrans, le logiciel et les gens autour, expliqués de l’extérieur vers l’intérieur."
+      },
+      "seconds": 212,
+      "poster": "explainer-1",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1251653479/e17b877857"
+      }
+    },
+    {
+      "id": "cutdown-a",
+      "kind": "minute",
+      "title": {
+        "en": "Own It. Be Free.",
+        "fr": "Possédez-la. Soyez libre."
+      },
+      "about": {
+        "en": "Ownership and freedom, in under a minute.",
+        "fr": "La propriété et la liberté, en moins d’une minute."
+      },
+      "seconds": 60,
+      "poster": "cutdown-a",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1255718955/a26e06d459"
+      }
+    },
+    {
+      "id": "how-it-works",
+      "kind": "story",
+      "title": {
+        "en": "How It Works",
+        "fr": "Comment ça marche"
+      },
+      "about": {
+        "en": "From an idea said out loud to software running in your building, one signed phase at a time.",
+        "fr": "D’une idée dite à voix haute à un logiciel qui tourne chez vous, une phase signée à la fois."
+      },
+      "seconds": 158,
+      "poster": "explainer-2",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1251653089/9e50d51ce1"
+      }
+    },
+    {
+      "id": "cutdown-b",
+      "kind": "minute",
+      "title": {
+        "en": "For the CEO",
+        "fr": "Pour la direction"
+      },
+      "about": {
+        "en": "What changes for the person who signs off on the software budget.",
+        "fr": "Ce qui change pour la personne qui approuve le budget logiciel."
+      },
+      "seconds": 60,
+      "poster": "cutdown-b",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1255718956/c872d757fe"
+      }
+    },
+    {
+      "id": "cutdown-c",
+      "kind": "minute",
+      "title": {
+        "en": "All in One Cube",
+        "fr": "Tout dans un cube"
+      },
+      "about": {
+        "en": "Compute, models, network and power in one cubic meter.",
+        "fr": "Calcul, modèles, réseau et alimentation dans un mètre cube."
+      },
+      "seconds": 60,
+      "poster": "cutdown-c",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1255718954/742112e374"
+      }
+    },
+    {
+      "id": "introduction",
+      "kind": "story",
+      "title": {
+        "en": "Meet CodeBoxx Forge",
+        "fr": "Voici CodeBoxx Forge"
+      },
+      "about": {
+        "en": "“What is this?” The question everyone asks, answered in ninety seconds.",
+        "fr": "« Qu’est-ce que c’est ? » La question que tout le monde pose, et sa réponse en 90 secondes."
+      },
+      "seconds": 89,
+      "poster": "business-card",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1255718953/c5cfd7d906"
+      }
+    },
+    {
+      "id": "hardware-30",
+      "kind": "clip",
+      "title": {
+        "en": "The Hardware",
+        "fr": "Le matériel"
+      },
+      "about": {
+        "en": "Light bars, touch screens, satin-black aluminum. AI you can see, and AI you can touch.",
+        "fr": "Barres lumineuses, écrans tactiles, aluminium noir satiné. Une IA qui se voit et qui se touche."
+      },
+      "seconds": 30,
+      "poster": "hardware-30",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1256306804/e0ea208546"
+      }
+    },
+    {
+      "id": "hardware-15",
+      "kind": "clip",
+      "title": {
+        "en": "The Hardware",
+        "fr": "Le matériel"
+      },
+      "about": {
+        "en": "Light bars, touch screens, satin-black aluminum. AI you can see, and AI you can touch.",
+        "fr": "Barres lumineuses, écrans tactiles, aluminium noir satiné. Une IA qui se voit et qui se touche."
+      },
+      "seconds": 15,
+      "poster": "hardware-15",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1256306798/30b92dc1ac"
+      }
+    },
+    {
+      "id": "build-mode-30",
+      "kind": "clip",
+      "title": {
+        "en": "Build Mode",
+        "fr": "Le mode Build"
+      },
+      "about": {
+        "en": "If you can say it, you can build it: one app, from proposal to deployment.",
+        "fr": "Si vous pouvez le dire, vous pouvez le construire : une application, de la proposition au déploiement."
+      },
+      "seconds": 30,
+      "poster": "build-mode-30",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1256306797/8b04e2e7da"
+      }
+    },
+    {
+      "id": "build-mode-15",
+      "kind": "clip",
+      "title": {
+        "en": "Build Mode",
+        "fr": "Le mode Build"
+      },
+      "about": {
+        "en": "If you can say it, you can build it: one app, from proposal to deployment.",
+        "fr": "Si vous pouvez le dire, vous pouvez le construire : une application, de la proposition au déploiement."
+      },
+      "seconds": 15,
+      "poster": "build-mode-15",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1256306799/2feca566d7"
+      }
+    },
+    {
+      "id": "boardroom-30",
+      "kind": "clip",
+      "title": {
+        "en": "The Boardroom",
+        "fr": "La salle du conseil"
+      },
+      "about": {
+        "en": "The unveiling, in the room where the decisions are made.",
+        "fr": "Le dévoilement, dans la pièce où se prennent les décisions."
+      },
+      "seconds": 30,
+      "poster": "boardroom-30",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1256309304/e05f7a03af"
+      }
+    },
+    {
+      "id": "boardroom-15",
+      "kind": "clip",
+      "title": {
+        "en": "The Boardroom",
+        "fr": "La salle du conseil"
+      },
+      "about": {
+        "en": "The unveiling, in the room where the decisions are made.",
+        "fr": "Le dévoilement, dans la pièce où se prennent les décisions."
+      },
+      "seconds": 15,
+      "poster": "boardroom-15",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1256309305/af04621dc6"
+      }
+    },
+    {
+      "id": "data-center-30",
+      "kind": "clip",
+      "title": {
+        "en": "Who Needs a Data Center?",
+        "fr": "Qui a besoin d’un centre de données ?"
+      },
+      "about": {
+        "en": "From a corridor of servers to one cube in your office.",
+        "fr": "D’un couloir de serveurs à un seul cube dans votre bureau."
+      },
+      "seconds": 30,
+      "poster": "data-center-30",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1256307199/891c032e07"
+      }
+    },
+    {
+      "id": "data-center-15",
+      "kind": "clip",
+      "title": {
+        "en": "Who Needs a Data Center?",
+        "fr": "Qui a besoin d’un centre de données ?"
+      },
+      "about": {
+        "en": "From a corridor of servers to one cube in your office.",
+        "fr": "D’un couloir de serveurs à un seul cube dans votre bureau."
+      },
+      "seconds": 15,
+      "poster": "data-center-15",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1256307209/f06af8583f"
+      }
+    },
+    {
+      "id": "lead-think-write-run-30",
+      "kind": "clip",
+      "title": {
+        "en": "Lead. Think. Write. Run.",
+        "fr": "Lead. Think. Write. Run."
+      },
+      "about": {
+        "en": "Four words for the way it works, and who decides: humans.",
+        "fr": "Quatre mots pour dire comment elle fonctionne, et qui décide : les humains."
+      },
+      "seconds": 30,
+      "poster": "lead-think-write-run-30",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1256307208/9b040538a0"
+      }
+    },
+    {
+      "id": "lead-think-write-run-15",
+      "kind": "clip",
+      "title": {
+        "en": "Lead. Think. Write. Run.",
+        "fr": "Lead. Think. Write. Run."
+      },
+      "about": {
+        "en": "Four words for the way it works, and who decides: humans.",
+        "fr": "Quatre mots pour dire comment elle fonctionne, et qui décide : les humains."
+      },
+      "seconds": 15,
+      "poster": "lead-think-write-run-15",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1256306982/b7bfdf9938"
+      }
+    },
+    {
+      "id": "free-yourself-30",
+      "kind": "clip",
+      "title": {
+        "en": "Free Yourself",
+        "fr": "Libérez-vous"
+      },
+      "about": {
+        "en": "Token bills, cloud lock-in, subscription software: three things to leave behind.",
+        "fr": "Factures de jetons, dépendance au nuage, logiciels par abonnement : trois choses à laisser derrière vous."
+      },
+      "seconds": 30,
+      "poster": "free-yourself-30",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1256307111/5d1772fedd"
+      }
+    },
+    {
+      "id": "free-yourself-15",
+      "kind": "clip",
+      "title": {
+        "en": "Free Yourself",
+        "fr": "Libérez-vous"
+      },
+      "about": {
+        "en": "Token bills, cloud lock-in, subscription software: three things to leave behind.",
+        "fr": "Factures de jetons, dépendance au nuage, logiciels par abonnement : trois choses à laisser derrière vous."
+      },
+      "seconds": 15,
+      "poster": "free-yourself-15",
+      "vimeo": {
+        "16:9": "https://vimeo.com/1256307194/24707f681b"
+      }
+    }
+  ]
+}
