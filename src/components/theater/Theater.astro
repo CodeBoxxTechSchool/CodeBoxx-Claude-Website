@@ -27,9 +27,9 @@ const cast = films.map(({ id, name, kind, seconds, vimeo, still }) => ({
   vimeo,
   still,
 }));
-// The clips come in two lengths: one line each, with a button per length.
+// The clips come in two lengths: one card each, with a button per length, longest first.
 const clips = Map.groupBy(
-  films.filter((f) => f.kind === 'clip'),
+  films.filter((f) => f.kind === 'clip').sort((a, b) => b.seconds - a.seconds),
   (f) => f.name
 );
 const link = (film) => film.vimeo['16:9'] || Object.values(film.vimeo)[0];
