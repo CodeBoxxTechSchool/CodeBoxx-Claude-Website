@@ -99,7 +99,7 @@ the portal more than two days ago (`asOf`) gets a warning in the build log, not 
 The brochure people download from the Forge pages, the movie theater and the homepage is described
 in `src/lib/forgeBrochure.js`. To publish a new edition, put its PDF in `public/docs/` under a new
 name (the edition's date), update that file and the cover pictures it names, and redirect the
-previous PDF's URL in `src/lib/siteRedirects.js`. Use a screen version of the PDF: trimmed, without
+previous PDF's URL in both `src/lib/siteRedirects.js` and `ops/nginx/conf.d/codeboxx-redirects.conf`. Use a screen version of the PDF: trimmed, without
 the printer's bleed and blank inside covers.
 
 ### The Forge movie theater
