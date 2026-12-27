@@ -1,0 +1,52 @@
+---
+// The brochure to download: a card with its cover, or with `quiet` one line under the buttons of a
+// dark closing section, so that the page's own call to action stays first. Copy in `brochure` of
+// src/locales/*/forge.js, the file in src/lib/forgeBrochure.js, styles in src/styles/_forge.scss.
+import { FORGE_BROCHURE as file } from '../../lib/forgeBrochure.js';
+import en from '../../locales/en/forge';
+import fr from '../../locales/fr/forge';
+import Accent from './Accent.astro';
+
+const { lang, quiet = false } = Astro.props;
+const t = (lang === 'fr' ? fr : en).brochure;
+const meta = t.meta.replace('{pages}', file.pages).replace('{size}', file.megabytes);
+const link = { href: file.href, download: file.file, type: 'application/pdf' };
+const arrow = 'M11 4h2v8.6l3.3-3.3 1.4 1.4-5.7 5.7-5.7-5.7 1.4-1.4 3.3 3.3zM5 18h14v2H5z';
+---
+
+{quiet ? (
+  <a class="fg-brochure-line" {...link}>
+    <span class="fg-brochure-name">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d={arrow} fill="currentColor" />
+      </svg>
+      <span>{t.cta}</span>
+    </span>{' '}
+    <span class="fg-brochure-size">{meta}</span>
+  </a>
+) : (
+  <div class="fg-brochure" id="brochure">
+    <img
+      src="/assets/forge/brochure.webp"
+      srcset="/assets/forge/brochure-sm.webp 540w, /assets/forge/brochure.webp 1080w"
+      sizes="(max-width: 1000px) 100vw, 460px"
+      alt={t.coverAlt}
+      width="1080"
+      height="764"
+      loading="lazy"
+    />
+    <div class="fg-brochure-text">
+      <h3 class="lb-title lb-title-sm">
+        <Accent text={t.title} />
+      </h3>
+      <p class="lb-body">{t.body}</p>
+      <a class="btn btn-secondary btn-lg stretched-link" {...link}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d={arrow} fill="currentColor" />
+        </svg>
+        {t.cta}
+      </a>
+      <p class="fg-brochure-meta">{meta}</p>
+    </div>
+  </div>
+)}

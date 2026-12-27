@@ -479,6 +479,14 @@ export default {
     imageAlt:
       'Nicolas Genest presenting the Forge live to an audience, the appliance lit beside him',
   },
+  // The PDF: src/lib/forgeBrochure.js.
+  brochure: {
+    title: 'Take the *brochure* with you.',
+    body: 'The craft, the machine, the full specification and the service, in one document to read later or pass around.',
+    cta: 'Download the brochure',
+    meta: 'PDF · {pages} pages · {size} MB',
+    coverAlt: 'Cover of the CodeBoxx Forge brochure, “Meet CodeBoxx Forge”',
+  },
   keepsake: {
     title: 'See *your name* on it.',
     body: 'Type your company’s name and keep the picture.',

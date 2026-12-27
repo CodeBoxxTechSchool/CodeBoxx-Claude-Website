@@ -270,6 +270,97 @@ $fg-ink: v.$navy-900;
   background: v.$neutral-50;
 }
 
+// ---- The brochure to download ----
+.fg-brochure {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+  align-items: center;
+  gap: 32px 64px;
+
+  > img {
+    width: 100%;
+    height: auto;
+    border-radius: 3px;
+    box-shadow: 0 24px 48px -20px rgba(0, 14, 20, 0.5);
+    transition:
+      transform 0.5s ease,
+      box-shadow 0.5s ease;
+  }
+  &:hover > img {
+    transform: translateY(-6px);
+    box-shadow: 0 34px 56px -22px rgba(0, 14, 20, 0.6);
+  }
+}
+.fg-brochure-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .btn svg {
+    width: 20px;
+    margin-left: -4px;
+  }
+}
+.fg-brochure-meta {
+  margin: 0;
+  font-size: 13px;
+  color: v.$color-text-secondary;
+}
+.fg-brochure-line {
+  padding: 6px 0;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: center;
+
+  &,
+  &:hover {
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+  }
+  // The size and the pages stay together, on a second line where there is no room.
+  > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 4px;
+    vertical-align: middle;
+  }
+  svg {
+    width: 20px;
+    color: v.$blue-400;
+  }
+  .fg-brochure-name {
+    font-weight: v.$weight-semibold;
+    color: v.$neutral-0;
+
+    span {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+  &:hover .fg-brochure-name {
+    color: v.$blue-300;
+  }
+}
+@media (max-width: v.$breakpoint-md) {
+  .fg-brochure {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fg-brochure > img {
+    transition: none;
+  }
+}
+
 // ---- Closing call to action ----
 .fg-cta {
   padding: 128px 0;
