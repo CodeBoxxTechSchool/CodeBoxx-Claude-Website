@@ -1131,6 +1131,10 @@ html.ft-locked {
   }
 }
 @media (max-width: 1100px) {
+  // The words sit on the middle of the footage here.
+  .ft-ambiance::after {
+    background-color: rgba(0, 5, 9, 0.36);
+  }
   .ft-films {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
