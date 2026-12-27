@@ -27,6 +27,11 @@ const deadline = (promise, ms) =>
     }),
   ]);
 
+// Vimeo's player without its own buttons and titles: the theater has its own.
+const PLAIN = { controls: false, title: false, byline: false, portrait: false, badge: false };
+const asNumbers = (options) =>
+  Object.fromEntries(Object.entries(options).map(([k, v]) => [k, Number(v)]));
+
 export class Projector extends EventTarget {
   // box: the space there is for a picture. screen: the element sized to the picture inside it.
   // mount: where the player goes. unattended: a booth screen, where nobody is there to press play.
@@ -138,10 +143,12 @@ export class Projector extends EventTarget {
       // it once, by the first click, and would be lost with it.
       const { id, hash } = parseVimeo(link);
       const url = `https://vimeo.com/${id}${hash ? '/' + hash : ''}`;
-      await deadline(this.player.loadVideo({ url }), PATIENCE);
+      // The look goes with each film, or Vimeo's own buttons could come back with the next one.
+      const film = { url, ...PLAIN, dnt: true, autopause: false, playsinline: true };
+      await deadline(this.player.loadVideo(film), PATIENCE);
     } else {
       const frame = document.createElement('iframe');
-      frame.src = embedUrl(link, { controls: 0, title: 0, byline: 0, portrait: 0, badge: 0 });
+      frame.src = embedUrl(link, asNumbers(PLAIN));
       frame.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
       frame.title = this.film.name;
       frame.tabIndex = -1;
