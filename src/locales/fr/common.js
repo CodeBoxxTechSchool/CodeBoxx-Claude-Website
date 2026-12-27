@@ -7,6 +7,7 @@ export default {
     aboutVisionMission: 'Vision et mission',
     solutions: 'Solutions',
     solutionsServices: 'Services',
+    forge: 'CodeBoxx Forge',
     solutionsWorks: 'Réalisations',
     corporateTraining: 'Formation en entreprise',
     caseStudies: 'Études de cas',

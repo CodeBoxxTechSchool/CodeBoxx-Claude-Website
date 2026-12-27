@@ -9,6 +9,7 @@ export default {
     aboutAiDoneRight: '#AIDoneRight',
     solutions: 'Solutions',
     solutionsServices: 'Services',
+    forge: 'CodeBoxx Forge',
     solutionsWorks: 'Works',
     corporateTraining: 'Corporate Training',
     caseStudies: 'Case Studies',
