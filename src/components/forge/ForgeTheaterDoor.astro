@@ -1,0 +1,35 @@
+---
+// The way into the movie theater, from the Forge page: a screen between two light bars, hung after
+// the foreword. Its link covers the whole screen. Styles in src/styles/_forge-brochure.scss.
+import Icon from '../theater/Icon.astro';
+import Accent from './Accent.astro';
+
+const { t, href, count } = Astro.props;
+---
+
+<section class="lb-night lb-door" id="theater">
+  <div class="wrap">
+    <div class="lb-door-screen" data-lit>
+      <img
+        src="/assets/forge/theater/theater.webp"
+        srcset="/assets/forge/theater/theater-sm.webp 480w, /assets/forge/theater/theater.webp 1920w"
+        sizes="(max-width: 1300px) 100vw, 1240px"
+        alt=""
+        width="1920"
+        height="1080"
+        loading="lazy"
+      />
+      <div class="lb-door-text">
+        <p class="lb-kicker">{t.kicker}</p>
+        <h2 class="lb-title">
+          <Accent text={t.title} />
+        </h2>
+        <p class="lb-body">{t.body.replace('{n}', count)}</p>
+        <a class="lb-door-link stretched-link" href={href}>
+          <Icon name="play" />
+          {t.cta}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
