@@ -289,6 +289,7 @@ export default {
       ['Operator Model', 'CrewKit, operators and Academy training above the hardware.'],
     ],
     buildYourOwn: 'Build Your Own',
+    watchFilms: 'Watch the Films',
     learnMore: 'Learn More',
     // Screen-reader-only end of the link text, so the link says where it goes.
     learnMoreAbout: ' about CodeBoxx Forge',

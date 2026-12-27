@@ -1482,6 +1482,16 @@ function ForgeTeaser() {
           </Button>
           <Button
             variant="outline-primary"
+            className="forge-films"
+            href={localizedHref('/crewkit-forge-20/theater', lang, pathname)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 4.5v15l13-7.5z" fill="currentColor" />
+            </svg>
+            {home.forge.watchFilms}
+          </Button>
+          <Button
+            variant="outline-primary"
             href={localizedHref('/crewkit-forge-20', lang, pathname)}
           >
             {home.forge.learnMore}
