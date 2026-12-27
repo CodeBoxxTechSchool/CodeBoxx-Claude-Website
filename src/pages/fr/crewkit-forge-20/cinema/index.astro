@@ -1,0 +1,44 @@
+---
+// FR twin of src/pages/crewkit-forge-20/theater/index.astro.
+import Layout from '../../../../layouts/Layout.astro';
+import BusinessContactSection from '../../../../components/BusinessContactSection.astro';
+import Theater from '../../../../components/theater/Theater.astro';
+import data from '../../../../data/forge-theater.json';
+import { embedUrl, isoLength } from '../../../../lib/forgeTheater';
+import { localizedHref } from '../../../../lib/i18nRoutes';
+import common from '../../../../locales/fr/common';
+import t from '../../../../locales/fr/forgeTheater';
+
+const pathname = Astro.url.pathname;
+// Google shows a film in its results only when it knows the day it was published.
+const structuredData = data.films
+  .filter((film) => film.uploaded)
+  .map((film) => ({
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: `CodeBoxx Forge: ${film.title.fr}`,
+    description: film.about.fr,
+    thumbnailUrl: `https://codeboxx.ai/assets/forge/theater/${film.poster}.webp`,
+    uploadDate: film.uploaded,
+    duration: isoLength(film.seconds),
+    embedUrl: embedUrl(Object.values(film.vimeo)[0]),
+    inLanguage: 'en',
+  }));
+---
+
+<Layout
+  lang="fr"
+  title={t.seo.title}
+  description={t.seo.description}
+  image="https://codeboxx.ai/assets/forge/share.jpg"
+  strings={common}
+  cta="contact"
+  structuredData={structuredData}
+>
+  <Theater
+    t={t}
+    lang="fr"
+    screenHref={localizedHref('/crewkit-forge-20/theater/screen', 'fr', pathname)}
+  />
+  <BusinessContactSection lang="fr" topic="factory" />
+</Layout>

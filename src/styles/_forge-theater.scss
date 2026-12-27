@@ -1,0 +1,1226 @@
+@use 'variables' as v;
+
+// The Forge's Movie Theater (src/components/theater/): the room, the programme, the booth controls
+// and the bare booth screen. Every class is prefixed ft-; the titles, pills and buttons are the
+// Forge brochure's (_forge-brochure.scss).
+//
+// The room has two states. "lobby": the ambiance film fills it, behind the title and the reel.
+// "show": the lights go down, the Forge's two light bars part and the big screen opens between
+// them. data-cinema is full screen: the picture edge to edge, with the controls and the reel over
+// it only while somebody is moving (data-awake).
+
+$ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+$glow:
+  0 0 6px rgba(67, 180, 240, 0.9),
+  0 0 26px rgba(67, 180, 240, 0.6);
+$header: calc(var(--header-h) + var(--social-bar-h));
+
+// Without a script there is no player: the programme's links open the films on Vimeo.
+html:not(.ft-js) {
+  .ft-reel,
+  .ft-stage,
+  .ft-start,
+  .ft-desk {
+    display: none;
+  }
+}
+html.ft-locked {
+  overflow: hidden;
+}
+
+// ---- Controls ----
+.ft-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.ft-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 14px;
+  font-weight: v.$weight-semibold;
+  white-space: nowrap;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+
+  &:hover {
+    background: rgba(152, 214, 247, 0.14);
+    color: v.$neutral-0;
+  }
+  // Two icons in one button: the first when it is on, the second when it is off.
+  &:not([data-on]):not(.ft-ambiance-toggle) .ft-on,
+  &[data-on] .ft-off,
+  &.ft-ambiance-toggle[data-off] .ft-on,
+  &.ft-ambiance-toggle:not([data-off]) .ft-off {
+    display: none;
+  }
+  &[aria-pressed='true'] {
+    background: rgba(67, 180, 240, 0.2);
+    color: v.$blue-300;
+  }
+}
+
+// ---- The room ----
+.ft-room {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  // Below the header and, on phones and tablets, above the site's bottom bar.
+  --bar: 0px;
+  height: calc(100vh - #{$header} - var(--bar));
+  height: calc(100svh - #{$header} - var(--bar));
+  min-height: 600px;
+  max-height: 1300px;
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #000;
+  scroll-margin-top: $header;
+}
+.ft-ambiance {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  transition:
+    opacity 1.2s ease,
+    filter 1.2s ease;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 50%;
+  }
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to right, rgba(0, 5, 9, 0.82) 0%, rgba(0, 5, 9, 0.5) 42%, transparent 72%),
+      linear-gradient(to top, rgba(0, 5, 9, 0.96) 0%, rgba(0, 5, 9, 0.35) 34%, transparent 60%);
+  }
+  [data-state='show'] > & {
+    opacity: 0.32;
+    filter: blur(10px);
+  }
+}
+// The 16:9 film, large enough to cover the room whatever its shape.
+.ft-loop {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100%, 100vh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity 1.4s ease;
+
+  &.is-running {
+    opacity: 1;
+  }
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;
+  }
+}
+.ft-ambiance-toggle {
+  position: absolute;
+  z-index: 2;
+  top: 20px;
+  right: 24px;
+  background: rgba(0, 7, 11, 0.55);
+}
+
+.ft-lobby,
+.ft-stage {
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 0;
+}
+.ft-lobby {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 22px;
+  width: 100%;
+  padding-top: 24px;
+  padding-bottom: 12px;
+  transition:
+    opacity 0.5s ease,
+    transform 0.7s $ease,
+    visibility 0s;
+
+  [data-state='show'] > & {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-24px);
+    transition-delay: 0s, 0s, 0.5s;
+  }
+  .ft-start {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+// ---- The big screen ----
+.ft-stage {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease 0.25s;
+
+  [data-state='show'] > & {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+.ft-box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 24px 40px 14px;
+  min-width: 0;
+  min-height: 0;
+}
+// The film's own colours, spilling on the wall behind the screen.
+.ft-halo {
+  position: absolute;
+  inset: 4% 8%;
+  background: center / cover no-repeat;
+  filter: blur(70px) saturate(1.5);
+  opacity: 0.6;
+  transition:
+    background-image 0.9s ease,
+    opacity 0.9s ease;
+}
+.ft-screen {
+  --pull: 0px;
+  position: relative;
+  background: #000;
+  transform: translateX(var(--pull));
+  transition: transform 0.35s $ease;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    border-radius: 4px;
+    background: #d6f4ff;
+    box-shadow: $glow;
+  }
+  &::before {
+    left: -14px;
+  }
+  &::after {
+    right: -14px;
+  }
+}
+.ft-mount,
+.ft-hit,
+.ft-card {
+  position: absolute;
+  inset: 0;
+}
+.ft-mount {
+  overflow: hidden;
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}
+.ft-hit {
+  touch-action: pan-y;
+  cursor: pointer;
+}
+// The lights are down between two films, with the next one's title.
+.ft-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 8%;
+  background: #000;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+
+  &.is-up {
+    opacity: 1;
+  }
+  &.is-blank > * {
+    display: none;
+  }
+}
+.ft-card-count {
+  font-size: 13px;
+  font-weight: v.$weight-semibold;
+  letter-spacing: 0.09em;
+  font-variant-numeric: tabular-nums;
+  color: v.$blue-400;
+}
+.ft-card-title {
+  margin: 0;
+  max-width: 18ch;
+  font-size: clamp(24px, 3vw, 44px);
+  font-weight: v.$weight-light;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  color: v.$neutral-0;
+}
+.ft-card-note {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.ft-card-link {
+  color: v.$blue-300;
+  pointer-events: auto;
+}
+.ft-wait {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border: 3px solid rgba(214, 244, 255, 0.25);
+  border-top-color: #d6f4ff;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: ft-turn 0.9s linear infinite;
+
+  .is-up + & {
+    top: 74%;
+  }
+}
+@keyframes ft-turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+.ft-unmute {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 22px;
+  background: #d6f4ff;
+  color: v.$navy-800;
+  font-size: 15px;
+  font-weight: v.$weight-semibold;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+[hidden].ft-unmute,
+[hidden].ft-wait,
+[hidden].ft-card-link,
+[hidden].ft-ambiance-toggle,
+[hidden].ft-picks {
+  display: none;
+}
+
+// ---- The deck ----
+.ft-deck {
+  display: grid;
+  grid-template-columns: auto minmax(0, auto) minmax(120px, 1fr) auto;
+  align-items: center;
+  gap: 4px 18px;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 40px 10px;
+}
+.ft-deck-main,
+.ft-deck-side {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ft-button-play {
+  background: v.$blue-500;
+  color: v.$navy-800;
+
+  &:hover {
+    background: v.$blue-400;
+    color: v.$navy-800;
+  }
+}
+.ft-deck-title {
+  margin: 0;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: v.$weight-semibold;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: v.$neutral-0;
+}
+.ft-scrub {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  input {
+    --at: 0%;
+    flex: 1;
+    min-width: 0;
+    height: 28px;
+    margin: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+  }
+  @mixin track {
+    height: 4px;
+    border-radius: 4px;
+    background: linear-gradient(to right, #d6f4ff var(--at), rgba(152, 214, 247, 0.28) var(--at));
+  }
+  @mixin thumb {
+    width: 14px;
+    height: 14px;
+    border: 0;
+    border-radius: 50%;
+    background: #d6f4ff;
+    box-shadow: $glow;
+  }
+  input::-webkit-slider-runnable-track {
+    @include track;
+  }
+  input::-moz-range-track {
+    @include track;
+  }
+  input::-webkit-slider-thumb {
+    appearance: none;
+    margin-top: -5px;
+    @include thumb;
+  }
+  input::-moz-range-thumb {
+    @include thumb;
+  }
+}
+.ft-time {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+// ---- The reel ----
+.ft-reel {
+  position: relative;
+  --card: clamp(150px, 15vw, 230px);
+  height: calc(var(--card) * 9 / 16 + 74px);
+  perspective: 900px;
+  perspective-origin: 50% 20%;
+  transition: height 0.7s $ease;
+
+  // Smaller during the show, to leave the room to the film.
+  [data-state='show'] > & {
+    --card: clamp(118px, 10.5vw, 168px);
+  }
+  ul {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    transform-style: preserve-3d;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+  }
+  &.is-dragged ul {
+    cursor: grabbing;
+  }
+  li {
+    --near: 0;
+    position: absolute;
+    top: 16px;
+    left: calc(50% - var(--card) / 2);
+    width: var(--card);
+    will-change: transform;
+  }
+  li > button {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background: #00121b;
+    overflow: hidden;
+    cursor: inherit;
+    box-shadow: 0 0 0 1px rgba(152, 214, 247, 0.2);
+    transition: box-shadow 0.3s ease;
+
+    &:hover,
+    &[aria-current] {
+      box-shadow:
+        0 0 0 2px #d6f4ff,
+        0 0 26px rgba(67, 180, 240, 0.55);
+    }
+  }
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    opacity: calc(0.72 + var(--near) * 0.28);
+    transition: opacity 0.3s ease;
+  }
+  li > button:hover img {
+    opacity: 1;
+  }
+}
+.ft-length {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  background: rgba(0, 7, 11, 0.82);
+  color: v.$neutral-0;
+  font-size: 12px;
+  font-weight: v.$weight-semibold;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.ft-name {
+  display: block;
+  margin: 9px -40px 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: v.$weight-semibold;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: v.$neutral-0;
+  opacity: var(--near);
+}
+// Three bars that move with the film being shown, like a level meter.
+.ft-live {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: none;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+
+  [aria-current] > & {
+    display: flex;
+  }
+  i {
+    width: 4px;
+    height: 35%;
+    border-radius: 2px;
+    background: #d6f4ff;
+    box-shadow: $glow;
+  }
+  i:nth-child(2) {
+    height: 100%;
+  }
+  i:nth-child(3) {
+    height: 60%;
+  }
+}
+.ft-turn {
+  position: absolute;
+  z-index: 3;
+  top: calc(16px + var(--card) * 9 / 32);
+  left: 20px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(0, 7, 11, 0.72);
+  box-shadow: 0 0 0 1px rgba(152, 214, 247, 0.35);
+  transform: translateY(-50%);
+
+  &:hover {
+    background: v.$navy-600;
+  }
+}
+.ft-turn-next {
+  right: 20px;
+  left: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  // The bars part and the screen opens between them.
+  [data-state='show'] > .ft-stage .ft-screen {
+    animation: ft-open 1s $ease both;
+
+    &::before {
+      animation: ft-bar-left 1s $ease both;
+    }
+    &::after {
+      animation: ft-bar-right 1s $ease both;
+    }
+  }
+  [data-playing] .ft-live i {
+    animation: ft-level 0.9s ease-in-out infinite alternate;
+  }
+  .ft-live i:nth-child(2) {
+    animation-delay: -0.5s !important;
+  }
+  .ft-live i:nth-child(3) {
+    animation-delay: -0.25s !important;
+  }
+}
+@keyframes ft-open {
+  from {
+    clip-path: inset(0 calc(50% - 2px));
+  }
+  to {
+    clip-path: inset(-40px);
+  }
+}
+@keyframes ft-bar-left {
+  from {
+    left: calc(50% - 6px);
+  }
+}
+@keyframes ft-bar-right {
+  from {
+    right: calc(50% - 6px);
+  }
+}
+@keyframes ft-level {
+  to {
+    height: 90%;
+  }
+}
+
+// ---- Full screen ----
+[data-cinema] {
+  .ft-box {
+    margin: 0;
+  }
+  .ft-halo,
+  .ft-screen::before,
+  .ft-screen::after {
+    display: none;
+  }
+}
+.ft-room[data-cinema] {
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  cursor: none;
+
+  &[data-awake] {
+    cursor: auto;
+  }
+  .ft-hit {
+    cursor: inherit;
+  }
+  .ft-ambiance {
+    display: none;
+  }
+  .ft-stage {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+  .ft-box {
+    position: absolute;
+    inset: 0;
+  }
+  .ft-deck,
+  .ft-reel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    transition:
+      opacity 0.35s ease,
+      visibility 0s 0.35s,
+      transform 0.5s $ease;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(24px);
+  }
+  .ft-deck {
+    bottom: 0;
+    max-width: none;
+    padding: 70px 32px max(18px, env(safe-area-inset-bottom));
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.88), transparent);
+  }
+  .ft-reel {
+    z-index: 2;
+    bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+  // The controls name the film.
+  .ft-name {
+    display: none;
+  }
+  &[data-awake] .ft-deck,
+  &[data-awake] .ft-reel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+  &[data-awake] .ft-deck {
+    padding-top: calc(var(--reel, 190px) + 40px);
+    pointer-events: none;
+
+    > * {
+      pointer-events: auto;
+    }
+  }
+}
+// No height for a reel on a phone turned on its side.
+@media (max-height: 560px) {
+  .ft-room[data-cinema] {
+    .ft-reel {
+      display: none;
+    }
+    &[data-awake] .ft-deck {
+      padding-top: 60px;
+    }
+  }
+}
+
+// ---- The programme ----
+.ft-programme {
+  padding: 120px 0;
+  background: v.$neutral-0;
+  color: v.$color-text-secondary;
+  scroll-margin-top: calc(#{$header} - 1px);
+
+  .lb-title {
+    max-width: 22ch;
+  }
+}
+.ft-group {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.ft-films {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 44px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  // Four films sit in one row (or two), never three and one.
+  @media (min-width: 1101px) {
+    &:has(> :nth-child(4):last-child) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 44px 24px;
+    }
+  }
+}
+.ft-film {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    color: inherit;
+    text-decoration: none;
+
+    img {
+      transform: scale(1.035);
+    }
+    .ft-thumb > .ft-icon {
+      background: v.$blue-500;
+      color: v.$navy-800;
+    }
+    .ft-film-name {
+      color: v.$blue-700;
+    }
+  }
+}
+.ft-thumb {
+  position: relative;
+  display: block;
+  margin-bottom: 10px;
+  overflow: hidden;
+  background: v.$navy-900;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform 0.6s $ease;
+  }
+  > .ft-icon {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    width: 44px;
+    height: 44px;
+    padding: 12px;
+    border-radius: 50%;
+    background: rgba(0, 7, 11, 0.72);
+    color: v.$neutral-0;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+  .ft-length {
+    right: 10px;
+    bottom: 10px;
+  }
+}
+.ft-film-name {
+  font-size: 20px;
+  font-weight: v.$weight-semibold;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: v.$navy-500;
+  transition: color 0.2s ease;
+}
+.ft-film-about {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.ft-versions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 14px 0 10px;
+    border: 1px solid v.$neutral-300;
+    border-radius: 2px;
+    color: v.$navy-500;
+    font-size: 14px;
+    font-weight: v.$weight-semibold;
+    text-decoration: none;
+    font-variant-numeric: tabular-nums;
+
+    &:hover {
+      border-color: v.$blue-500;
+      background: v.$blue-50;
+    }
+  }
+  .ft-icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+// ---- The booth controls ----
+.ft-booth {
+  padding: 120px 0;
+}
+.ft-desk {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 56px;
+}
+.ft-set {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    float: none;
+    width: auto;
+    margin: 0 0 14px;
+    font-size: 16px;
+    font-weight: v.$weight-semibold;
+    color: v.$neutral-0;
+  }
+  .lb-small {
+    margin-top: 12px;
+  }
+}
+.ft-set-wide {
+  grid-column: 1 / -1;
+}
+.ft-choices,
+.ft-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ft-picks {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(152, 214, 247, 0.18);
+}
+.ft-choice,
+.ft-pick {
+  position: relative;
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid rgba(152, 214, 247, 0.35);
+    border-radius: 2px;
+    font-size: 15px;
+    font-weight: v.$weight-semibold;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease;
+  }
+  small {
+    font-size: 13px;
+    font-weight: v.$weight-regular;
+    opacity: 0.75;
+    font-variant-numeric: tabular-nums;
+  }
+  input:hover + span {
+    border-color: #d6f4ff;
+  }
+  input:checked + span {
+    border-color: v.$blue-500;
+    background: v.$blue-500;
+    color: v.$navy-800;
+  }
+  input:focus-visible + span {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+.ft-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  grid-column: 1 / -1;
+}
+.ft-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: v.$weight-semibold;
+  cursor: pointer;
+
+  input {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    margin: 0;
+    border: 1px solid rgba(152, 214, 247, 0.5);
+    border-radius: 26px;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #d6f4ff;
+      transition: transform 0.25s $ease;
+    }
+    &:checked {
+      border-color: v.$blue-500;
+      background: v.$blue-500;
+
+      &::after {
+        background: v.$navy-800;
+        transform: translateX(20px);
+      }
+    }
+  }
+}
+.ft-launch {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(152, 214, 247, 0.18);
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+}
+.ft-link {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 760px;
+  font-size: 14px;
+  font-weight: v.$weight-semibold;
+
+  input {
+    height: 44px;
+    padding: 0 14px;
+    border: 1px solid rgba(152, 214, 247, 0.35);
+    border-radius: 2px;
+    background: rgba(152, 214, 247, 0.07);
+    color: v.$neutral-0;
+    font-size: 15px;
+    text-overflow: ellipsis;
+  }
+}
+.ft-remote {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &[hidden] {
+    display: none;
+  }
+  ul {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+.ft-remote-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding: 16px 0;
+  border-top: 1px solid rgba(152, 214, 247, 0.18);
+}
+.ft-remote-info {
+  display: grid;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+
+  strong {
+    color: v.$neutral-0;
+  }
+  small {
+    font-size: 13px;
+    color: v.$yellow-300;
+  }
+}
+.ft-remote-keys {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.ft-remote-apply {
+  margin: 0 8px;
+  padding: 0 14px;
+  box-shadow: inset 0 0 0 1px rgba(152, 214, 247, 0.35);
+}
+
+// ---- A booth screen ----
+.ft-kiosk {
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+}
+.ft-kiosk-screen {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  padding: 0;
+  background: #000;
+  transform: translate(-50%, -50%);
+  cursor: none;
+
+  // For a TV hung upright: the page lies on its side.
+  &[data-turn='90'],
+  &[data-turn='270'] {
+    width: 100vh;
+    width: 100dvh;
+    height: 100vw;
+  }
+  &[data-turn='90'] {
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  &[data-turn='270'] {
+    transform: translate(-50%, -50%) rotate(270deg);
+  }
+  &[data-awake] {
+    cursor: auto;
+  }
+  .ft-box {
+    width: 100%;
+    height: 100%;
+  }
+  .ft-hit {
+    cursor: inherit;
+  }
+}
+.ft-kiosk-help {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 22px;
+  background: rgba(0, 7, 11, 0.78);
+  color: v.$neutral-0;
+  font-size: 14px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%);
+  transition: opacity 0.4s ease;
+
+  [data-awake] > & {
+    opacity: 1;
+  }
+}
+
+// ---- Smaller screens ----
+@media (max-width: 1199.98px) {
+  .ft-room {
+    --bar: 64px;
+  }
+}
+@media (max-width: 1100px) {
+  .ft-films {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ft-deck {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+  .ft-scrub {
+    grid-row: 1;
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 767px) {
+  .ft-room {
+    min-height: 560px;
+  }
+  .ft-ambiance::after {
+    background: linear-gradient(
+      to top,
+      rgba(0, 5, 9, 0.96) 8%,
+      rgba(0, 5, 9, 0.62) 60%,
+      rgba(0, 5, 9, 0.3)
+    );
+  }
+  .ft-ambiance-toggle {
+    top: 10px;
+    right: 14px;
+  }
+  .ft-lobby {
+    gap: 18px;
+  }
+  .ft-box {
+    margin: 16px 26px 6px;
+  }
+  .ft-deck {
+    gap: 0 10px;
+    padding: 0 20px 4px;
+  }
+  .ft-room[data-cinema] .ft-deck {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+  // The reel, right below, names the film.
+  .ft-deck {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+  }
+  .ft-room:not([data-cinema]) .ft-deck-title {
+    display: none;
+  }
+  .ft-room[data-cinema] .ft-deck-title {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .ft-room[data-cinema] .ft-scrub {
+    grid-row: 2;
+  }
+  // The words go, the icon stays; the button keeps its name for screen readers.
+  .ft-repeat span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .ft-reel {
+    height: calc(var(--card) * 9 / 16 + 58px);
+
+    li {
+      top: 12px;
+    }
+  }
+  .ft-turn {
+    display: none;
+  }
+  .ft-programme,
+  .ft-booth {
+    padding: 88px 0;
+  }
+  .ft-films,
+  .ft-desk {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ft-kiosk-help {
+    width: max-content;
+    max-width: 90%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ft-room *,
+  .ft-kiosk * {
+    transition-duration: 0.01ms !important;
+  }
+}

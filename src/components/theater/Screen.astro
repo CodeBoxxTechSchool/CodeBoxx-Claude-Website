@@ -1,0 +1,29 @@
+---
+// The picture itself: the frame between two of the Forge's light bars, the film, the card with its
+// title and the button that turns the sound on when the browser refused it. Shared by the theater
+// and the booth screens; projector.js sizes .ft-screen and fills [data-mount].
+import Icon from './Icon.astro';
+
+const { t } = Astro.props;
+---
+
+<div class="ft-box" data-box>
+  <div class="ft-halo" data-halo aria-hidden="true"></div>
+  <div class="ft-screen" data-screen>
+    <div class="ft-mount" data-mount></div>
+    <div class="ft-hit" data-hit aria-hidden="true"></div>
+    <div class="ft-card is-up" data-card>
+      <span class="ft-card-count" data-card-count></span>
+      <p class="ft-card-title" data-card-title></p>
+      <p class="ft-card-note" data-card-note hidden></p>
+      <a class="ft-card-link" data-card-link target="_blank" rel="noopener" hidden>
+        {t.onVimeo}
+      </a>
+    </div>
+    <span class="ft-wait" data-wait aria-hidden="true" hidden></span>
+    <button type="button" class="ft-unmute" data-unmute hidden>
+      <Icon name="muted" />
+      {t.unmute}
+    </button>
+  </div>
+</div>
