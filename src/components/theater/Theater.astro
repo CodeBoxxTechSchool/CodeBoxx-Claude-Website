@@ -322,6 +322,13 @@ const link = (film) => film.vimeo['16:9'] || Object.values(film.vimeo)[0];
     runAmbiance();
   });
 
+  // The first film's player waits behind the lobby, so that the click on Start reaches it.
+  if (!saver) {
+    const ready = () => setTimeout(() => projector.prepare(first), 600);
+    if (document.readyState === 'complete') ready();
+    else addEventListener('load', ready, { once: true });
+  }
+
   // ---- Full screen ----
   const controls = wakeful(room);
   const house = cinema(room, (on: boolean) => {
