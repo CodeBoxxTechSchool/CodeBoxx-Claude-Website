@@ -36,11 +36,9 @@ export function dressScreen(root, projector, t) {
     link.hidden = projector.unattended;
     link.href = Object.values(projector.film.vimeo)[0];
   });
-  projector.addEventListener('quiet', () => {
-    unmute.hidden = false;
-  });
+  // The browser refused the sound: one tap on the picture's button turns it on.
   projector.addEventListener('state', () => {
-    if (!projector.muted) unmute.hidden = true;
+    unmute.hidden = !(projector.sound && projector.muted);
   });
   unmute.addEventListener('click', () => projector.setMuted(false));
 }

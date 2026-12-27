@@ -8,7 +8,6 @@
 //   time     playback moved on
 //   state    playing, paused, sound or repeat changed
 //   waiting  the connection is slower than the film (`on`)
-//   quiet    the browser refused to play with sound, so the film plays without it
 //   skip     a film could not be played; the next one follows
 //   dark     nothing can be played at all
 import Player from '@vimeo/player';
@@ -39,7 +38,10 @@ export class Projector extends EventTarget {
     super();
     Object.assign(this, { box, screen, mount, films, unattended });
     this.index = 0;
-    this.muted = false;
+    this.sound = true; // meant to be heard
+    this.muted = false; // what is really heard, which the browser decides
+    this.refused = false; // the browser said no to the sound: ask again at the visitor's next click on it
+    this.asks = 0;
     this.repeat = false;
     this.asked = 'auto';
     this.wanted = false; // meant to be playing, whatever the player is doing right now
@@ -90,6 +92,23 @@ export class Projector extends EventTarget {
   }
 
   // ---- Films ----
+  // Loads Vimeo's player ahead of time. Safari only lets a film be heard if the visitor's click
+  // reaches a player that is already there.
+  prepare(index) {
+    if (this.player) return;
+    this.index = wrap(index, this.films.length);
+    this.open(this.film.vimeo[this.best()]);
+    const { player } = this;
+    this.ready.catch(() => player === this.player && this.drop());
+  }
+  // The visitor's click is handed to the player at once, silently and behind the title card: from
+  // then on, the browser lets this player be heard.
+  greet() {
+    if (this.greeted || this.unattended || !this.player) return;
+    this.greeted = true;
+    this.player.setMuted(true).catch(() => {});
+    this.player.play().catch(() => {});
+  }
   async show(index, { at = 0, card = true, play = true } = {}) {
     const run = ++this.run;
     const late = () => run !== this.run;
@@ -97,26 +116,32 @@ export class Projector extends EventTarget {
     this.time = at;
     this.length = this.film.seconds || 0;
     this.wanted = play;
-    this.lit = this.rolling = this.dark = false;
+    this.lit = this.rolling = this.dark = this.trying = false;
     this.emit('film', { card });
     this.emit('state');
     const began = performance.now();
+    const changing = this.shown;
+    this.greet();
     setTimeout(
       () => !late() && !this.lit && !this.dark && this.emit('waiting', { on: true }),
       3000
     );
     try {
-      await wait(this.player ? BLACKOUT : 0);
+      await wait(changing ? BLACKOUT : 0);
       if (late()) return;
       this.shape = this.best();
       this.size();
-      await this.load(this.film.vimeo[this.shape]);
+      const fresh = await this.load(this.film.vimeo[this.shape]);
       if (late()) return;
-      if (at > 0.5) await deadline(this.player.setCurrentTime(at), PATIENCE);
       if (card) await wait(CARD - (performance.now() - began));
       if (late()) return;
+      if (at > 0.5 || !fresh) await deadline(this.player.setCurrentTime(at), PATIENCE);
+      if (late()) return;
       if (play && this.wanted) await this.start();
-      else this.light();
+      else {
+        await this.player.pause();
+        this.light();
+      }
     } catch (error) {
       if (!late()) this.fail(error);
     }
@@ -137,59 +162,138 @@ export class Projector extends EventTarget {
     } else this.show(0);
   }
 
+  open(link) {
+    const frame = document.createElement('iframe');
+    frame.src = embedUrl(link, asNumbers(PLAIN));
+    frame.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+    frame.tabIndex = -1;
+    this.mount.replaceChildren(frame);
+    this.player = new Player(frame);
+    this.link = link;
+    this.listen(this.player);
+    this.ready = this.player.ready();
+  }
+  // True when the film was put in a player that already ran another one.
   async load(link) {
-    if (this.player) {
+    if (!this.player) this.open(link);
+    try {
+      await deadline(this.ready, PATIENCE);
+    } catch (error) {
+      this.drop();
+      error.dark = true;
+      throw error;
+    }
+    const change = this.shown || link !== this.link;
+    if (change) {
       // One player for the whole reel: the browser's permission to play with sound is given to
       // it once, by the first click, and would be lost with it.
       const { id, hash } = parseVimeo(link);
       const url = `https://vimeo.com/${id}${hash ? '/' + hash : ''}`;
       // The look goes with each film, or Vimeo's own buttons could come back with the next one.
       const film = { url, ...PLAIN, dnt: true, autopause: false, playsinline: true };
+      this.link = null;
       await deadline(this.player.loadVideo(film), PATIENCE);
-    } else {
-      const frame = document.createElement('iframe');
-      frame.src = embedUrl(link, asNumbers(PLAIN));
-      frame.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
-      frame.title = this.film.name;
-      frame.tabIndex = -1;
-      this.mount.replaceChildren(frame);
-      this.player = new Player(frame);
-      this.listen(this.player);
-      try {
-        await deadline(this.player.ready(), PATIENCE);
-      } catch (error) {
-        this.drop();
-        error.dark = true;
-        throw error;
-      }
+      this.link = link;
     }
     this.mount.firstChild.title = this.film.name;
-    await this.player.setMuted(this.muted);
+    this.shown = true;
     await this.applyLoop();
+    return change;
   }
   drop() {
     this.mount.replaceChildren();
-    this.player = null;
+    this.player = this.link = null;
+    this.greeted = this.shown = false;
   }
   applyLoop() {
     return this.player?.setLoop(this.repeat || this.films.length === 1).catch(() => {});
   }
 
   async start() {
+    const sound = this.sound && !this.refused;
+    const late = this.asking();
     this.rolling = true;
     this.progress = performance.now();
+    this.tell(sound).catch(() => {});
     try {
       await deadline(this.player.play(), 5000);
     } catch (error) {
-      if (this.muted) throw error;
-      // Browsers only let a film be heard after a click they trust.
-      await this.player.setMuted(true);
-      this.muted = true;
+      if (late()) return;
+      if (!sound) throw error;
+      await this.tell(false);
       await deadline(this.player.play(), PATIENCE);
-      this.emit('quiet');
+    }
+    try {
+      // The player may have muted itself for another reason than a refusal, so ask once more.
+      if (sound && !late() && (await this.player.getMuted()) && !late()) await this.tell(true);
+      await this.hear(late);
+    } catch {
+      this.trying = false; // The film plays: nothing to skip it for.
     }
     this.emit('state');
   }
+
+  // ---- Sound ----
+  // Late when something else was asked for since: another film, or the sound button again.
+  asking() {
+    const { run } = this;
+    const ask = ++this.asks;
+    return () => run !== this.run || ask !== this.asks;
+  }
+  // Both go out at once: Safari only takes them from inside a click.
+  tell(sound) {
+    this.trying = sound;
+    const { player } = this;
+    return Promise.all(
+      sound ? [player.setMuted(false), player.setVolume(1)] : [player.setMuted(true)]
+    );
+  }
+  // What is really heard, for the buttons to show. When a browser refuses the sound, Vimeo's player
+  // mutes itself and reports that all went well, or the browser pauses the film.
+  async hear(late) {
+    if (late()) return;
+    const muted = await this.player.getMuted();
+    if (late()) return;
+    this.heard(muted);
+    if (!muted) {
+      await wait(400);
+      if (late()) return;
+      if (this.wanted && (await this.player.getPaused()) && !late()) {
+        await this.tell(false);
+        await this.player.play();
+        if (late()) return;
+        this.heard(true);
+      }
+    }
+    this.trying = false;
+    this.refused = this.sound && this.muted;
+  }
+  heard(muted) {
+    if (muted === this.muted) return;
+    this.muted = muted;
+    this.emit('state');
+  }
+  async setMuted(muted) {
+    this.sound = !muted;
+    this.refused = false;
+    if (!this.player || !this.rolling) {
+      // Between two films: the next one starts this way.
+      this.muted = muted;
+      this.emit('state');
+      return;
+    }
+    const late = this.asking();
+    try {
+      const told = [this.tell(!muted)];
+      if (!muted && this.wanted) told.push(this.player.play());
+      await Promise.all(told);
+      await this.hear(late);
+    } catch {
+      this.trying = false;
+    }
+    this.emit('state');
+  }
+
   light() {
     if (this.lit) return;
     this.lit = true;
@@ -214,7 +318,10 @@ export class Projector extends EventTarget {
     on('playing', () => {
       this.emit('waiting', { on: false });
     });
+    on('volumechange', ({ volume, muted }) => this.heard(Boolean(muted) || volume === 0));
     on('pause', () => {
+      // The browser's answer to a film that asks to be heard: see hear().
+      if (this.trying) return;
       // Paused from outside (headphones unplugged, a media key). A booth screen starts again by
       // itself, see watch().
       if (this.lit && !this.unattended && this.length - this.time > 0.5) this.wanted = false;
@@ -243,11 +350,6 @@ export class Projector extends EventTarget {
     this.progress = performance.now();
     this.emit('time');
     return this.player?.setCurrentTime(seconds).catch(() => {});
-  }
-  async setMuted(muted) {
-    this.muted = muted;
-    this.emit('state');
-    await this.player?.setMuted(muted).catch(() => {});
   }
   setRepeat(repeat) {
     this.repeat = repeat;
