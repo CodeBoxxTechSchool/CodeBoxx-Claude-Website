@@ -91,6 +91,12 @@ test('the Forge Terms have a version, 13 numbered sections, both schedules and 6
   }
 });
 
+test('every numbered clause of the Forge Terms is a heading, so it can be linked to', () => {
+  for (const { blocks } of [forge.en, forge.fr])
+    for (const b of blocks.filter((block) => block.type === 'p'))
+      assert.doesNotMatch(strings(b.content).join(''), /^\d+\.\d+\s/);
+});
+
 // The ordering site compares its copy with /legal/forge-terms.fr.json, which goes through the
 // French typography at build time: the file already follows it, so all three are identical.
 test('the French Forge Terms already follow the French typography', () => {

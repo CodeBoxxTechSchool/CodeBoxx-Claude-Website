@@ -125,12 +125,8 @@
       ]
     },
     {
-      "type": "p",
-      "content": [
-        {
-          "bold": "1.2 Who they bind."
-        }
-      ]
+      "type": "h3",
+      "content": "1.2 Who they bind."
     },
     {
       "type": "list",
