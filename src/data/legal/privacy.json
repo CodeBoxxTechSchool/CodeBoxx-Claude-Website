@@ -1,107 +1,347 @@
 {
- "source": "Rewritten 2026-09-28 (replaces the July 2020 policy migrated from codeboxx.com). Drafted to address Québec's Law 25; to be reviewed by counsel.",
- "blocks": [
-  {"type": "p", "content": "Last updated: November 28, 2026"},
-  {"type": "p", "content": "This Privacy Policy explains what personal information CodeBoxx collects, why we collect it, who we share it with, how long we keep it and what rights you have. It is written to meet the requirements of Québec's Act respecting the protection of personal information in the private sector (as amended by Law 25), and to inform residents of other provinces, states and countries of how we handle their information."},
-
-  {"type": "h2", "content": "1. Who we are"},
-  {"type": "p", "content": "CodeBoxx Technology Corporation (“CodeBoxx”, “we”, “us”) is a Delaware corporation that operates a software studio (CodeBoxx Solutions), a technology school (CodeBoxx Academy) and CodeBoxx Ventures. This policy applies to our websites at codeboxx.com (including academy.codeboxx.com and solutions.codeboxx.com), the CodeBoxx Portal, and the programs and services we offer."},
-  {"type": "list", "items": [
-   "St. Petersburg office: 1101 4th Street South, Suite 300, St. Petersburg, FL 33701, United States",
-   "Quebec City office: 400-1020 Bouvier Street, Quebec City, QC G2K 2C9, Canada",
-   "Phone: 1-800-887-2497"
-  ]},
-
-  {"type": "h2", "content": "2. Person in charge of the protection of personal information"},
-  {"type": "p", "content": "Our Chief Executive Officer is the person in charge of the protection of personal information at CodeBoxx. You can contact them for any question, request or complaint about this policy or about your personal information:"},
-  {"type": "list", "items": [
-   "Nicolas Genest, Chief Executive Officer",
-   ["Email: ", {"label": "info@codeboxx.com", "href": "mailto:info@codeboxx.com"}],
-   "Mail: Attention: Person in charge of the protection of personal information, CodeBoxx, 400-1020 Bouvier Street, Quebec City, QC G2K 2C9, Canada"
-  ]},
-
-  {"type": "h2", "content": "3. Personal information we collect"},
-  {"type": "p", "content": "We collect only the personal information we need for the purposes described in section 4. Depending on how you interact with us, this may include the following."},
-  {"type": "h3", "content": "3.1 Information you give us"},
-  {"type": "list", "items": [
-   "Inquiries and contact requests: your name, email address, phone number, company and the content of your message.",
-   "Program applications and enrollment: your identity and contact information, the program and schedule you choose, your education and work background, and information you share about your goals or your interest in financing.",
-   "Project pitches and client engagements (Solutions and Ventures): your name, contact information, company and a description of your project.",
-   "Workshops and events: your registration details and attendance.",
-   "CodeBoxx Portal (students and graduates): your account information, coursework, attendance, assessments and progress, and career coaching information such as your résumé and job search status."
-  ]},
-  {"type": "h3", "content": "3.2 Information collected automatically"},
-  {"type": "list", "items": [
-   "Server logs: when you visit our websites, our hosting provider records technical information such as your IP address, browser type, the pages requested and the date and time of the request. These logs are used for security and to keep the websites running.",
-   "Cookies and similar technologies: see section 5. Cookies that are not strictly necessary are only used after you consent to them."
-  ]},
-  {"type": "h3", "content": "3.3 Information from others"},
-  {"type": "list", "items": [
-   "Employers that enroll their staff in a CodeBoxx training program may give us the participants' names and contact information.",
-   "When you apply for financing through a partner such as MiaShare or Desjardins, you deal with that partner directly under its own privacy policy. We receive only the information needed to confirm your financing and enrollment."
-  ]},
-  {"type": "p", "content": "We do not ask for sensitive information (such as health information) unless it is needed for a specific purpose, for example an accommodation you request. We only collect it with your express consent."},
-
-  {"type": "h2", "content": "4. Why we use your information"},
-  {"type": "list", "items": [
-   "To answer your questions and requests.",
-   "To process your application, enroll you in a program and deliver our training, including through the CodeBoxx Portal.",
-   "To provide career coaching and, with your consent, introduce you to potential employers.",
-   "To scope and deliver software projects and services for our clients.",
-   "To send you information about our programs, events and services. You can unsubscribe at any time.",
-   "With your consent, to measure how our websites are used and to measure and improve our advertising.",
-   "To keep our websites and systems secure, and to meet our legal obligations."
-  ]},
-  {"type": "p", "content": "We use your information only for the purposes for which it was collected, or for other purposes you consent to or that the law allows. We do not sell your personal information."},
-
-  {"type": "h2", "content": "5. Cookies and similar technologies"},
-  {"type": "p", "content": "When you first visit our websites, a banner lets you accept or refuse cookies by category. Only strictly necessary cookies are used before you make a choice. You can change your choice at any time using the cookie settings button on our websites."},
-  {"type": "list", "items": [
-   "Strictly necessary: CookieYes, which stores your cookie choices.",
-   "Analytics (only with your consent): Google Analytics, loaded directly and through Google Tag Manager, to understand how visitors use our websites.",
-   "Advertising (only with your consent): Google Ads conversion tracking, the LinkedIn Insight Tag and the Microsoft Advertising Universal Event Tracking (UET) tag, to measure the results of our advertising campaigns. If you have accepted these cookies and send us a form, the Microsoft tag also receives the email address and phone number you entered, which it turns into an irreversible code (a hash) in your browser before sending, so Microsoft can tell which of its ads led to your request."
-  ]},
-
-  {"type": "h2", "content": "6. Who we share your information with"},
-  {"type": "p", "content": "Your information is accessible only to CodeBoxx employees who need it to do their jobs. We share personal information outside CodeBoxx only in these cases:"},
-  {"type": "list", "items": [
-   "Service providers that act on our behalf, under contracts that require them to protect your information and use it only to provide their services to us: website hosting (DigitalOcean), website content delivery (Sanity), cookie consent management (CookieYes), and, only if you consent, analytics and advertising measurement (Google, LinkedIn and Microsoft).",
-   "Employers and clients: with your consent, for example when we introduce a graduate to an employer, or when an employer sponsors your training and receives your progress and completion information.",
-   "Financing partners: with your consent, the information needed to confirm your financing and enrollment.",
-   "When required or permitted by law, for example in response to a court order, or in connection with the sale or reorganization of all or part of our business."
-  ]},
-
-  {"type": "h2", "content": "7. Information stored outside Québec"},
-  {"type": "p", "content": "Some of our service providers store or process personal information outside Québec, including in the United States. Before communicating personal information outside Québec, we assess whether it will receive adequate protection, and we put written agreements in place with our providers. Personal information held outside Québec may be accessible to the authorities of the country where it is held, as permitted by that country's laws."},
-
-  {"type": "h2", "content": "8. How long we keep your information"},
-  {"type": "p", "content": "We keep personal information only as long as needed for the purposes for which it was collected, or as long as the law requires, for example to keep student and financial records. When it is no longer needed, we destroy it or anonymize it."},
-
-  {"type": "h2", "content": "9. How we protect your information"},
-  {"type": "p", "content": "We use administrative, technical and physical safeguards appropriate to the sensitivity of the information, including access controls and encryption in transit on our websites. If a confidentiality incident presents a risk of serious injury, we notify the Commission d'accès à l'information du Québec and the people concerned, and we keep a register of confidentiality incidents as required by law."},
-
-  {"type": "h2", "content": "10. Your rights"},
-  {"type": "p", "content": "Subject to the law, you have the right to:"},
-  {"type": "list", "items": [
-   "access the personal information we hold about you, and receive a copy;",
-   "have inaccurate, incomplete or outdated information corrected;",
-   "withdraw your consent to the use or communication of your information;",
-   "receive computerized personal information you provided to us in a structured, commonly used technological format;",
-   "ask us to stop disseminating your information, or to de-index any hyperlink attached to your name, when the law allows it;",
-   "be informed when a decision about you is based exclusively on automated processing. We do not make such decisions."
-  ]},
-  {"type": "p", "content": ["To exercise these rights, contact our person in charge of the protection of personal information (section 2). We respond within 30 days. We may ask you to confirm your identity before acting on your request. If you are not satisfied with our response, you can file a complaint with the ", {"label": "Commission d'accès à l'information du Québec", "href": "https://www.cai.gouv.qc.ca/"}, "."]},
-
-  {"type": "h2", "content": "11. Minors"},
-  {"type": "p", "content": "Our websites and services are not intended for children under 14, and we do not knowingly collect their personal information without the consent of a parent or guardian. If you believe a child has given us personal information, contact us and we will delete it."},
-
-  {"type": "h2", "content": "12. Links to other websites"},
-  {"type": "p", "content": "Our websites contain links to websites we do not control, such as those of our financing partners. Their privacy practices are governed by their own policies."},
-
-  {"type": "h2", "content": "13. Changes to this policy"},
-  {"type": "p", "content": "We may update this policy from time to time. The date at the top shows when it was last updated. If we make significant changes, we will post a notice on our websites."},
-
-  {"type": "h2", "content": "14. Contact us"},
-  {"type": "p", "content": ["For any question about this policy or your personal information, contact our person in charge of the protection of personal information at ", {"label": "info@codeboxx.com", "href": "mailto:info@codeboxx.com"}, " or by mail at the address in section 2."]}
- ]
+  "source": "Rewritten 2026-09-28 (replaces the July 2020 policy migrated from codeboxx.com). Extended 2026-12-29 to the Forge, its phone app, Call CodeBoxx and the ordering site. Written to address Québec's Law 25. Reviewed 2026-12-29.",
+  "blocks": [
+    {
+      "type": "p",
+      "content": "Last updated: December 29, 2026"
+    },
+    {
+      "type": "p",
+      "content": "This Privacy Policy explains what personal information CodeBoxx collects, why we collect it, who we share it with, how long we keep it and what rights you have. It is written to meet the requirements of Québec's Act respecting the protection of personal information in the private sector (as amended by Law 25), and to inform residents of other provinces, states and countries of how we handle their information."
+    },
+    {
+      "type": "h2",
+      "content": "1. Who we are"
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx Technology Corporation (“CodeBoxx”, “we”, “us”) is a Delaware corporation that operates a software studio (CodeBoxx Solutions), a technology school (CodeBoxx Academy) and CodeBoxx Ventures. This policy applies to our websites at codeboxx.ai and codeboxx.com (including academy.codeboxx.com and solutions.codeboxx.com), the ordering site at buildorder.codeboxx.com, the CodeBoxx Portal, the CodeBoxx Forge and its companion apps, and the programs and services we offer."
+    },
+    {
+      "type": "list",
+      "items": [
+        "St. Petersburg office: 1101 4th Street South, Suite 300, St. Petersburg, FL 33701, United States",
+        "Quebec City office: 400-1020 Bouvier Street, Quebec City, QC G2K 2C9, Canada",
+        "Phone: 1-800-887-2497"
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "When a Forge belongs to another organization"
+    },
+    {
+      "type": "p",
+      "content": "The organization that owns a CodeBoxx Forge decides what personal information goes into it, and why. The owner is responsible for that information. When we handle it, we do so only on the owner's instructions. If you have a question about information in a Forge used by your employer or another organization, contact that organization first. We will help it answer you."
+    },
+    {
+      "type": "h2",
+      "content": "2. Person in charge of the protection of personal information"
+    },
+    {
+      "type": "p",
+      "content": "Our Chief Executive Officer is the person in charge of the protection of personal information at CodeBoxx. You can contact them for any question, request or complaint about this policy or about your personal information:"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Nicolas Genest, Chief Executive Officer",
+        [
+          "Email: ",
+          {
+            "label": "info@codeboxx.com",
+            "href": "mailto:info@codeboxx.com"
+          }
+        ],
+        "Mail: Attention: Person in charge of the protection of personal information, CodeBoxx, 400-1020 Bouvier Street, Quebec City, QC G2K 2C9, Canada"
+      ]
+    },
+    {
+      "type": "h2",
+      "content": "3. Personal information we collect"
+    },
+    {
+      "type": "p",
+      "content": "We collect only the personal information we need for the purposes described in section 4. Depending on how you interact with us, this may include the following."
+    },
+    {
+      "type": "h3",
+      "content": "3.1 Information you give us"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Inquiries and contact requests: your name, email address, phone number, company and the content of your message.",
+        "Program applications and enrollment: your identity and contact information, the program and schedule you choose, your education and work background, and information you share about your goals or your interest in financing.",
+        "Project pitches and client engagements (Solutions and Ventures): your name, contact information, company and a description of your project.",
+        "Workshops and events: your registration details and attendance.",
+        "CodeBoxx Portal (students and graduates): your account information, coursework, attendance, assessments and progress, and career coaching information such as your résumé and job search status."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "3.2 Information collected automatically"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Server logs: when you visit our websites, our hosting provider records technical information such as your IP address, browser type, the pages requested and the date and time of the request. These logs are used for security and to keep the websites running.",
+        "Cookies and similar technologies: see section 5. Cookies that are not strictly necessary are only used after you consent to them."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "3.3 Information from others"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Employers that enroll their staff in a CodeBoxx training program may give us the participants' names and contact information.",
+        "When you apply for financing through a partner such as MiaShare or Desjardins, you deal with that partner directly under its own privacy policy. We receive only the information needed to confirm your financing and enrollment."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "3.4 The CodeBoxx Forge"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Ordering: when you configure or reserve a Forge, your name, work email, phone number, company, delivery and installation address, any notes you add, the configuration and payment option you choose, and the version, language and time of the Terms of Use you accept. If you ask us to email you a configuration, we use your name and email address to send it.",
+        "Payment: Stripe collects your card details directly. We receive confirmation of the payment, never your card number.",
+        "Ownership and support: the names and work contact details of the people the owner designates, and our delivery, service and support history.",
+        "Call CodeBoxx: the reason for your call, the Forge's identifier, its software version and the status of its components, and, if you agree, pictures of its screens. You see this before it is sent. The call itself is a Zoom video call. We do not record it unless the people in the room agree on screen. We keep the date, the length and the coach's notes.",
+        "Device information: the Forge reports device health, software versions, update results and usage counts to us. This does not include code, prompts or output.",
+        "Private Cloud: it comes with the Forge and is on by default. The owner can turn it off in Settings at any time. While it is on, the Forge may send requests to servers we manage, with the prompts, code and files they need. We use them only to answer, to secure the service and to measure usage. We do not keep them once the answer is returned, unless the owner chooses to keep them, for up to 30 days. Usage records contain no prompts or output."
+      ]
+    },
+    {
+      "type": "p",
+      "content": "We do not use the content of a Forge to train AI models. An owner may also connect its own account with an outside AI provider. The Forge then sends requests to that provider, which handles them under its agreement with the owner."
+    },
+    {
+      "type": "h3",
+      "content": "3.5 The Forge phone app"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Pairing: your phone's name, a security key, a notification address and the time the phone was last used are kept on the Forge you pair with. The private half of the key never leaves your phone.",
+        "Face and fingerprint unlock: your phone runs the check. We never receive your face or fingerprint data.",
+        "Notifications: they travel through Expo, and then Apple or Google. They say only what kind of decision is waiting, not what it is about.",
+        "Camera and photos: the camera reads the pairing code and photographs documents when you ask it to. The app reads only the photos and files you pick. They go only to the paired Forge.",
+        "Microphone: it listens only while you hold the button. Your phone turns speech into words. If it cannot do that by itself, Apple's or Google's speech service does it. No recording is kept, and only the words are sent to the Forge.",
+        "On your phone: the app keeps the last known state of your Forge so that you can see it offline, and your sign-in keys in the phone's secure storage. The owner's administrator can revoke a phone at any time."
+      ]
+    },
+    {
+      "type": "p",
+      "content": "The app contains no advertising and no analytics tools."
+    },
+    {
+      "type": "h3",
+      "content": "3.6 Camera, microphones and presence on a Forge"
+    },
+    {
+      "type": "p",
+      "content": "A Forge has a camera and microphones, and can sense that someone is near. An indicator on its screens shows when the camera or a microphone is live, and both can be muted. Sound and images are processed on the Forge. They are sent to us only during a Call CodeBoxx call. The owner tells its employees and guests about this and obtains any consent the law requires."
+    },
+    {
+      "type": "p",
+      "content": "Voice or face recognition, where offered, stays off until the owner turns it on, after the notices and consents that biometric privacy laws require."
+    },
+    {
+      "type": "p",
+      "content": "At a demonstration we run ourselves, we are responsible for what the Forge captures. What you say to it may be kept as text on that unit until we reset it. Please do not give it personal or confidential information."
+    },
+    {
+      "type": "p",
+      "content": "We do not ask for sensitive information (such as health information) unless it is needed for a specific purpose, for example an accommodation you request. We only collect it with your express consent."
+    },
+    {
+      "type": "h2",
+      "content": "4. Why we use your information"
+    },
+    {
+      "type": "list",
+      "items": [
+        "To answer your questions and requests.",
+        "To process your application, enroll you in a program and deliver our training, including through the CodeBoxx Portal.",
+        "To provide career coaching and, with your consent, introduce you to potential employers.",
+        "To scope and deliver software projects and services for our clients.",
+        "To prepare, deliver, install, service and support a CodeBoxx Forge, and to keep proof of the terms you accepted.",
+        "To run the services that come with the Forge, such as the Private Cloud, Call CodeBoxx and notifications, according to the owner's settings.",
+        "To send you information about our programs, events and services. You can unsubscribe at any time.",
+        "With your consent, to measure how our websites are used and to measure and improve our advertising.",
+        "To keep our websites and systems secure, and to meet our legal obligations."
+      ]
+    },
+    {
+      "type": "p",
+      "content": "We use your information only for the purposes for which it was collected, or for other purposes you consent to or that the law allows. We do not sell your personal information."
+    },
+    {
+      "type": "h2",
+      "content": "5. Cookies and similar technologies"
+    },
+    {
+      "type": "p",
+      "content": "When you first visit our websites or the ordering site, a banner lets you accept or refuse cookies by category. Each site asks for its own choice. Only strictly necessary cookies are used before you make a choice. You can change your choice at any time using the cookie settings button on our websites."
+    },
+    {
+      "type": "list",
+      "items": [
+        "Strictly necessary: CookieYes, which stores your cookie choices.",
+        "Analytics (only with your consent): Google Analytics, loaded directly and through Google Tag Manager, to understand how visitors use our websites.",
+        "Advertising (only with your consent): Google Ads conversion tracking, the LinkedIn Insight Tag and the Microsoft Advertising Universal Event Tracking (UET) tag, to measure the results of our advertising campaigns. If you have accepted these cookies and send us a form, the Microsoft tag also receives the email address and phone number you entered, which it turns into an irreversible code (a hash) in your browser before sending, so Microsoft can tell which of its ads led to your request. On the Forge ordering site, this also happens when you reach the reservation step. When your deposit is paid, Google Ads receives the same kind of code. If you follow a link from our website to the ordering site, the link may carry the identifier of the ad you clicked."
+      ]
+    },
+    {
+      "type": "h2",
+      "content": "6. Who we share your information with"
+    },
+    {
+      "type": "p",
+      "content": "Your information is accessible only to CodeBoxx employees who need it to do their jobs. We share personal information outside CodeBoxx only in these cases:"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Service providers that act on our behalf, under contracts that require them to protect your information and use it only to provide their services to us: website and ordering-site hosting (DigitalOcean), website content delivery (Sanity), cookie consent management (CookieYes), web fonts (Google), video hosting (Vimeo), payments (Stripe), order emails (Twilio SendGrid), video calls (Zoom), app notifications (Expo, Apple and Google), and, only if you consent, analytics and advertising measurement (Google, LinkedIn and Microsoft).",
+        "Employers and clients: with your consent, for example when we introduce a graduate to an employer, or when an employer sponsors your training and receives your progress and completion information.",
+        "Financing partners: with your consent, the information needed to confirm your financing and enrollment.",
+        "Manufacturers, carriers and installers: the contact name, phone number and address they need to deliver, install or repair a Forge.",
+        "When required or permitted by law, for example in response to a court order, or in connection with the sale or reorganization of all or part of our business."
+      ]
+    },
+    {
+      "type": "h2",
+      "content": "7. Information stored outside Québec"
+    },
+    {
+      "type": "p",
+      "content": "Some of our service providers store or process personal information outside Québec, including in the United States. Before communicating personal information outside Québec, we assess whether it will receive adequate protection, and we put written agreements in place with our providers. Personal information held outside Québec may be accessible to the authorities of the country where it is held, as permitted by that country's laws."
+    },
+    {
+      "type": "p",
+      "content": "When we move personal information out of the European Economic Area or the United Kingdom, we rely on an adequacy decision or the standard contractual clauses approved there."
+    },
+    {
+      "type": "h2",
+      "content": "8. How long we keep your information"
+    },
+    {
+      "type": "p",
+      "content": "We keep personal information only as long as needed for the purposes for which it was collected, or as long as the law requires, for example to keep student and financial records. When it is no longer needed, we destroy it or anonymize it."
+    },
+    {
+      "type": "p",
+      "content": "For the CodeBoxx Forge:"
+    },
+    {
+      "type": "list",
+      "items": [
+        "orders, and proof of the terms you accepted: 7 years after our last transaction with you;",
+        "reservations that were not completed: 12 months;",
+        "Private Cloud requests: not kept, unless the owner chooses up to 30 days;",
+        "Private Cloud usage records: 12 months."
+      ]
+    },
+    {
+      "type": "h2",
+      "content": "9. How we protect your information"
+    },
+    {
+      "type": "p",
+      "content": "We use administrative, technical and physical safeguards appropriate to the sensitivity of the information, including access controls and encryption in transit on our websites. If a confidentiality incident presents a risk of serious injury, we notify the Commission d'accès à l'information du Québec and the people concerned, and we keep a register of confidentiality incidents as required by law."
+    },
+    {
+      "type": "h2",
+      "content": "10. Your rights"
+    },
+    {
+      "type": "p",
+      "content": "Subject to the law, you have the right to:"
+    },
+    {
+      "type": "list",
+      "items": [
+        "access the personal information we hold about you, and receive a copy;",
+        "have inaccurate, incomplete or outdated information corrected;",
+        "withdraw your consent to the use or communication of your information;",
+        "receive computerized personal information you provided to us in a structured, commonly used technological format;",
+        "ask us to stop disseminating your information, or to de-index any hyperlink attached to your name, when the law allows it;",
+        "be informed when a decision about you is based exclusively on automated processing. We do not make such decisions."
+      ]
+    },
+    {
+      "type": "p",
+      "content": [
+        "To exercise these rights, contact our person in charge of the protection of personal information (section 2). We respond within 30 days. We may ask you to confirm your identity before acting on your request. If you are not satisfied with our response, you can file a complaint with the ",
+        {
+          "label": "Commission d'accès à l'information du Québec",
+          "href": "https://www.cai.gouv.qc.ca/"
+        },
+        "."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "If you live in the European Economic Area or the United Kingdom"
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx Technology Corporation is the controller of the information described in this policy, except where section 1 says that a Forge owner is responsible. We rely on: our contract with you, to handle an order, a program or support; our legitimate interest in answering you, securing our services and improving them; your consent, for optional cookies and marketing; and our legal obligations. In addition to the rights above, you can ask us to erase your information or restrict its use, and you can object to a use based on our legitimate interest. You can also complain to the data protection authority where you live."
+    },
+    {
+      "type": "h3",
+      "content": "If you live in the United States"
+    },
+    {
+      "type": "p",
+      "content": "Some states give their residents the right to access, correct or delete their information, and to opt out of targeted advertising. You can exercise these rights in the same way, wherever you live. Refusing advertising cookies opts you out of targeted advertising. We will not treat you differently for using your rights."
+    },
+    {
+      "type": "h2",
+      "content": "11. Minors"
+    },
+    {
+      "type": "p",
+      "content": "Our websites and services are not intended for children under 14, and we do not knowingly collect their personal information without the consent of a parent or guardian. If you believe a child has given us personal information, contact us and we will delete it."
+    },
+    {
+      "type": "p",
+      "content": "The CodeBoxx Forge and its companion apps are for people aged 18 and over."
+    },
+    {
+      "type": "h2",
+      "content": "12. Links to other websites"
+    },
+    {
+      "type": "p",
+      "content": "Our websites contain links to websites we do not control, such as those of our financing partners. Their privacy practices are governed by their own policies."
+    },
+    {
+      "type": "h2",
+      "content": "13. Changes to this policy"
+    },
+    {
+      "type": "p",
+      "content": "We may update this policy from time to time. The date at the top shows when it was last updated. If we make significant changes, we will post a notice on our websites."
+    },
+    {
+      "type": "h2",
+      "content": "14. Contact us"
+    },
+    {
+      "type": "p",
+      "content": [
+        "For any question about this policy or your personal information, contact our person in charge of the protection of personal information at ",
+        {
+          "label": "info@codeboxx.com",
+          "href": "mailto:info@codeboxx.com"
+        },
+        " or by mail at the address in section 2."
+      ]
+    }
+  ]
 }

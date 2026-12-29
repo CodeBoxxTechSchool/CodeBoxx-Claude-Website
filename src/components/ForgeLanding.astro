@@ -24,6 +24,7 @@ import ForgeRooms from './forge/ForgeRooms.astro';
 import ForgeRouting from './forge/ForgeRouting.astro';
 import ForgeStage from './forge/ForgeStage.astro';
 import ForgeTheaterDoor from './forge/ForgeTheaterDoor.astro';
+import RichParagraph from './RichParagraph.astro';
 import Icon from './theater/Icon.astro';
 
 // `contactLabel`: the contact section's name in the chapter rail; the section itself (index 13)
@@ -441,6 +442,7 @@ const num = (id) => String(chapters.findIndex(([c]) => c === id) + 1).padStart(2
       <ForgeBrochure lang={lang} quiet />
       <p class="fg-note">{t.cta.note}</p>
       <p class="lb-small">{t.cta.europe}</p>
+      <RichParagraph p={t.cta.legal} lang={lang} class="fg-legal" />
     </div>
   </section>
 </div>

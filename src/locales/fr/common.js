@@ -53,6 +53,7 @@ export default {
     legal: [
       ['Politique de confidentialité', '/privacy-policy'],
       ['Conditions générales', '/terms-conditions'],
+      ['Conditions d’utilisation Forge', '/forge-terms-of-use'],
     ],
     copyright: 'Copyright © 2026 CodeBoxx Technology Corporation. Tous droits réservés.',
     // See common.js (EN): changing `consent` needs a new NEWSLETTER_CONSENT_VERSION.

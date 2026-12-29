@@ -178,6 +178,10 @@ const CRUMBS = {
   '/crewkit-forge-20/dive-deeper': ['Dive Deeper', 'Approfondir'],
   '/privacy-policy': ['Privacy Policy', 'Politique de confidentialité'],
   '/terms-conditions': ['Terms & Conditions', 'Conditions générales'],
+  '/forge-terms-of-use': [
+    'CodeBoxx Forge Terms of Use',
+    'Conditions d’utilisation de CodeBoxx Forge',
+  ],
   '/ai-newsletter': ['AI Newsletter', 'Infolettre IA'],
 };
 

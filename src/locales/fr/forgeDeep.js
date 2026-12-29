@@ -229,5 +229,13 @@ export default {
     body: 'Chaque résultat de cette page vient de CrewKit orchestrant une livraison native en IA. CodeBoxx Forge installe cette usine chez vous : local d’abord, entièrement à vous, gouvernée, avec votre code et vos données qui restent dans l’édifice.',
     primary: 'Réservez votre usine',
     secondary: 'Retour à CodeBoxx Forge',
+    // See the EN locale.
+    legal: [
+      'Consultez les ',
+      { label: 'Conditions d’utilisation de CodeBoxx Forge', href: '/forge-terms-of-use' },
+      ' et la ',
+      { label: 'Politique de confidentialité', href: '/privacy-policy' },
+      '.',
+    ],
   },
 };

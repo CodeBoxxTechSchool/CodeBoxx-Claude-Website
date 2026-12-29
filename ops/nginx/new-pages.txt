@@ -107,6 +107,7 @@
 /crewkit-forge-20/dive-deeper/
 /faq/
 /financing/
+/forge-terms-of-use/
 /fr/
 /fr/academie/
 /fr/ai-done-right/
@@ -211,6 +212,7 @@
 /fr/blogue/will-ai-make-accountants-expendable-here-s-the-better-question-to-ask/
 /fr/carrieres/
 /fr/conditions-generales/
+/fr/conditions-utilisation-forge/
 /fr/crewkit-forge-20/
 /fr/crewkit-forge-20/approfondir/
 /fr/etudes-de-cas/

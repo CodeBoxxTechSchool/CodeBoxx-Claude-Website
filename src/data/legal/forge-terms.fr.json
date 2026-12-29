@@ -1,0 +1,1490 @@
+{
+  "source": "FR twin of forge-terms.json (traduction du 2026-12-29, révisée).",
+  "version": "1.0",
+  "effectiveDate": "29 décembre 2026",
+  "blocks": [
+    {
+      "type": "h2",
+      "id": "power-and-responsibility",
+      "content": "Pouvoir et responsabilité"
+    },
+    {
+      "type": "p",
+      "content": [
+        {
+          "bold": "Une CodeBoxx Forge met un pouvoir immense entre les mains de son Propriétaire. CodeBoxx fournit ce pouvoir et en assure l’entretien. L’utiliser légalement, en toute sécurité et pour le bien relève de la responsabilité du Propriétaire."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "content": "La Forge peut planifier, écrire, tester et exécuter des logiciels avec peu d’effort humain. CodeBoxx ne choisit pas ce à quoi sert la Forge, ne dirige pas son travail et ne surveille pas le contenu de ce travail. C’est le Propriétaire qui choisit, qui dirige et qui approuve."
+    },
+    {
+      "type": "p",
+      "content": "En utilisant une Forge, le Propriétaire accepte :"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        [
+          "de respecter les engagements ",
+          {
+            "bold": "AIDoneRight"
+          },
+          " énoncés à l’article 2 ;"
+        ],
+        "de faire passer la sécurité, la dignité et le bien des personnes avant la vitesse, le coût ou la commodité ;",
+        "de veiller à ce qu’un être humain demeure responsable de tout ce que fait la Forge."
+      ]
+    },
+    {
+      "type": "p",
+      "content": "Il s’agit d’un partage des responsabilités, et non d’une façon de se cacher derrière une machine. CodeBoxx répond de ce qu’elle conçoit, livre et entretient. Le Propriétaire répond de ce qu’il demande à la Forge de faire, de ce qu’il approuve et de ce qu’il met dans le monde. Ni l’un ni l’autre ne peut dire « c’est l’IA qui l’a fait »."
+    },
+    {
+      "type": "table",
+      "head": ["Domaine", "CodeBoxx répond de", "Le Propriétaire répond de"],
+      "rows": [
+        [
+          "La machine",
+          "La conception, l’assemblage, les consignes de sécurité, la garantie limitée sur le matériel",
+          "L’emplacement, l’alimentation électrique, la ventilation, l’accès physique et l’utilisation quotidienne sécuritaire"
+        ],
+        [
+          "Forge OS et les mises à jour",
+          "Les mises à jour signées, les correctifs de sécurité, le retour arrière automatique",
+          "L’installation des mises à jour de sécurité et les réglages de protection qu’il choisit"
+        ],
+        [
+          "Les modèles d’IA",
+          "Le choix, l’octroi de licences et la liste des modèles que CodeBoxx installe",
+          "Les modèles que le Propriétaire ajoute et les fournisseurs externes qu’il active"
+        ],
+        [
+          "Les agents",
+          "Le fonctionnement, conforme à la documentation, des réglages d’autonomie, des approbations et des commandes d’arrêt",
+          "Le choix du niveau d’autonomie et du réglage d’approbation, la supervision, l’approbation et l’arrêt"
+        ],
+        [
+          "Les Extrants",
+          "La fourniture au Propriétaire des outils pour les examiner et les tester",
+          "Leur examen, leur mise à l’essai, leur utilisation et leur effet sur autrui"
+        ],
+        [
+          "Les données et les personnes",
+          "La sécurité des services que CodeBoxx exploite et l’utilisation des données uniquement selon les instructions reçues",
+          "Le droit d’utiliser les données, ainsi que tout avis ou consentement dû aux personnes"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "content": "1. Les présentes Conditions"
+    },
+    {
+      "type": "h3",
+      "content": "1.1 Ce qu’elles couvrent."
+    },
+    {
+      "type": "p",
+      "content": "Les présentes Conditions régissent l’utilisation :"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        [
+          "de la ",
+          {
+            "bold": "Forge"
+          },
+          " : l’appareil CodeBoxx Forge, aussi appelé CrewKit Forge, dans sa révision K et ses versions ultérieures ;"
+        ],
+        [
+          "de ",
+          {
+            "bold": "Forge OS"
+          },
+          " : le système d’exploitation, CrewKit, les agents et les outils qui y sont installés ;"
+        ],
+        [
+          "des ",
+          {
+            "bold": "Applications compagnons"
+          },
+          " : l’application mobile Forge, la console Web, l’outil en ligne de commande, la visualisation et le contrôle à distance, ainsi que toute application pour casque ;"
+        ],
+        [
+          "des ",
+          {
+            "bold": "Expériences"
+          },
+          " : Call CodeBoxx, la Passerelle quantique, les démonstrations, le configurateur en ligne et les autres services offerts autour de la Forge."
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "content": [
+        {
+          "bold": "1.2 Qui elles lient."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        [
+          "Le ",
+          {
+            "bold": "Propriétaire"
+          },
+          " est l’entreprise ou la personne nommée dans le Bon de commande, ou liée à la Forge lors de la cérémonie d’accueil."
+        ],
+        [
+          "Un ",
+          {
+            "bold": "Utilisateur"
+          },
+          " est toute personne que le Propriétaire autorise à utiliser la Forge ou une Application compagnon. Le Propriétaire répond des actes de ses Utilisateurs comme des siens."
+        ],
+        [
+          "Un ",
+          {
+            "bold": "Visiteur"
+          },
+          " est toute personne qui utilise une Application compagnon sans Forge jumelée, ou qui participe à une démonstration. Seuls les articles 1, 7, 8, 9, 10, 12 et 13 s’appliquent aux Visiteurs."
+        ],
+        [
+          {
+            "bold": "CodeBoxx"
+          },
+          " est CodeBoxx Technology Corporation, une société du Delaware."
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "1.3 Comment elles sont acceptées."
+    },
+    {
+      "type": "p",
+      "content": "Le Propriétaire les accepte en signant un Bon de commande qui renvoie aux présentes Conditions, en cochant la case d’acceptation lorsqu’il paie une commande en ligne, ou en les acceptant à l’écran lors de la cérémonie d’accueil. Les Utilisateurs et les Visiteurs les acceptent à l’écran lors de la première connexion, du premier jumelage ou du premier lancement. Toute personne qui accepte au nom d’une entreprise confirme qu’elle a le pouvoir de le faire."
+    },
+    {
+      "type": "h3",
+      "content": "1.4 Leur articulation avec le Contrat client."
+    },
+    {
+      "type": "p",
+      "content": [
+        "Le Contrat-cadre client et ses Bons de commande (le ",
+        {
+          "bold": "Contrat client"
+        },
+        ") couvrent le prix, le paiement, la livraison, les retours, les périodes de garantie, le soutien, les niveaux de service et les limites de responsabilité. Les présentes Conditions couvrent la façon dont la Forge est utilisée. En cas de conflit entre les deux, le Contrat client prévaut. Les articles 2, 5 et 7 font exception : seul un document signé qui nomme l’article peut les modifier. Les termes portant la majuscule qui ne sont pas définis ici, comme Documentation et Bon de commande, ont le sens que leur donne le Contrat client."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "1.5 Âge."
+    },
+    {
+      "type": "p",
+      "content": "Les Utilisateurs et les Visiteurs doivent avoir au moins 18 ans. Les apprenants de CodeBoxx Académie sont couverts par leur contrat d’inscription."
+    },
+    {
+      "type": "h2",
+      "content": "2. Les engagements AIDoneRight du Propriétaire"
+    },
+    {
+      "type": "h3",
+      "content": "2.1 La norme."
+    },
+    {
+      "type": "p",
+      "content": [
+        "AIDoneRight est la norme d’IA sous responsabilité humaine publiée par CodeBoxx. Les présentes Conditions renvoient à la version 2.1, la « Verifiable Edition », publiée le 31 octobre 2026. Elle est présentée à l’adresse ",
+        {
+          "label": "codeboxx.ai/fr/ai-done-right",
+          "href": "https://codeboxx.ai/fr/ai-done-right/"
+        },
+        ", et le texte intégral est ",
+        {
+          "label": "offert en format PDF",
+          "href": "https://codeboxx.ai/docs/AI-Done-Right-v2.1.pdf"
+        },
+        "."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "2.2 Les engagements."
+    },
+    {
+      "type": "p",
+      "content": "Le Propriétaire prend les engagements suivants pour tout ce qu’il construit, exploite ou publie avec une Forge. Chaque numéro correspond à l’article de la norme dont l’engagement est tiré."
+    },
+    {
+      "type": "table",
+      "head": ["#", "Engagement", "En pratique"],
+      "rows": [
+        [
+          "1",
+          [
+            {
+              "bold": "Nommer une personne"
+            }
+          ],
+          "Une personne nommément désignée est responsable de la Forge et a le pouvoir de l’arrêter"
+        ],
+        [
+          "2",
+          [
+            {
+              "bold": "Dire à quoi elle sert"
+            }
+          ],
+          "Chaque système d’IA a une finalité écrite et une liste des usages auxquels il ne doit pas servir"
+        ],
+        [
+          "3",
+          [
+            {
+              "bold": "Protéger les personnes"
+            }
+          ],
+          "Aucun système d’IA n’influence de façon importante une décision concernant l’emploi, le crédit, le logement, l’éducation, la santé, l’assurance, les services essentiels ou la situation juridique d’une personne sans une évaluation d’impact préalable et un être humain qui peut changer l’issue"
+        ],
+        [
+          "4",
+          [
+            {
+              "bold": "Tenir un inventaire"
+            }
+          ],
+          "Les modèles, les agents et les systèmes connectés sont répertoriés et ont un responsable"
+        ],
+        [
+          "5",
+          [
+            {
+              "bold": "Respecter les droits"
+            }
+          ],
+          "Seuls les données, le code et les modèles que le Propriétaire a le droit d’utiliser entrent dans la Forge"
+        ],
+        [
+          "6",
+          [
+            {
+              "bold": "Tenir des registres"
+            }
+          ],
+          "Le Propriétaire décide combien de temps les requêtes, les extrants et les journaux sont conservés, et les préserve lorsque la loi l’exige"
+        ],
+        [
+          "7",
+          [
+            {
+              "bold": "Connaître les fournisseurs"
+            }
+          ],
+          "Les fournisseurs d’IA externes ne sont activés qu’après la lecture et l’acceptation de leurs conditions"
+        ],
+        [
+          "8",
+          [
+            {
+              "bold": "Garder un être humain au point de contrôle"
+            }
+          ],
+          "Les agents travaillent dans les limites fixées par des personnes, les Actions à incidence importante sont approuvées comme le prévoit l’article 5.2, et quelqu’un peut toujours arrêter les agents"
+        ],
+        [
+          "9",
+          [
+            {
+              "bold": "La sécuriser"
+            }
+          ],
+          "Authentification robuste, accès minimal, mises à jour de sécurité rapides"
+        ],
+        [
+          "10",
+          [
+            {
+              "bold": "La plafonner"
+            }
+          ],
+          "Des limites de dépenses et d’utilisation sont fixées et surveillées"
+        ],
+        [
+          "11",
+          [
+            {
+              "bold": "Informer les gens"
+            }
+          ],
+          "Les gens savent quand ils ont affaire à une IA, et le contenu synthétique est étiqueté lorsque la loi ou la norme l’exige"
+        ],
+        [
+          "12",
+          [
+            {
+              "bold": "La vérifier"
+            }
+          ],
+          "Les extrants sont testés avant leur publication et surveillés par la suite"
+        ],
+        [
+          "13",
+          [
+            {
+              "bold": "Conserver la preuve"
+            }
+          ],
+          "Le Propriétaire peut démontrer comment il respecte ces engagements si une préoccupation sérieuse survient"
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "2.3 Leur force."
+    },
+    {
+      "type": "p",
+      "content": "Les engagements 1, 3, 5, 8 et 11 sont des obligations strictes. Pour les autres, le Propriétaire prendra des mesures raisonnables, proportionnées au risque de ce qu’il fait. La pleine conformité à la norme est encouragée. Elle n’est pas une condition pour posséder une Forge."
+    },
+    {
+      "type": "h3",
+      "content": "2.4 Le label."
+    },
+    {
+      "type": "p",
+      "content": "Posséder une Forge ne donne pas droit au label #AIDoneRight. Le Propriétaire ne peut utiliser le label que pour un système qui satisfait aux exigences du label énoncées dans la cinquième partie de la norme."
+    },
+    {
+      "type": "h3",
+      "content": "2.5 La loi d’abord."
+    },
+    {
+      "type": "p",
+      "content": "Lorsque la loi ou les règles du secteur d’activité du Propriétaire exigent davantage qu’AIDoneRight, elles s’appliquent. Le respect de ces engagements ne remplace pas un avis juridique."
+    },
+    {
+      "type": "h3",
+      "content": "2.6 Nouvelles versions."
+    },
+    {
+      "type": "p",
+      "content": "Une nouvelle version de la norme s’applique 90 jours après l’avis donné par CodeBoxx. Une modification qui ajoute une obligation stricte attend le prochain renouvellement du Propriétaire, à moins que la loi ne l’exige plus tôt."
+    },
+    {
+      "type": "h3",
+      "content": "2.7 La personne responsable chez CodeBoxx."
+    },
+    {
+      "type": "p",
+      "content": "Pour les services d’IA que CodeBoxx exploite pour le Propriétaire, y compris le Nuage privé, la personne responsable est Nicolas Genest, fondateur et chef de la direction. CodeBoxx en avise le Propriétaire dans les 30 jours en cas de changement."
+    },
+    {
+      "type": "h2",
+      "content": "3. L’appareil"
+    },
+    {
+      "type": "h3",
+      "content": "3.1 Ce que reçoit le Propriétaire."
+    },
+    {
+      "type": "p",
+      "content": "Chaque Forge est fabriquée sur commande. La configuration livrée est celle du Bon de commande : le cube et son socle, cinq écrans tactiles, une alimentation secourue par batteries et des cartouches coulissantes pour le Calcul, l’Inférence et, si elle est commandée, la Passerelle quantique. Les chiffres de performance, de bruit, de poids et d’autonomie des batteries figurant dans les brochures sont des cibles ou des estimations tant qu’ils n’ont pas été mesurés sur l’appareil livré."
+    },
+    {
+      "type": "h3",
+      "content": "3.2 Calcul."
+    },
+    {
+      "type": "p",
+      "content": "La puissance de calcul de la Forge repose sur du matériel de fabricants externes. CodeBoxx les choisit et peut les changer (article 3.4)."
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "Ces fabricants ne sont pas parties aux présentes Conditions ; ils ne cautionnent pas la Forge et ne l’exploitent pas.",
+        "Les logiciels propres à un fabricant présents sur ce matériel sont utilisés selon son contrat de licence d’utilisateur final. La licence accompagne la Documentation, et le Propriétaire l’accepte avec les présentes Conditions.",
+        "Le Propriétaire a un seul point de contact. Pendant la période de garantie, CodeBoxx reçoit la réclamation, traite avec le fabricant et effectue ou organise la réparation.",
+        "Toute garantie plus longue d’un fabricant est transmise au Propriétaire dans la mesure où le fabricant le permet."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "3.3 Garantie."
+    },
+    {
+      "type": "p",
+      "content": "La garantie limitée de CodeBoxx sur le matériel figure dans le Contrat client, et rien dans les présentes ne la réduit. Elle ne couvre pas les dommages causés par :"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "un accident, une mauvaise utilisation, la négligence, des liquides, un incendie ou des événements électriques hors des spécifications de l’emplacement ;",
+        "une utilisation hors des limites électriques, de température ou de ventilation indiquées dans la Documentation ;",
+        "des réparations, des modifications ou des pièces ajoutées que CodeBoxx n’a pas effectuées ou approuvées ;",
+        "l’usure normale qui ne nuit pas au fonctionnement."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "3.4 Changements de composants."
+    },
+    {
+      "type": "p",
+      "content": "En vertu de la politique de révision CodeBoxx, CodeBoxx peut remplacer tout composant par un autre de capacité équivalente ou supérieure, avant la livraison ou lors d’une réparation."
+    },
+    {
+      "type": "h3",
+      "content": "3.5 Emplacement et installation."
+    },
+    {
+      "type": "p",
+      "content": "Une Forge peut peser environ 450 à 690 kg (990 à 1 520 lb) une fois installée et nécessite deux circuits électriques dédiés. Le Propriétaire fournit un plancher, des circuits, une ventilation et un espace dégagé conformes au guide de préparation de l’emplacement. Seuls CodeBoxx ou un installateur qu’elle autorise peuvent installer, soulever ou déplacer une Forge."
+    },
+    {
+      "type": "h3",
+      "content": "3.6 Utilisation sécuritaire."
+    },
+    {
+      "type": "p",
+      "content": "Le Propriétaire veillera à ce que :"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "les consignes de sécurité de la Documentation soient suivies et les étiquettes de sécurité restent en place ;",
+        "les évents restent dégagés et les liquides soient tenus loin de la Forge et de son socle ;",
+        "personne n’ouvre les blocs d’alimentation ni les modules de batteries ;",
+        "seules des personnes formées par CodeBoxx insèrent ou retirent les cartouches ;",
+        "la Forge soit éteinte, les personnes soient tenues à distance et CodeBoxx soit appelée immédiatement en présence de fumée, d’une chaleur ou d’une odeur inhabituelle, d’une batterie gonflée ou qui fuit, d’un choc ou d’un picotement électrique, ou de dommages visibles. En cas d’incendie ou d’urgence, appelez d’abord les services d’urgence."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "3.7 Aucun usage dont dépend la vie."
+    },
+    {
+      "type": "p",
+      "content": "La Forge n’est pas tolérante aux pannes. Elle ne doit pas être utilisée là où une défaillance pourrait causer la mort, des blessures ou des dommages graves aux biens ou à l’environnement. Il s’agit par exemple du maintien des fonctions vitales, des instruments médicaux, du contrôle de véhicules ou d’aéronefs, des installations nucléaires, des armes et des services d’urgence."
+    },
+    {
+      "type": "h3",
+      "content": "3.8 Sauvegardes et disques."
+    },
+    {
+      "type": "p",
+      "content": "Le Propriétaire tient des sauvegardes à jour, dont au moins une copie de son code source hors de la Forge. Il sauvegarde et retire ses données avant qu’un appareil ou un disque quitte les lieux. Le Contrat client traite de l’effacement sécurisé et de la conservation des disques défaillants."
+    },
+    {
+      "type": "h3",
+      "content": "3.9 Altération."
+    },
+    {
+      "type": "p",
+      "content": "Neutraliser un dispositif de protection, modifier un micrologiciel signé ou retirer une étiquette de sécurité met fin à la garantie pour tout problème qui en résulte. Le Propriétaire est responsable du préjudice ainsi causé."
+    },
+    {
+      "type": "h3",
+      "content": "3.10 Déplacement, exportation et vente."
+    },
+    {
+      "type": "p",
+      "content": "La Forge contient des accélérateurs d’IA et du chiffrement soumis au contrôle des exportations. Elle ne peut quitter le pays d’installation sans la confirmation écrite de CodeBoxx. Le Propriétaire qui vend sa Forge en effacera le contenu, en avisera CodeBoxx et transmettra les présentes Conditions. Le nouveau Propriétaire doit les accepter avant que Forge OS soit activé."
+    },
+    {
+      "type": "h2",
+      "content": "4. Où l’IA s’exécute"
+    },
+    {
+      "type": "h3",
+      "content": "4.1 Local d’abord, privé ensuite, modèles de pointe en dernier."
+    },
+    {
+      "type": "p",
+      "content": "La Forge répond à une requête à l’un de trois endroits :"
+    },
+    {
+      "type": "table",
+      "head": ["Palier", "Où il s’exécute", "Qui l’exploite", "Conditions applicables"],
+      "rows": [
+        [
+          [
+            {
+              "bold": "1. Modèles locaux"
+            }
+          ],
+          "Sur la Forge, dans les locaux du Propriétaire",
+          "Le Propriétaire",
+          "Les présentes Conditions et la licence de chaque modèle répertoriée dans la Documentation"
+        ],
+        [
+          [
+            {
+              "bold": "2. Nuage privé"
+            }
+          ],
+          "Sur une infrastructure gérée par CodeBoxx",
+          "CodeBoxx",
+          "Les présentes Conditions et le Contrat client, y compris ses modalités de traitement des données"
+        ],
+        [
+          [
+            {
+              "bold": "3. Modèles de pointe"
+            }
+          ],
+          "Dans le nuage d’un fournisseur externe",
+          "Le fournisseur que le Propriétaire a choisi",
+          "Les conditions propres au fournisseur, que le Propriétaire accepte directement, les présentes Conditions et l’Annexe A"
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "4.2 Le Propriétaire contrôle l’acheminement."
+    },
+    {
+      "type": "p",
+      "content": "L’administrateur du Propriétaire décide quels paliers peuvent être utilisés, pour quel travail et jusqu’à quel coût. Le Nuage privé est fourni avec la Forge et est activé par défaut. Tant qu’il est activé, la Forge peut lui envoyer du travail, avec les requêtes, le code et les fichiers que ce travail nécessite. L’administrateur peut le désactiver en tout temps dans les Paramètres. Les Modèles de pointe restent désactivés jusqu’à ce que l’administrateur connecte le compte du Propriétaire auprès d’un fournisseur. Chaque requête qui quitte la Forge est consignée dans son registre d’audit. Si un palier est désactivé ou injoignable, certains travaux peuvent être plus lents, moins performants ou indisponibles."
+    },
+    {
+      "type": "h3",
+      "content": "4.3 Modèles locaux."
+    },
+    {
+      "type": "p",
+      "content": "Il s’agit de modèles à poids ouverts créés par des tiers. Leurs éditeurs les fournissent tels quels."
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "Aucun fournisseur externe ne filtre ce que l’on demande à un Modèle local ni ce qu’il répond. Les politiques, les approbations et la supervision du Propriétaire sont la principale protection.",
+        "Le Propriétaire est responsable de tout modèle qu’il ajoute, ajuste ou reconfigure, ainsi que de la licence de ce modèle."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "4.4 Nuage privé."
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx exploite des modèles à poids ouverts pour les Propriétaires de Forge sur une infrastructure qu’elle gère."
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "Plusieurs Propriétaires partagent cette capacité. Les requêtes de chaque Propriétaire sont tenues séparées de celles de tous les autres.",
+        "CodeBoxx utilise une requête uniquement pour y répondre, sécuriser le service et mesurer l’utilisation.",
+        "À moins que le Propriétaire n’en décide autrement, les requêtes et les extrants ne sont pas conservés une fois la réponse transmise. Le Propriétaire peut choisir de les conserver jusqu’à 30 jours et peut modifier ce choix en tout temps.",
+        "Les relevés d’utilisation, qui ne contiennent ni requêtes ni extrants, sont conservés pendant 12 mois."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "4.5 Modèles de pointe."
+    },
+    {
+      "type": "p",
+      "content": "Le Propriétaire accède à un Modèle de pointe au moyen de son propre compte auprès du fournisseur. Le Propriétaire :"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "conclut un contrat avec le fournisseur et le paie directement ;",
+        "respecte les conditions du fournisseur et l’Annexe A ;",
+        "protège ses clés d’accès et ne partage ni ne revend l’accès."
+      ]
+    },
+    {
+      "type": "p",
+      "content": "Chaque fournisseur est indépendant de CodeBoxx. Il peut modifier, limiter, suspendre ou retirer son service, et il traite les données qui lui sont envoyées selon ses propres conditions. CodeBoxx n’est pas responsable du service, des réponses ni des décisions d’un fournisseur."
+    },
+    {
+      "type": "h3",
+      "content": "4.6 Aucun entraînement avec le contenu du Propriétaire."
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx n’utilise pas les requêtes, le code, les données ni les Extrants du Propriétaire pour entraîner ou ajuster un modèle. La seule exception est une autorisation écrite distincte, signée à cette seule fin. Ce qu’un fournisseur externe peut faire du contenu du Propriétaire dépend du contrat entre le Propriétaire et ce fournisseur. Le Propriétaire devrait choisir un forfait d’entreprise qui exclut l’entraînement."
+    },
+    {
+      "type": "h3",
+      "content": "4.7 Les modèles changent."
+    },
+    {
+      "type": "p",
+      "content": "Les modèles sont mis à jour, remplacés et retirés, et une même requête peut recevoir plus tard une réponse différente. Le Propriétaire peut conserver une version fixe d’un Modèle local lorsque la Documentation l’offre, et testera de nouveau les travaux importants après un changement."
+    },
+    {
+      "type": "h3",
+      "content": "4.8 Qui paie l’utilisation."
+    },
+    {
+      "type": "p",
+      "content": "L’utilisation du Nuage privé est facturée comme l’indique le Bon de commande. Le Propriétaire paie l’utilisation qu’il permet, jusqu’aux plafonds qu’il fixe. Au-delà d’un plafond, CodeBoxx ne facture que ce que le Propriétaire approuve. Les frais des Modèles de pointe concernent le Propriétaire et le fournisseur, même lorsqu’ils découlent du travail d’un agent."
+    },
+    {
+      "type": "h2",
+      "content": "5. Les agents et l’approbation humaine"
+    },
+    {
+      "type": "h3",
+      "content": "5.1 Le Propriétaire décide jusqu’où les agents peuvent aller."
+    },
+    {
+      "type": "p",
+      "content": "Forge OS offre quatre niveaux d’autonomie, de A0 (des personnes approuvent chaque jalon) à A3 (les agents mènent une tâche à bien par eux-mêmes). Le choix du niveau, et des personnes autorisées à le changer, est la décision et la responsabilité du Propriétaire."
+    },
+    {
+      "type": "h3",
+      "content": "5.2 Actions à incidence importante et Approbation systématique."
+    },
+    {
+      "type": "p",
+      "content": [
+        "Une ",
+        {
+          "bold": "Action à incidence importante"
+        },
+        " est tout ce que fait un agent qui est visible de l’extérieur, important sur le plan financier, juridiquement contraignant, destructeur ou irréversible. Cela comprend :"
+      ]
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "envoyer ou publier quoi que ce soit hors de l’organisation du Propriétaire ;",
+        "déplacer de l’argent, dépenser au-delà d’une limite fixée par le Propriétaire ou engager le Propriétaire par contrat ;",
+        "mettre un logiciel en production ;",
+        "supprimer ou écraser des données de production ou des documents officiels ;",
+        "modifier qui a accès à quoi."
+      ]
+    },
+    {
+      "type": "p",
+      "content": [
+        "L’",
+        {
+          "bold": "Approbation systématique"
+        },
+        " est un réglage de la Forge. Elle est activée à la livraison de la Forge. Seule une personne autorisée par le Propriétaire peut la modifier."
+      ]
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        [
+          {
+            "bold": "Activée :"
+          },
+          " une personne ayant le pouvoir voulu approuve chaque Action à incidence importante, à tous les niveaux d’autonomie, de A0 à A3."
+        ],
+        [
+          {
+            "bold": "Désactivée :"
+          },
+          " le niveau d’autonomie et les règles du Propriétaire déterminent quelles Actions à incidence importante attendent une personne."
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "content": "Désactiver l’Approbation systématique est la décision du Propriétaire, et le Propriétaire est responsable de ce que les agents font ensuite sans approbation. Ce choix s’écarte de la clause 8.3 d’AIDoneRight : un système exploité de cette façon ne peut donc pas porter le label #AIDoneRight. Il ne supprime ni l’examen humain prévu à l’article 7.2 ni aucune approbation exigée par la loi. Un agent ne peut jamais donner une approbation à la place d’une personne."
+    },
+    {
+      "type": "h3",
+      "content": "5.3 Une approbation est une décision."
+    },
+    {
+      "type": "p",
+      "content": "Une approbation donnée à l’écran, de vive voix, dans une Application compagnon ou en ligne de commande est la décision du Propriétaire. La personne qui approuve est censée comprendre ce qu’elle approuve et refuser en cas de doute."
+    },
+    {
+      "type": "h3",
+      "content": "5.4 La parole d’un agent n’est pas une preuve."
+    },
+    {
+      "type": "p",
+      "content": "Les agents peuvent rapporter inexactement ce qu’ils ont fait, ce qui a échoué ou ce qui peut être récupéré. Le Propriétaire se fie aux tests, aux journaux et à l’état réel de ses systèmes, et non au compte rendu d’un agent."
+    },
+    {
+      "type": "h3",
+      "content": "5.5 Quelqu’un peut toujours l’arrêter."
+    },
+    {
+      "type": "p",
+      "content": "Pendant que des agents travaillent, le Propriétaire s’assure qu’au moins une personne joignable sait comment les mettre en pause ou les arrêter. La Documentation explique comment faire."
+    },
+    {
+      "type": "h3",
+      "content": "5.6 Systèmes connectés."
+    },
+    {
+      "type": "p",
+      "content": "Lorsque le Propriétaire connecte la Forge à ses dépôts, à ses comptes infonuagiques, à son courriel ou à d’autres systèmes, il ne donne aux agents que l’accès nécessaire au travail. Il est responsable de cet accès et de ce qui en est fait."
+    },
+    {
+      "type": "h3",
+      "content": "5.7 Ce que le Propriétaire construit lui appartient."
+    },
+    {
+      "type": "p",
+      "content": "Les applications construites ou hébergées sur une Forge sont les produits du Propriétaire. Le Propriétaire est responsable envers les personnes qui les utilisent, y compris à l’égard de toute obligation que les lois sur l’IA, la protection des renseignements personnels, la consommation ou la sécurité des produits imposent à leur fabricant ou à leur exploitant."
+    },
+    {
+      "type": "h3",
+      "content": "5.8 Les agents sont des IA, pas des personnes."
+    },
+    {
+      "type": "p",
+      "content": "Les agents d’une Forge peuvent avoir un nom, une voix et un profil. Ce sont des logiciels, et la Forge les identifie comme des IA. Le Propriétaire ne les présentera à personne comme des êtres humains."
+    },
+    {
+      "type": "h2",
+      "content": "6. Extrants"
+    },
+    {
+      "type": "h3",
+      "content": "6.1 Le Propriétaire en est propriétaire."
+    },
+    {
+      "type": "p",
+      "content": [
+        "Les ",
+        {
+          "bold": "Extrants"
+        },
+        " sont le code, les documents, les designs et les autres éléments que la Forge produit pour le Propriétaire. Entre CodeBoxx et le Propriétaire, ce dernier conserve tous les droits sur ce qu’il fournit et est propriétaire des Extrants. CodeBoxx cède au Propriétaire tous les droits qu’elle pourrait avoir sur ceux-ci. CodeBoxx conserve ses droits sur la Forge, sur Forge OS et sur les outils et gabarits qui les accompagnent."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "6.2 Limites de cette propriété."
+    },
+    {
+      "type": "p",
+      "content": "Les Extrants peuvent ressembler à des éléments produits pour d’autres ou à des œuvres existantes. Ils peuvent comprendre du code source ouvert assorti de sa propre licence, et la loi pourrait ne pas les protéger en totalité par le droit d’auteur."
+    },
+    {
+      "type": "h3",
+      "content": "6.3 Ils peuvent être erronés."
+    },
+    {
+      "type": "p",
+      "content": "Les Extrants peuvent contenir des erreurs, des faits inventés, des failles de sécurité, des biais ou des informations périmées, même lorsqu’ils semblent achevés et sûrs d’eux. Avant de se fier à des Extrants ou de les publier, le Propriétaire les examinera et les testera à un degré adapté au risque. Les faits, les chiffres et les citations sont vérifiés auprès d’une source fiable. La Documentation décrit les limites connues des modèles que CodeBoxx installe."
+    },
+    {
+      "type": "h3",
+      "content": "6.4 Ils ne sont pas des conseils professionnels."
+    },
+    {
+      "type": "p",
+      "content": "Les Extrants ne remplacent pas un médecin, un avocat, un ingénieur, un comptable ou un autre professionnel autorisé à exercer."
+    },
+    {
+      "type": "h3",
+      "content": "6.5 Faire preuve d’honnêteté à leur sujet."
+    },
+    {
+      "type": "p",
+      "content": "Les Extrants ne peuvent être présentés comme l’œuvre d’un être humain lorsque cela induirait quelqu’un en erreur."
+    },
+    {
+      "type": "h3",
+      "content": "6.6 Limites fixées par les créateurs de modèles."
+    },
+    {
+      "type": "p",
+      "content": "Certains fournisseurs et certaines licences de modèles restreignent l’utilisation de leurs Extrants pour créer des modèles ou des services d’IA concurrents. L’Annexe A et la Documentation énumèrent les restrictions connues de CodeBoxx."
+    },
+    {
+      "type": "h2",
+      "content": "7. Utilisation acceptable"
+    },
+    {
+      "type": "h3",
+      "content": "7.1 Construire presque tout."
+    },
+    {
+      "type": "p",
+      "content": "La Forge peut servir à toute fin licite et constructive. Nul ne peut l’utiliser pour :"
+    },
+    {
+      "type": "table",
+      "head": ["Domaine", "Interdit"],
+      "rows": [
+        [
+          "Violence et armes",
+          "Concevoir, fabriquer ou utiliser des armes, y compris des armes biologiques, chimiques, radiologiques, nucléaires ou explosives ; planifier ou promouvoir la violence ou le terrorisme"
+        ],
+        [
+          "Enfants",
+          "Créer ou diffuser du contenu sexuel concernant des mineurs, ou leurrer, exploiter ou mettre en danger des mineurs"
+        ],
+        [
+          "Atteintes aux personnes",
+          "Encourager le suicide, l’automutilation ou les troubles alimentaires ; harceler, menacer ou exploiter quiconque ; créer du contenu sexuel ou intime d’une personne sans son consentement"
+        ],
+        [
+          "Cyberattaques",
+          "Créer ou exécuter des logiciels malveillants, ou s’introduire dans des systèmes, les perturber ou les balayer sans permission. Les tests de sécurité sont permis sur les systèmes qui appartiennent au Propriétaire ou qu’il a la permission écrite de tester"
+        ],
+        [
+          "Infrastructures essentielles",
+          "Attaquer ou perturber les systèmes d’électricité, d’eau, de santé, de transport, de finance, de communications ou de vote"
+        ],
+        [
+          "Surveillance",
+          "Suivre, profiler ou identifier des personnes illégalement ; constituer des bases de données de visages sans consentement ; attribuer une note sociale aux personnes ; déduire les émotions au travail ou à l’école, sauf pour des raisons médicales ou de sécurité ; prédire la criminalité à partir de traits personnels"
+        ],
+        [
+          "Tromperie",
+          "Commettre une fraude, de l’hameçonnage ou une usurpation d’identité ; publier de faux avis ; répandre de la désinformation ; perturber des élections"
+        ],
+        [
+          "Droits d’autrui",
+          "Porter atteinte à la propriété intellectuelle, ou utiliser des renseignements personnels ou confidentiels sans en avoir le droit"
+        ],
+        [
+          "Mesures de protection",
+          "Contourner ou désactiver les contrôles de sécurité, d’approbation, d’indication d’enregistrement, de mesure, de licence ou d’audit, autrement qu’au moyen d’un réglage offert par la Forge ; amener par la ruse un modèle à ignorer ses mesures de protection, sauf dans le cadre de tests autorisés des propres systèmes du Propriétaire"
+        ],
+        [
+          "Accès",
+          "Revendre ou partager sans permission l’accès à la Forge, au Nuage privé ou au service d’un fournisseur ; permettre l’utilisation par une personne visée par des sanctions ou dans un lieu sous embargo"
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "7.2 Usages à enjeux élevés."
+    },
+    {
+      "type": "p",
+      "content": "Certains usages touchent la santé, la situation juridique, l’emploi, le crédit, l’assurance, le logement, l’éducation, les prestations publiques ou le statut d’immigration d’une personne. Ils ne sont permis que si :"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "la loi les permet et le Propriétaire a réalisé une évaluation d’impact ;",
+        "une personne qualifiée examine le résultat avant qu’il soit utilisé et peut le changer ;",
+        "la personne touchée est informée que l’IA a été utilisée et peut demander qu’un être humain révise l’issue."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "7.3 La règle la plus stricte l’emporte."
+    },
+    {
+      "type": "p",
+      "content": "Lorsqu’une requête est envoyée à un Modèle de pointe, la politique d’utilisation du fournisseur s’applique en plus du présent article. S’ils diffèrent, la règle la plus stricte s’applique."
+    },
+    {
+      "type": "h3",
+      "content": "7.4 Si quelque chose tourne mal."
+    },
+    {
+      "type": "p",
+      "content": "Signalez toute mauvaise utilisation, tout Extrant préjudiciable ou inexact ou toute préoccupation de sécurité à safety@codeboxx.com. CodeBoxx consigne chaque signalement et y répond dans un délai de 5 jours ouvrables. CodeBoxx ne surveille pas le contenu du travail du Propriétaire. Elle agit en fonction des signalements, des demandes légales et des signaux techniques des services qu’elle exploite. CodeBoxx communiquera d’abord avec le Propriétaire, à moins que l’attente ne puisse causer un préjudice ou que la loi ne l’interdise."
+    },
+    {
+      "type": "h2",
+      "content": "8. Applications compagnons"
+    },
+    {
+      "type": "h3",
+      "content": "8.1 Licence."
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx accorde à chaque Utilisateur et à chaque Visiteur une licence personnelle, limitée, incessible et révocable lui permettant d’utiliser les Applications compagnons avec une Forge qu’il est autorisé à utiliser, ou pour explorer le produit. Les applications ne peuvent être copiées, revendues ni faire l’objet d’ingénierie inverse, sauf lorsque la loi le permet. La plupart des fonctions nécessitent une Forge jumelée et une connexion Internet."
+    },
+    {
+      "type": "h3",
+      "content": "8.2 Un appareil jumelé est une clé."
+    },
+    {
+      "type": "p",
+      "content": "Un téléphone, un casque ou un ordinateur jumelé peut approuver du travail, afficher les écrans de la Forge et en prendre le contrôle. Chaque Utilisateur :"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "verrouillera l’appareil et gardera ses renseignements de connexion confidentiels ;",
+        "n’approuvera ni ne se connectera jamais au nom de quelqu’un d’autre ;",
+        "avisera immédiatement l’administrateur du Propriétaire si l’appareil est perdu ou vendu. L’administrateur révoquera l’appareil à partir de la Forge."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "8.3 Déverrouillage par le visage et l’empreinte digitale."
+    },
+    {
+      "type": "p",
+      "content": "Le fabricant de l’appareil effectue ces vérifications sur l’appareil. CodeBoxx ne reçoit que le résultat, jamais les données d’empreinte ou de visage."
+    },
+    {
+      "type": "h3",
+      "content": "8.4 Visualisation et contrôle à distance."
+    },
+    {
+      "type": "p",
+      "content": "Ces fonctions peuvent afficher ou modifier du travail confidentiel de n’importe où. Les Utilisateurs ne s’en serviront que là où d’autres personnes ne peuvent ni voir ni intervenir, et seulement lorsque le Propriétaire l’a autorisé."
+    },
+    {
+      "type": "h3",
+      "content": "8.5 Les notifications peuvent échouer."
+    },
+    {
+      "type": "p",
+      "content": "Les alertes peuvent arriver en retard ou ne jamais arriver. Elles ne doivent pas être le seul moyen par lequel le Propriétaire apprend un événement touchant la sécurité des personnes, la sécurité informatique ou les activités essentielles de l’entreprise."
+    },
+    {
+      "type": "h3",
+      "content": "8.6 Expériences avec casque."
+    },
+    {
+      "type": "p",
+      "content": "Utilisez-les dans un espace dégagé et sûr, et suivez les consignes de sécurité et d’âge du fabricant du casque. Arrêtez si vous ne vous sentez pas bien. Ne les utilisez jamais en conduisant, en marchant dans la circulation ou en faisant fonctionner des machines."
+    },
+    {
+      "type": "h3",
+      "content": "8.7 Services d’autres entreprises."
+    },
+    {
+      "type": "p",
+      "content": "Une Application compagnon peut dépendre d’un fournisseur de services mobiles, d’un outil de réseau privé, d’un service d’appels vidéo ou d’une plateforme d’appareil. Leurs propres conditions et frais s’appliquent."
+    },
+    {
+      "type": "h3",
+      "content": "8.8 Applications provenant de l’App Store d’Apple."
+    },
+    {
+      "type": "p",
+      "content": "Pour toute Application compagnon obtenue auprès d’Apple :"
+    },
+    {
+      "type": "list",
+      "style": "number",
+      "items": [
+        "Les présentes Conditions lient vous et CodeBoxx, et non Apple. CodeBoxx est seule responsable de l’application et de son contenu.",
+        "La licence ne vise que les appareils de marque Apple que vous possédez ou contrôlez, comme le permettent les règles d’utilisation d’Apple. Le Partage familial et les achats en volume sont permis lorsque ces règles les autorisent.",
+        "CodeBoxx fournit l’entretien et le soutien, le cas échéant. Apple n’a aucune obligation de fournir l’un ou l’autre.",
+        "Si l’application n’est pas conforme à une garantie applicable, vous pouvez en aviser Apple, et Apple remboursera le prix payé pour l’application, le cas échéant. Dans la mesure permise par la loi, Apple n’a aucune autre obligation de garantie.",
+        "CodeBoxx, et non Apple, traite les réclamations concernant l’application. Cela comprend les réclamations relatives à la responsabilité du fait des produits, à la conformité légale ou réglementaire, à la protection du consommateur et à la protection des renseignements personnels.",
+        "CodeBoxx, et non Apple, traite toute réclamation selon laquelle l’application porte atteinte à la propriété intellectuelle de quelqu’un.",
+        "Vous confirmez que vous ne vous trouvez pas dans un pays visé par un embargo des États-Unis ou désigné par les États-Unis comme soutenant le terrorisme, et que vous ne figurez sur aucune liste américaine de parties interdites ou faisant l’objet de restrictions.",
+        "Vous respecterez les conditions d’autres entreprises qui s’appliquent lorsque vous utilisez l’application.",
+        "Apple et ses filiales sont des tiers bénéficiaires des présentes Conditions à l’égard de l’application. Une fois que vous acceptez les présentes Conditions, Apple peut les faire valoir contre vous."
+      ]
+    },
+    {
+      "type": "p",
+      "content": "Les questions, plaintes ou réclamations concernant une application sont adressées à CodeBoxx à l’adresse indiquée à l’article 13.7."
+    },
+    {
+      "type": "h2",
+      "content": "9. Les Expériences autour de la Forge"
+    },
+    {
+      "type": "h3",
+      "content": "9.1 Caméra, microphone et présence."
+    },
+    {
+      "type": "p",
+      "content": "La Forge a une caméra et des microphones pour que les gens puissent lui parler et tenir des appels vidéo. Un indicateur à l’écran signale quand l’un ou l’autre est actif, et les deux peuvent être coupés."
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "Le Propriétaire informe ses employés et ses invités que la Forge peut voir, entendre et détecter une présence, et obtient tout consentement exigé par la loi.",
+        "Nul ne peut cacher ou neutraliser l’indicateur, ni utiliser la Forge pour enregistrer des personnes à leur insu.",
+        "La reconnaissance de la voix ou du visage, lorsqu’elle est offerte, reste désactivée jusqu’à ce que le Propriétaire l’active. Le Propriétaire donne d’abord les avis et obtient les consentements qu’exigent les lois sur la protection des renseignements biométriques."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "9.2 Call CodeBoxx."
+    },
+    {
+      "type": "p",
+      "content": "Une seule pression lance un appel vidéo avec un membre de l’équipe CodeBoxx, selon les heures et les droits indiqués dans le Bon de commande."
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "La personne qui appelle voit ce qui sera envoyé avant l’envoi.",
+        "L’équipe CodeBoxx ne voit les écrans de la Forge que si la personne qui appelle y consent, et n’en prend le contrôle qu’après une approbation distincte et plus forte. Les deux peuvent être retirés à tout moment et prennent fin avec l’appel.",
+        "CodeBoxx n’enregistre pas un appel, à moins que les personnes présentes dans la pièce n’y consentent à l’écran.",
+        "L’équipe conseille. Les décisions et les approbations demeurent celles du Propriétaire.",
+        "Ce n’est pas un service d’urgence. En cas d’urgence, composez le numéro d’urgence local."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "9.3 Passerelle quantique."
+    },
+    {
+      "type": "p",
+      "content": "La Passerelle quantique est facultative et expérimentale. Les simulations s’exécutent sur la Forge. Les tâches envoyées à du matériel quantique vont à un fournisseur externe selon les conditions de ce fournisseur, et seulement après une approbation. Les résultats servent à l’exploration et ne constituent pas un fondement pour des décisions de production, à moins d’avoir été vérifiés de façon indépendante."
+    },
+    {
+      "type": "h3",
+      "content": "9.4 Aperçus."
+    },
+    {
+      "type": "p",
+      "content": "Les fonctions désignées comme aperçu, bêta ou aperçu de conception peuvent changer, échouer ou être retirées. Elles sont fournies sans garantie ni niveaux de service, et ne devraient pas servir à du travail de production ni à des données sensibles."
+    },
+    {
+      "type": "h3",
+      "content": "9.5 Démonstrations et configurateur."
+    },
+    {
+      "type": "p",
+      "content": "Les démonstrations offertes lors d’événements, dans des salles d’exposition ou en ligne peuvent utiliser du contenu scénarisé ou simulé et du matériel de préproduction. Les Visiteurs ne devraient pas saisir de renseignements personnels ou confidentiels dans un appareil de démonstration. Les prix, les caractéristiques et les dates de livraison présentés dans une démonstration ou dans le configurateur en ligne sont indicatifs jusqu’à la signature d’un Bon de commande."
+    },
+    {
+      "type": "h3",
+      "content": "9.6 Accompagnement, Académie et Solutions."
+    },
+    {
+      "type": "p",
+      "content": "Les services de formation, d’accompagnement et de réalisation ont leurs propres conditions dans le Contrat client ou le contrat d’inscription."
+    },
+    {
+      "type": "h2",
+      "content": "10. Données, vie privée et registres"
+    },
+    {
+      "type": "h3",
+      "content": "10.1 Tout reste chez le Propriétaire."
+    },
+    {
+      "type": "p",
+      "content": "Le code, les requêtes, les fichiers et les Extrants du Propriétaire appartiennent au Propriétaire et sont conservés sur la Forge. Ils ne la quittent que par :"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "le Nuage privé tant qu’il est activé, ou un Modèle de pointe que le Propriétaire a connecté (article 4.2) ;",
+        "les sauvegardes, les dépôts et les autres systèmes que le Propriétaire connecte ;",
+        "une Application compagnon utilisée par un Utilisateur autorisé ;",
+        "une séance de soutien ou un appel Call CodeBoxx que le Propriétaire approuve."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "10.2 Ce que CodeBoxx peut en faire."
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx utilise le contenu du Propriétaire uniquement pour fournir, sécuriser et soutenir les services que le Propriétaire utilise, ou lorsque la loi l’exige. Elle ne le vend pas, ne s’en sert pas à des fins publicitaires et n’entraîne pas de modèles avec celui-ci. Le personnel de CodeBoxx ne voit le contenu que lors d’une séance de soutien ou d’un appel que le Propriétaire approuve, ou lorsque c’est nécessaire pour résoudre un incident de sécurité dans un service que CodeBoxx exploite. Chaque accès est consigné, et le Propriétaire peut demander le journal."
+    },
+    {
+      "type": "h3",
+      "content": "10.3 Télémétrie."
+    },
+    {
+      "type": "p",
+      "content": "La Forge transmet à CodeBoxx l’état de l’appareil, les versions des logiciels, les résultats des mises à jour et les compteurs d’utilisation. Cela ne comprend ni code, ni requêtes, ni Extrants. Le Contrat client énumère chaque catégorie et ce qui peut être désactivé."
+    },
+    {
+      "type": "h3",
+      "content": "10.4 Renseignements personnels."
+    },
+    {
+      "type": "p",
+      "content": [
+        "Le Propriétaire décide pourquoi et comment les renseignements personnels sont traités sur sa Forge, et il lui incombe d’avoir un fondement juridique et de donner les avis. Lorsque CodeBoxx traite ces renseignements pour le Propriétaire, elle le fait selon les instructions du Propriétaire en vertu de l’Addenda sur le traitement des données. Pour les renseignements de compte et pour les Visiteurs, la ",
+        {
+          "label": "Politique de confidentialité de CodeBoxx",
+          "href": "https://codeboxx.ai/fr/politique-de-confidentialite/"
+        },
+        " s’applique."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "10.5 Données nécessitant des conditions particulières."
+    },
+    {
+      "type": "p",
+      "content": "Les dossiers de santé, les données de cartes de paiement, les données classifiées et les données techniques soumises au contrôle des exportations ne peuvent être envoyés au Nuage privé ou à un Modèle de pointe, à moins que le Bon de commande ne le permette expressément. Avant de travailler avec de telles données, le Propriétaire désactive le Nuage privé ou règle la Forge pour que ce travail reste sur les Modèles locaux."
+    },
+    {
+      "type": "h3",
+      "content": "10.6 Registres."
+    },
+    {
+      "type": "p",
+      "content": "La Forge tient un registre d’audit des requêtes, des approbations, des actions des agents, des dépenses et des données qui la quittent. Les requêtes, les Extrants et les journaux peuvent être demandés dans le cadre d’un litige ou d’une enquête. Le Propriétaire fixe les durées de conservation, préserve les documents lorsqu’il le doit et ne modifie pas le registre d’audit."
+    },
+    {
+      "type": "h3",
+      "content": "10.7 Incidents de sécurité."
+    },
+    {
+      "type": "p",
+      "content": "Le Propriétaire et CodeBoxx s’informent mutuellement sans tarder de tout incident qui touche l’autre. CodeBoxx avise le Propriétaire sans retard injustifié, et dans les 48 heures suivant la confirmation d’un incident qui touche le contenu du Propriétaire dans un service que CodeBoxx exploite."
+    },
+    {
+      "type": "h2",
+      "content": "11. Mises à jour, suspension et fin de l’utilisation"
+    },
+    {
+      "type": "h3",
+      "content": "11.1 Mises à jour."
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx fournit des mises à jour signées de Forge OS, des modèles et des micrologiciels. Le Propriétaire peut reporter une mise à jour ordinaire d’au plus 90 jours. Il installe les mises à jour de sécurité critiques sans délai. CodeBoxx n’est pas responsable du préjudice qu’une mise à jour de sécurité disponible aurait empêché, une fois que le Propriétaire a eu un délai raisonnable pour l’installer."
+    },
+    {
+      "type": "h3",
+      "content": "11.2 Quand CodeBoxx peut suspendre."
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx peut suspendre un service qu’elle exploite si :"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "l’article 5.2 ou l’article 7 fait l’objet d’un manquement grave ou répété ;",
+        "il existe une menace active pour la sécurité ou un risque de préjudice pour des personnes ;",
+        "la loi l’exige ;",
+        "le Contrat client le permet pour défaut de paiement."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "11.3 Comment."
+    },
+    {
+      "type": "p",
+      "content": "Une suspension ne vise que les services concernés. CodeBoxx donne un avis et une occasion de corriger le problème, à moins que l’attente ne puisse causer un préjudice, et rétablit le service une fois le problème résolu. Une suspension ne supprime jamais le contenu du Propriétaire et ne prive jamais le Propriétaire de l’accès à ses propres données. Le Propriétaire peut demander à un membre de la haute direction de CodeBoxx de réviser la décision."
+    },
+    {
+      "type": "h3",
+      "content": "11.4 Arrêt de sécurité."
+    },
+    {
+      "type": "p",
+      "content": "Si CodeBoxx informe le Propriétaire que sa Forge pourrait être physiquement dangereuse, le Propriétaire l’éteint et tient les personnes à distance jusqu’à ce que CodeBoxx ait autorisé sa remise en service."
+    },
+    {
+      "type": "h3",
+      "content": "11.5 Fin de l’utilisation."
+    },
+    {
+      "type": "p",
+      "content": "Un Utilisateur peut cesser en tout temps en supprimant l’application et en demandant à l’administrateur de retirer le compte. Lorsque l’abonnement du Propriétaire prend fin, celui-ci conserve le matériel qu’il a payé, ses données et ses Extrants, avec les droits d’accès local et d’exportation prévus au Contrat client. Les articles 6, 10, 12 et 13 demeurent en vigueur."
+    },
+    {
+      "type": "h2",
+      "content": "12. Exclusion de garantie, responsabilité et indemnisation"
+    },
+    {
+      "type": "h3",
+      "content": "12.1 Ce dont CodeBoxx se porte garante."
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx se porte garante des garanties énoncées dans le Contrat client, y compris la garantie limitée sur le matériel et l’engagement selon lequel Forge OS fonctionnera, pour l’essentiel, conformément à la documentation."
+    },
+    {
+      "type": "h3",
+      "content": "12.2 Exclusion de garantie."
+    },
+    {
+      "type": "p",
+      "content": "À L’EXCEPTION DE CES GARANTIES, ET DANS LA MESURE PERMISE PAR LA LOI, LA FORGE, FORGE OS, LES MODÈLES D’IA, LE NUAGE PRIVÉ, LES APPLICATIONS COMPAGNONS, LES EXPÉRIENCES ET LES EXTRANTS SONT FOURNIS « TELS QUELS » ET « SELON LEUR DISPONIBILITÉ ». CODEBOXX DÉCLINE TOUTE AUTRE GARANTIE, EXPRESSE OU IMPLICITE, Y COMPRIS LES GARANTIES DE QUALITÉ MARCHANDE, D’ADAPTATION À UN USAGE PARTICULIER ET D’ABSENCE DE CONTREFAÇON. CODEBOXX NE GARANTIT PAS QUE LES EXTRANTS SONT EXACTS, SÛRS, LICITES OU ADAPTÉS À QUELQUE USAGE QUE CE SOIT, NI QU’UN MODÈLE OU UN FOURNISSEUR EXTERNE DEMEURERA DISPONIBLE."
+    },
+    {
+      "type": "h3",
+      "content": "12.3 La responsabilité du Propriétaire."
+    },
+    {
+      "type": "p",
+      "content": "LE PROPRIÉTAIRE DÉCIDE À QUOI SERT LA FORGE ET EST RESPONSABLE DU RÉSULTAT. DANS LA MESURE PERMISE PAR LA LOI, CODEBOXX N’EST PAS RESPONSABLE D’UN PRÉJUDICE DANS LA MESURE OÙ IL EST CAUSÉ PAR :"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "les finalités, les instructions, les données ou les modèles que choisissent le Propriétaire ou ses Utilisateurs ;",
+        "le niveau d’autonomie et le réglage d’approbation qu’ils choisissent, les approbations qu’ils donnent ou les mesures de protection qu’ils désactivent ou ignorent ;",
+        "les Extrants ou les applications qu’ils utilisent ou publient ;",
+        "un manquement à l’article 2, 3, 5 ou 7 ;",
+        "le service, les réponses ou les décisions d’un fournisseur externe."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "12.4 Ce qui demeure la responsabilité de CodeBoxx."
+    },
+    {
+      "type": "p",
+      "content": "L’article 12.3 ne transfère pas au Propriétaire les conséquences d’un défaut dans ce que CodeBoxx conçoit, construit ou entretient, ni celles d’un manquement de CodeBoxx elle-même. Rien dans les présentes Conditions n’exclut la responsabilité en cas de décès ou de blessures causés par la négligence, en cas de faute lourde, de fraude ou de faute intentionnelle, ni pour toute autre chose que la loi ne permet pas d’exclure."
+    },
+    {
+      "type": "h3",
+      "content": "12.5 Pas de « c’est l’IA qui l’a fait »."
+    },
+    {
+      "type": "p",
+      "content": "Un système d’IA n’est pas une personne et n’a aucune responsabilité propre. Ni CodeBoxx ni le Propriétaire ne peut se défendre en disant qu’une IA a agi seule."
+    },
+    {
+      "type": "h3",
+      "content": "12.6 Limites."
+    },
+    {
+      "type": "p",
+      "content": "Les limites de responsabilité du Contrat client s’appliquent aux présentes Conditions. Les réclamations fondées sur les deux documents comptent ensemble dans une seule limite. Pour les Visiteurs, et pour les Utilisateurs agissant pour leur propre compte, LA RESPONSABILITÉ TOTALE DE CODEBOXX EST LIMITÉE AU PLUS ÉLEVÉ DES MONTANTS SUIVANTS : LE MONTANT QU’ILS ONT PAYÉ À CODEBOXX AU COURS DES 12 MOIS PRÉCÉDENTS OU 1 000 $ US, ET CODEBOXX N’EST PAS RESPONSABLE DES PERTES INDIRECTES OU CONSÉCUTIVES, dans la mesure permise par la loi. Les consommateurs conservent tous les droits auxquels la loi locale ne leur permet pas de renoncer."
+    },
+    {
+      "type": "h3",
+      "content": "12.7 L’indemnisation par le Propriétaire."
+    },
+    {
+      "type": "p",
+      "content": "Le Propriétaire défendra CodeBoxx contre les réclamations de tiers, et paiera les dommages-intérêts, les règlements et les frais raisonnables qui en résultent, lorsque la réclamation découle :"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "du contenu ou des modèles que le Propriétaire met dans la Forge ;",
+        "des Extrants ou des applications qu’il utilise, publie ou héberge ;",
+        "de son manquement à une obligation stricte de l’article 2, ou à l’article 5, à l’article 7 ou à l’Annexe A."
+      ]
+    },
+    {
+      "type": "p",
+      "content": "Cela ne s’applique pas dans la mesure où CodeBoxx a causé la réclamation. Les Utilisateurs et les Visiteurs ne doivent aucune indemnisation à titre personnel. Le processus prévu au Contrat client s’applique."
+    },
+    {
+      "type": "h3",
+      "content": "12.8 L’indemnisation par CodeBoxx."
+    },
+    {
+      "type": "p",
+      "content": "L’indemnisation de CodeBoxx en matière de propriété intellectuelle pour la Forge figure dans le Contrat client. Lorsqu’un fabricant offre une indemnisation qui peut être transmise, CodeBoxx la transmet au Propriétaire. Toute indemnisation d’un fournisseur d’IA figure dans le contrat entre le Propriétaire et ce fournisseur."
+    },
+    {
+      "type": "h2",
+      "content": "13. Conditions générales"
+    },
+    {
+      "type": "h3",
+      "content": "13.1 Modifications."
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx peut mettre à jour les présentes Conditions moyennant un préavis de 30 jours. Une modification qui réduit de façon importante les droits du Propriétaire attend son prochain renouvellement, à moins que la loi ou un risque pour la sécurité ne l’exige plus tôt. La version et la date figurent en haut."
+    },
+    {
+      "type": "h3",
+      "content": "13.2 Exportation et sanctions."
+    },
+    {
+      "type": "p",
+      "content": "Toute personne qui utilise la Forge ou une Application compagnon respectera les lois sur le contrôle des exportations et les sanctions."
+    },
+    {
+      "type": "h3",
+      "content": "13.3 Droit applicable et différends."
+    },
+    {
+      "type": "p",
+      "content": "Les lois de l’État de la Floride régissent les présentes Conditions. Les différends suivent les étapes prévues au Contrat client, puis sont portés devant les tribunaux d’État ou fédéraux du comté de Pinellas ou de Hillsborough, en Floride. Une loi impérative du lieu où une personne réside ou où un Propriétaire est établi s’applique tout de même lorsqu’on ne peut y renoncer."
+    },
+    {
+      "type": "h3",
+      "content": "13.4 Langue."
+    },
+    {
+      "type": "p",
+      "content": "Une version française est disponible. Au Québec, CodeBoxx fournit d’abord la version française. Les parties peuvent ensuite choisir d’être liées par la version anglaise."
+    },
+    {
+      "type": "h3",
+      "content": "13.5 Autres entreprises."
+    },
+    {
+      "type": "p",
+      "content": "Les fabricants de matériel, les éditeurs de modèles, les fournisseurs d’IA et les boutiques d’applications n’ont aucune obligation en vertu des présentes Conditions. Aucun tiers ne peut les faire valoir, à l’exception d’Apple en vertu de l’article 8.8 et de tout fabricant que le Bon de commande nomme à cette fin."
+    },
+    {
+      "type": "h3",
+      "content": "13.6 Le reste."
+    },
+    {
+      "type": "p",
+      "content": "Avec le Contrat client, les présentes Conditions constituent l’intégralité de l’entente sur la façon dont la Forge est utilisée. Si une disposition ne peut être appliquée, les autres demeurent. Ne pas faire valoir un droit ne signifie pas y renoncer. Le Propriétaire ne peut transférer les présentes Conditions qu’avec sa Forge (article 3.10) ou comme le permet le Contrat client."
+    },
+    {
+      "type": "h3",
+      "content": "13.7 Coordonnées."
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx Technology Corporation, 1101 4th St S, Suite 300, St. Petersburg, FL 33701, États-Unis · 1-800-887-2497 · info@codeboxx.com · avis juridiques : legal@codeboxx.com"
+    },
+    {
+      "type": "h2",
+      "content": "Annexe A : Conditions des fournisseurs d’IA externes"
+    },
+    {
+      "type": "p",
+      "content": "Les fournisseurs d’IA externes assortissent leurs services de conditions. La présente annexe transmet celles qui comptent le plus sur une Forge, et le Propriétaire les accepte lorsqu’il connecte son propre compte. Les conditions en vigueur du fournisseur s’appliquent également. Le Propriétaire les lit avant de se connecter, et la règle la plus stricte prévaut."
+    },
+    {
+      "type": "table",
+      "head": ["Sujet", "Ce que le Propriétaire accepte"],
+      "rows": [
+        [
+          [
+            {
+              "bold": "Accès"
+            }
+          ],
+          "Ne pas partager, revendre, louer ou concéder en sous-licence des comptes, un accès ou des clés d’API"
+        ],
+        [
+          [
+            {
+              "bold": "Vérification des Extrants"
+            }
+          ],
+          "Juger si les Extrants sont exacts et adaptés à l’usage. Dire aux Utilisateurs de vérifier les affirmations factuelles de façon indépendante"
+        ],
+        [
+          [
+            {
+              "bold": "Produits concurrents"
+            }
+          ],
+          "Ne pas utiliser le service d’un fournisseur ou ses Extrants pour créer un modèle, un produit ou un service d’IA concurrent"
+        ],
+        [
+          [
+            {
+              "bold": "Entraînement"
+            }
+          ],
+          "Ne pas entraîner de systèmes d’IA avec les Extrants sans la permission écrite du fournisseur"
+        ],
+        [
+          [
+            {
+              "bold": "Décisions à enjeux élevés"
+            }
+          ],
+          "Ne pas les automatiser sans examen humain. Dans les domaines à risque élevé, une personne qualifiée examine le résultat, et la personne touchée est informée que l’IA a été utilisée"
+        ],
+        [
+          [
+            {
+              "bold": "Santé"
+            }
+          ],
+          "Ne pas utiliser le service d’un fournisseur dans la pratique clinique ou pour donner des conseils médicaux, à moins que les conditions de ce fournisseur ne le permettent"
+        ],
+        [
+          [
+            {
+              "bold": "Agents"
+            }
+          ],
+          "Le Propriétaire est seul responsable de ce que font les agents au moyen du service d’un fournisseur. Ne pas contourner une demande de confirmation humaine provenant du fournisseur, même lorsque l’Approbation systématique est désactivée"
+        ],
+        [
+          [
+            {
+              "bold": "Honnêteté"
+            }
+          ],
+          "Dire aux utilisateurs externes qu’ils ont affaire à une IA. Ne pas présenter les Extrants comme étant l’œuvre d’un être humain"
+        ],
+        [
+          [
+            {
+              "bold": "Renseignements personnels"
+            }
+          ],
+          "Ne les envoyer que par un service d’entreprise payant. Lorsque les conditions du fournisseur exigent son service sans conservation des données pour les renseignements personnels, utiliser ce service"
+        ],
+        [
+          [
+            {
+              "bold": "Utilisateurs"
+            }
+          ],
+          "Les Utilisateurs ont 18 ans ou plus et sont tenus à des conditions au moins aussi protectrices que celles du fournisseur"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx peut ajouter un fournisseur ou cesser de le prendre en charge, et le Propriétaire décide lesquels connecter. La Documentation énumère les fournisseurs pris en charge, avec des liens vers leurs conditions. CodeBoxx énumère dans la Documentation les sous-traitants auxquels elle fait appel pour ses propres services et fournit cette liste sur demande. Elle donne un préavis de 30 jours avant d’en ajouter un qui reçoit le contenu du Propriétaire."
+    },
+    {
+      "type": "h2",
+      "content": "Annexe B : Conditions locales"
+    },
+    {
+      "type": "p",
+      "content": "Les présentes conditions s’ajoutent au reste, et prévalent sur celui-ci, pour les Propriétaires établis et les personnes résidant à l’endroit nommé."
+    },
+    {
+      "type": "table",
+      "head": ["Endroit", "Conditions locales"],
+      "rows": [
+        [
+          [
+            {
+              "bold": "Québec"
+            }
+          ],
+          "CodeBoxx fournit d’abord la version française (article 13.4). Rien dans les présentes Conditions ne limite les droits prévus par les lois du Québec sur la protection du consommateur ou des renseignements personnels. La reconnaissance de la voix ou du visage reste désactivée jusqu’à ce que les étapes exigées par la loi du Québec pour les données biométriques soient accomplies"
+        ],
+        [
+          [
+            {
+              "bold": "Union européenne, EEE et Royaume-Uni"
+            }
+          ],
+          "Une Forge n’est livrée qu’avec le marquage de conformité exigé à cet endroit. CodeBoxx est responsable des fonctions d’IA qu’elle fournit, et le Propriétaire des systèmes d’IA qu’il construit, utilise ou met sur le marché. Le Propriétaire peut accéder aux données que sa Forge génère à l’usage, et les partager avec d’autres, comme le prévoit la loi locale. Rien dans les présentes Conditions ne limite les droits impératifs en matière de consommation, de responsabilité du fait des produits ou de protection des données"
+        ]
+      ]
+    }
+  ]
+}

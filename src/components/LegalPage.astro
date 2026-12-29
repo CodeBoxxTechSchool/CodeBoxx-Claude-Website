@@ -1,46 +1,103 @@
 ---
-// Body of the Privacy Policy and Terms & Conditions pages: a plain H1 (no hero
-// band) followed by the document, rendered from src/data/legal/*.json (content
-// migrated from codeboxx.com — see each file's `source`). Blocks are
-// { type: 'h2'|'h3'|'h4'|'p', content } or { type: 'list', items }, where content
-// uses RichParagraph's string-or-segments shape. `note` (FR pages) explains the
-// document is only available in English; the document itself is then marked
-// lang="en" so screen readers pronounce it correctly.
+// Body of the Privacy Policy, Terms & Conditions and CodeBoxx Forge Terms of Use pages: a
+// plain H1 (no hero band) followed by the document, rendered from src/data/legal/*.json
+// (see each file's `source`). Blocks are
+// - { type: 'h2'|'h3'|'h4', content, id? }: the id comes from the number, see legalAnchors.js;
+// - { type: 'p', content };
+// - { type: 'list', items, style? }: `style` 'bullet' or 'number' shows markers; without it
+//   there are none, since the migrated documents carry their own "(1)" / "(i)" numbering;
+// - { type: 'table', head, rows }: `head` is plain strings, `rows` arrays of cells;
+// where content, items and cells use RichParagraph's string-or-segments shape.
+// `meta` is a line under the title (version and date). `contents` is the title of a list of
+// the document's sections, shown at the top when given. `note` explains the document is only
+// available in English; the document itself is then marked lang="en" so screen readers
+// pronounce it correctly.
+import { legalAnchor } from '../lib/legalAnchors.js';
 import RichParagraph from './RichParagraph.astro';
 
-const { title, doc, lang, note } = Astro.props;
+const { title, doc, lang, note, meta, contents } = Astro.props;
 
 // Fail the build rather than publish a policy with an unfilled placeholder.
 const placeholder = JSON.stringify(doc).match(/__[A-Z_]+__/);
 if (placeholder) {
   throw new Error(`${title}: fill in ${placeholder[0]} in src/data/legal/ before building.`);
 }
+
+const sections = contents ? doc.blocks.filter((b) => b.type === 'h2' && legalAnchor(b)) : [];
+const LIST_CLASS = {
+  bullet: 'legal-list legal-list-bullet',
+  number: 'legal-list legal-list-number',
+};
 ---
 
 <section class="sect legal-page">
   <div class="wrap legal-wrap">
     <h1 class="legal-title">{title}</h1>
+    {meta && <p class="legal-meta">{meta}</p>}
     {note && <p class="legal-note">{note}</p>}
+    {sections.length > 0 && (
+      <nav class="legal-contents" aria-labelledby="legal-contents-title">
+        <p class="legal-contents-title" id="legal-contents-title">
+          {contents}
+        </p>
+        <ul>
+          {sections.map((b) => (
+            <li>
+              <a href={'#' + legalAnchor(b)}>{b.content}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
     <div class="legal-body" lang={note ? 'en' : undefined}>
-      {doc.blocks.map((b) =>
-        b.type === 'list' ? (
-          <ul class="legal-list">
-            {b.items.map((it) => (
-              <li>
-                <RichParagraph p={it} lang={lang} class="pbody" />
-              </li>
-            ))}
-          </ul>
-        ) : b.type === 'p' ? (
-          <RichParagraph p={b.content} lang={lang} class="pbody" />
-        ) : b.type === 'h2' ? (
-          <h2 class="legal-h2">{b.content}</h2>
-        ) : b.type === 'h3' ? (
-          <h3 class="legal-h3">{b.content}</h3>
-        ) : (
-          <h4 class="legal-h4">{b.content}</h4>
-        )
-      )}
+      {doc.blocks.map((b) => {
+        if (b.type === 'list') {
+          const List = b.style === 'number' ? 'ol' : 'ul';
+          return (
+            <List class={LIST_CLASS[b.style] || 'legal-list'}>
+              {b.items.map((it) => (
+                <li>
+                  <RichParagraph p={it} lang={lang} class="pbody" />
+                </li>
+              ))}
+            </List>
+          );
+        }
+        // On a phone each row becomes a card (CSS), its cells labelled by data-label. The
+        // roles keep it a table for screen readers once its display changes.
+        if (b.type === 'table')
+          return (
+            <table class="legal-table" role="table">
+              <thead role="rowgroup">
+                <tr role="row">
+                  {b.head.map((h) => (
+                    <th scope="col" role="columnheader">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                {b.rows.map((row) => (
+                  <tr role="row">
+                    {row.map((cell, i) => (
+                      <td role="cell" data-label={b.head[i]}>
+                        <RichParagraph p={cell} lang={lang} as="span" class="legal-cell" />
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          );
+        if (b.type === 'p') return <RichParagraph p={b.content} lang={lang} class="pbody" />;
+        const Heading = b.type;
+        return (
+          <Heading class={'legal-' + b.type} id={legalAnchor(b)}>
+            {b.content}
+          </Heading>
+        );
+      })}
     </div>
   </div>
 </section>

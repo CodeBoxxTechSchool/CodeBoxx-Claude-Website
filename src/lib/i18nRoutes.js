@@ -21,6 +21,7 @@ export const ROUTE_TABLE = [
   { en: '/case-studies', fr: '/fr/etudes-de-cas' },
   { en: '/privacy-policy', fr: '/fr/politique-de-confidentialite' },
   { en: '/terms-conditions', fr: '/fr/conditions-generales' },
+  { en: '/forge-terms-of-use', fr: '/fr/conditions-utilisation-forge' },
   { en: '/crewkit-forge-20', fr: '/fr/crewkit-forge-20' },
   { en: '/ai-done-right', fr: '/fr/ai-done-right' },
   { en: '/academy', fr: '/fr/academie' },

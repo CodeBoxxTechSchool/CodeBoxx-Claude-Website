@@ -1,0 +1,24 @@
+---
+// /forge-terms-of-use (EN). FR twin: src/pages/fr/conditions-utilisation-forge.astro.
+// Content in src/data/legal/forge-terms.json, also published as data at
+// /legal/forge-terms.en.json; layout in LegalPage.astro.
+import Layout from '../layouts/Layout.astro';
+import LegalPage from '../components/LegalPage.astro';
+import common from '../locales/en/common';
+import doc from '../data/legal/forge-terms.json';
+---
+
+<Layout
+  lang="en"
+  title="CodeBoxx Forge Terms of Use"
+  description="The terms that govern the use of the CodeBoxx Forge, Forge OS, the companion apps and the services offered around the Forge."
+  strings={common}
+>
+  <LegalPage
+    title="CodeBoxx Forge Terms of Use"
+    meta={`Version ${doc.version} · Effective ${doc.effectiveDate}`}
+    contents="Contents"
+    doc={doc}
+    lang="en"
+  />
+</Layout>
