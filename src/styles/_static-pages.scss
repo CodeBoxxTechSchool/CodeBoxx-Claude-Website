@@ -215,8 +215,107 @@
   padding-left: 24px;
   list-style: none;
 }
+.legal-list-bullet {
+  list-style: disc;
+}
+.legal-list-number {
+  list-style: decimal;
+}
 .legal-body .pbody {
   overflow-wrap: anywhere;
+}
+.legal-meta {
+  margin: -12px 0 0;
+  font-size: v.$text-body;
+  color: v.$color-text-secondary;
+}
+// Clear the sticky header when a section or a clause is opened by its link.
+.legal-h2,
+.legal-h3 {
+  scroll-margin-top: calc(var(--header-h) + var(--social-bar-h) + 16px);
+}
+
+.legal-contents {
+  padding: 20px 24px;
+  border: 1px solid v.$color-border-default;
+  border-radius: 8px;
+  font-size: v.$text-body;
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    columns: 2;
+    column-gap: 32px;
+  }
+  li {
+    break-inside: avoid;
+    padding: 4px 0;
+  }
+  @media (max-width: 640px) {
+    ul {
+      columns: 1;
+    }
+  }
+}
+.legal-contents-title {
+  margin: 0 0 8px;
+  font-weight: v.$weight-bold;
+}
+
+.legal-table {
+  width: 100%;
+  margin: 8px 0;
+  border-collapse: collapse;
+  font-size: v.$text-body;
+  line-height: 1.6;
+
+  th,
+  td {
+    padding: 10px 12px;
+    border: 1px solid v.$color-border-default;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: v.$navy-50;
+    font-weight: v.$weight-bold;
+  }
+
+  // Phones: one card per row, each cell under its column's name. The header row stays in the
+  // page for screen readers.
+  @media (max-width: 640px) {
+    &,
+    tbody,
+    tr,
+    td {
+      display: block;
+    }
+    thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    tr {
+      margin-bottom: 12px;
+      padding: 8px 0;
+      border: 1px solid v.$color-border-default;
+      border-radius: 8px;
+    }
+    td {
+      padding: 6px 14px;
+      border: 0;
+    }
+    td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: v.$text-caption;
+      font-weight: v.$weight-semibold;
+      color: v.$color-text-secondary;
+    }
+  }
 }
 
 // ---- /academy "Who runs it": title and text left, the homepage's Academy Team panel right

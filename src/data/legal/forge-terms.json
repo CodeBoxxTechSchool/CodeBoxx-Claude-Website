@@ -1,0 +1,1487 @@
+{
+  "source": "CodeBoxx Forge Terms of Use, written for codeboxx.ai in December 2026.",
+  "version": "1.0",
+  "effectiveDate": "December 29, 2026",
+  "blocks": [
+    {
+      "type": "h2",
+      "id": "power-and-responsibility",
+      "content": "Power and responsibility"
+    },
+    {
+      "type": "p",
+      "content": [
+        {
+          "bold": "A CodeBoxx Forge puts tremendous power in its Owner’s hands. CodeBoxx provides that power and maintains it. Using it lawfully, safely and for good is the Owner’s responsibility."
+        }
+      ]
+    },
+    {
+      "type": "p",
+      "content": "The Forge can plan, write, test and run software with little human effort. CodeBoxx does not choose what the Forge is used for, does not direct its work, and does not monitor the content of that work. The Owner does the choosing, the directing and the approving."
+    },
+    {
+      "type": "p",
+      "content": "By using a Forge, the Owner agrees to:"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        [
+          "follow the ",
+          {
+            "bold": "AIDoneRight"
+          },
+          " commitments in Section 2;"
+        ],
+        "put the safety, dignity and benefit of people ahead of speed, cost or convenience;",
+        "keep a human being accountable for everything the Forge does."
+      ]
+    },
+    {
+      "type": "p",
+      "content": "This is a division of responsibility, not a way to hide behind a machine. CodeBoxx answers for what it designs, ships and maintains. The Owner answers for what it asks the Forge to do, what it approves, and what it puts into the world. Neither may say “the AI did it”."
+    },
+    {
+      "type": "table",
+      "head": ["Area", "CodeBoxx answers for", "The Owner answers for"],
+      "rows": [
+        [
+          "The machine",
+          "Design, assembly, safety instructions, the limited hardware warranty",
+          "The site, power, ventilation, physical access and safe daily use"
+        ],
+        [
+          "Forge OS and updates",
+          "Signed updates, security fixes, automatic rollback",
+          "Installing security updates, and the safeguard settings it chooses"
+        ],
+        [
+          "AI models",
+          "Choosing, licensing and listing the models CodeBoxx installs",
+          "Models the Owner adds, and outside providers it switches on"
+        ],
+        [
+          "Agents",
+          "Making the autonomy settings, approvals and stop controls work as documented",
+          "Choosing the autonomy level and the approval setting, supervising, approving and stopping"
+        ],
+        [
+          "Output",
+          "Giving the Owner the tools to review and test it",
+          "Reviewing it, testing it, using it, and its effect on others"
+        ],
+        [
+          "Data and people",
+          "Securing the services CodeBoxx runs, and using data only as instructed",
+          "The right to use the data, and any notice or consent people are owed"
+        ]
+      ]
+    },
+    {
+      "type": "h2",
+      "content": "1. These Terms"
+    },
+    {
+      "type": "h3",
+      "content": "1.1 What they cover."
+    },
+    {
+      "type": "p",
+      "content": "These Terms govern the use of:"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        [
+          "the ",
+          {
+            "bold": "Forge"
+          },
+          ": the CodeBoxx Forge appliance, also called the CrewKit Forge, in its Revision K and later versions;"
+        ],
+        [
+          {
+            "bold": "Forge OS"
+          },
+          ": the operating system, CrewKit, agents and tools installed on it;"
+        ],
+        [
+          "the ",
+          {
+            "bold": "Companion Apps"
+          },
+          ": the Forge mobile app, web console, command-line tool, remote viewing and control, and any headset app;"
+        ],
+        [
+          "the ",
+          {
+            "bold": "Experiences"
+          },
+          ": Call CodeBoxx, the Quantum Gateway, demonstrations, the online configurator and other services offered around the Forge."
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "content": [
+        {
+          "bold": "1.2 Who they bind."
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        [
+          "The ",
+          {
+            "bold": "Owner"
+          },
+          " is the company or person named on the Order Form, or bound to the Forge at the onboarding ceremony."
+        ],
+        [
+          "A ",
+          {
+            "bold": "User"
+          },
+          " is anyone the Owner allows to use the Forge or a Companion App. The Owner answers for its Users’ actions as it does for its own."
+        ],
+        [
+          "A ",
+          {
+            "bold": "Visitor"
+          },
+          " is anyone who uses a Companion App without a paired Forge, or who takes part in a demonstration. Only Sections 1, 7, 8, 9, 10, 12 and 13 apply to Visitors."
+        ],
+        [
+          {
+            "bold": "CodeBoxx"
+          },
+          " is CodeBoxx Technology Corporation, a Delaware corporation."
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "1.3 How they are accepted."
+    },
+    {
+      "type": "p",
+      "content": "The Owner accepts by signing an Order Form that refers to these Terms, by ticking the acceptance box when paying for an order online, or by accepting them on screen at the onboarding ceremony. Users and Visitors accept on screen at first sign-in, pairing or launch. Anyone who accepts for a company confirms they have the authority to do so."
+    },
+    {
+      "type": "h3",
+      "content": "1.4 How they fit with the Customer Agreement."
+    },
+    {
+      "type": "p",
+      "content": [
+        "The Master Customer Agreement and its Order Forms (the ",
+        {
+          "bold": "Customer Agreement"
+        },
+        ") cover price, payment, delivery, returns, warranty periods, support, service levels and liability limits. These Terms cover how the Forge is used. If the two conflict, the Customer Agreement prevails. Sections 2, 5 and 7 are the exception: only a signed document that names the section can change them. Capitalized words not defined here, such as Documentation and Order Form, have the meaning given in the Customer Agreement."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "1.5 Age."
+    },
+    {
+      "type": "p",
+      "content": "Users and Visitors must be at least 18. CodeBoxx Academy learners are covered by their enrolment agreement."
+    },
+    {
+      "type": "h2",
+      "content": "2. The Owner’s AIDoneRight commitments"
+    },
+    {
+      "type": "h3",
+      "content": "2.1 The standard."
+    },
+    {
+      "type": "p",
+      "content": [
+        "AIDoneRight is the standard for human-accountable AI published by CodeBoxx. These Terms refer to version 2.1, the Verifiable Edition, issued October 31, 2026. It is presented at ",
+        {
+          "label": "codeboxx.ai/ai-done-right",
+          "href": "https://codeboxx.ai/ai-done-right/"
+        },
+        ", and the full text is ",
+        {
+          "label": "available as a PDF",
+          "href": "https://codeboxx.ai/docs/AI-Done-Right-v2.1.pdf"
+        },
+        "."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "2.2 The commitments."
+    },
+    {
+      "type": "p",
+      "content": "The Owner makes these commitments for everything it builds, runs or releases with a Forge. Each number matches the Article of the standard it comes from."
+    },
+    {
+      "type": "table",
+      "head": ["#", "Commitment", "In practice"],
+      "rows": [
+        [
+          "1",
+          [
+            {
+              "bold": "Name a person"
+            }
+          ],
+          "One named individual is accountable for the Forge and has the authority to stop it"
+        ],
+        [
+          "2",
+          [
+            {
+              "bold": "Say what it is for"
+            }
+          ],
+          "Each AI system has a written purpose, and a list of uses it must not be put to"
+        ],
+        [
+          "3",
+          [
+            {
+              "bold": "Protect people"
+            }
+          ],
+          "No AI system materially influences a decision about someone’s job, credit, housing, education, health, insurance, essential services or legal standing without a prior impact assessment and a human who can change the outcome"
+        ],
+        [
+          "4",
+          [
+            {
+              "bold": "Keep an inventory"
+            }
+          ],
+          "Models, agents and connected systems are listed and owned"
+        ],
+        [
+          "5",
+          [
+            {
+              "bold": "Respect rights"
+            }
+          ],
+          "Only data, code and models the Owner has the right to use go into the Forge"
+        ],
+        [
+          "6",
+          [
+            {
+              "bold": "Keep records"
+            }
+          ],
+          "The Owner decides how long prompts, outputs and logs are kept, and preserves them when the law requires"
+        ],
+        [
+          "7",
+          [
+            {
+              "bold": "Know the suppliers"
+            }
+          ],
+          "Outside AI providers are switched on only after their terms are read and accepted"
+        ],
+        [
+          "8",
+          [
+            {
+              "bold": "Keep a human at the gate"
+            }
+          ],
+          "Agents work within limits people set, Consequential Actions are approved as Section 5.2 provides, and someone can always stop the agents"
+        ],
+        [
+          "9",
+          [
+            {
+              "bold": "Secure it"
+            }
+          ],
+          "Strong sign-in, least access, prompt security updates"
+        ],
+        [
+          "10",
+          [
+            {
+              "bold": "Cap it"
+            }
+          ],
+          "Spending and usage limits are set and watched"
+        ],
+        [
+          "11",
+          [
+            {
+              "bold": "Tell people"
+            }
+          ],
+          "People know when they are dealing with an AI, and synthetic content is labelled where the law or the standard requires"
+        ],
+        [
+          "12",
+          [
+            {
+              "bold": "Check it"
+            }
+          ],
+          "Output is tested before release and monitored after"
+        ],
+        [
+          "13",
+          [
+            {
+              "bold": "Keep the proof"
+            }
+          ],
+          "The Owner can show how it meets these commitments if a serious concern arises"
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "2.3 How firm they are."
+    },
+    {
+      "type": "p",
+      "content": "Commitments 1, 3, 5, 8 and 11 are strict obligations. For the others, the Owner will take reasonable steps in proportion to the risk of what it is doing. Full conformance with the standard is encouraged. It is not a condition of owning a Forge."
+    },
+    {
+      "type": "h3",
+      "content": "2.4 The label."
+    },
+    {
+      "type": "p",
+      "content": "Owning a Forge does not earn the #AIDoneRight label. The Owner may use the label only for a system that meets the label requirements in Part Five of the standard."
+    },
+    {
+      "type": "h3",
+      "content": "2.5 The law comes first."
+    },
+    {
+      "type": "p",
+      "content": "Where the law or the Owner’s industry rules ask for more than AIDoneRight, they apply. Meeting these commitments does not replace legal advice."
+    },
+    {
+      "type": "h3",
+      "content": "2.6 New versions."
+    },
+    {
+      "type": "p",
+      "content": "A new version of the standard applies 90 days after CodeBoxx gives notice. A change that adds a strict obligation waits until the Owner’s next renewal, unless the law requires it sooner."
+    },
+    {
+      "type": "h3",
+      "content": "2.7 CodeBoxx’s accountable person."
+    },
+    {
+      "type": "p",
+      "content": "For the AI services CodeBoxx operates for the Owner, including the Private Cloud, the accountable person is Nicolas Genest, Founder and Chief Executive Officer. CodeBoxx tells the Owner within 30 days if that changes."
+    },
+    {
+      "type": "h2",
+      "content": "3. The appliance"
+    },
+    {
+      "type": "h3",
+      "content": "3.1 What the Owner receives."
+    },
+    {
+      "type": "p",
+      "content": "Each Forge is made to order. The configuration delivered is the one on the Order Form: the cube and its pedestal, five touch screens, battery-backed power, and slide-in cartridges for Compute, Inference and, if ordered, the Quantum Gateway. Performance, noise, weight and battery-life figures in brochures are targets or estimates until measured on the delivered unit."
+    },
+    {
+      "type": "h3",
+      "content": "3.2 Compute."
+    },
+    {
+      "type": "p",
+      "content": "The Forge’s compute is built with hardware from outside manufacturers. CodeBoxx chooses them and may change them (Section 3.4)."
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "These manufacturers are not parties to these Terms and do not endorse or operate the Forge.",
+        "A manufacturer’s own software on that hardware is used under its end-user licence. The licence comes with the Documentation, and the Owner accepts it with these Terms.",
+        "The Owner has one point of contact. During the warranty period CodeBoxx receives the claim, deals with the manufacturer, and carries out or arranges the repair.",
+        "Any longer manufacturer’s warranty passes to the Owner as far as the manufacturer allows."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "3.3 Warranty."
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx’s limited hardware warranty is in the Customer Agreement, and nothing here reduces it. It does not cover damage caused by:"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "accident, misuse, neglect, liquids, fire or power events outside the site specification;",
+        "operation outside the electrical, temperature or ventilation limits in the Documentation;",
+        "repairs, changes or added parts that CodeBoxx did not perform or approve;",
+        "normal wear that does not affect function."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "3.4 Changes to components."
+    },
+    {
+      "type": "p",
+      "content": "Under the CodeBoxx Revision Policy, CodeBoxx may replace any component with one of equivalent or better capability, before delivery or during a repair."
+    },
+    {
+      "type": "h3",
+      "content": "3.5 Site and installation."
+    },
+    {
+      "type": "p",
+      "content": "A Forge can weigh about 450 to 690 kg (990 to 1,520 lb) installed and needs two dedicated electrical circuits. The Owner provides a floor, circuits, ventilation and clear space that meet the site-preparation guide. Only CodeBoxx or an installer it authorizes may install, lift or relocate a Forge."
+    },
+    {
+      "type": "h3",
+      "content": "3.6 Safe use."
+    },
+    {
+      "type": "p",
+      "content": "The Owner will make sure that:"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "the Documentation’s safety instructions are followed and safety labels stay in place;",
+        "vents stay clear and liquids stay away from the Forge and its pedestal;",
+        "nobody opens the power units or battery modules;",
+        "only people trained by CodeBoxx slide cartridges in or out;",
+        "the Forge is switched off, people are kept away and CodeBoxx is called at once if there is smoke, unusual heat or smell, a swollen or leaking battery, an electric shock or tingle, or visible damage. In a fire or an emergency, call the emergency services first."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "3.7 Not for life-critical use."
+    },
+    {
+      "type": "p",
+      "content": "The Forge is not fault-tolerant. It must not be used where a failure could cause death, injury or serious damage to property or the environment. Examples are life support, medical devices, vehicle or aircraft control, nuclear facilities, weapons and emergency services."
+    },
+    {
+      "type": "h3",
+      "content": "3.8 Backups and drives."
+    },
+    {
+      "type": "p",
+      "content": "The Owner keeps current backups, including at least one copy of its source code outside the Forge. It backs up and removes its data before a unit or drive leaves the site. The Customer Agreement covers secure erase and keeping failed drives."
+    },
+    {
+      "type": "h3",
+      "content": "3.9 Tampering."
+    },
+    {
+      "type": "p",
+      "content": "Defeating a protective device, altering signed firmware or removing a safety label ends the warranty for any problem that results. The Owner is responsible for the harm it causes."
+    },
+    {
+      "type": "h3",
+      "content": "3.10 Moving, exporting and selling."
+    },
+    {
+      "type": "p",
+      "content": "The Forge contains AI accelerators and encryption that are subject to export controls. It may not leave the country of installation without CodeBoxx’s written confirmation. An Owner that sells its Forge will erase it, tell CodeBoxx, and pass these Terms on. The new Owner must accept them before Forge OS is activated."
+    },
+    {
+      "type": "h2",
+      "content": "4. Where the AI runs"
+    },
+    {
+      "type": "h3",
+      "content": "4.1 Local first, private second, frontier last."
+    },
+    {
+      "type": "p",
+      "content": "The Forge answers a request in one of three places:"
+    },
+    {
+      "type": "table",
+      "head": ["Tier", "Where it runs", "Who operates it", "Terms that apply"],
+      "rows": [
+        [
+          [
+            {
+              "bold": "1. Local Models"
+            }
+          ],
+          "On the Forge, inside the Owner’s premises",
+          "The Owner",
+          "These Terms, and each model’s licence listed in the Documentation"
+        ],
+        [
+          [
+            {
+              "bold": "2. Private Cloud"
+            }
+          ],
+          "On infrastructure managed by CodeBoxx",
+          "CodeBoxx",
+          "These Terms and the Customer Agreement, including its data processing terms"
+        ],
+        [
+          [
+            {
+              "bold": "3. Frontier Models"
+            }
+          ],
+          "In an outside provider’s cloud",
+          "The provider the Owner has chosen",
+          "The provider’s own terms, which the Owner accepts directly, these Terms and Schedule A"
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "4.2 The Owner controls the route."
+    },
+    {
+      "type": "p",
+      "content": "The Owner’s administrator decides which tiers may be used, for which work and up to what cost. The Private Cloud comes with the Forge and is on by default. While it is on, the Forge may send it work, with the prompts, code and files that work needs. The administrator can turn it off in Settings at any time. Frontier Models stay off until the administrator connects the Owner’s account with a provider. Each request that leaves the Forge is recorded in its audit record. If a tier is off or unreachable, some work may be slower, less capable or unavailable."
+    },
+    {
+      "type": "h3",
+      "content": "4.3 Local Models."
+    },
+    {
+      "type": "p",
+      "content": "These are open-weight models made by others. Their publishers supply them as they are."
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "No outside provider filters what a Local Model is asked or what it answers. The Owner’s own policies, approvals and supervision are the main safeguard.",
+        "The Owner is responsible for any model it adds, fine-tunes or reconfigures, and for that model’s licence."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "4.4 Private Cloud."
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx runs open-weight models for Forge Owners on infrastructure it manages."
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "Several Owners share this capacity. Each Owner’s requests are kept separate from every other Owner’s.",
+        "CodeBoxx uses a request only to answer it, secure the service and measure usage.",
+        "Unless the Owner chooses otherwise, prompts and outputs are not kept once the answer is returned. The Owner may choose to keep them for up to 30 days and may change that choice at any time.",
+        "Usage records, which contain no prompts or outputs, are kept for 12 months."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "4.5 Frontier Models."
+    },
+    {
+      "type": "p",
+      "content": "The Owner reaches a Frontier Model through its own account with the provider. The Owner:"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "contracts with the provider and pays it directly;",
+        "complies with the provider’s terms and Schedule A;",
+        "keeps its access keys secure and does not share or resell access."
+      ]
+    },
+    {
+      "type": "p",
+      "content": "Each provider is independent of CodeBoxx. It may change, limit, suspend or withdraw its service, and it handles the data sent to it under its own terms. CodeBoxx is not responsible for a provider’s service, answers or decisions."
+    },
+    {
+      "type": "h3",
+      "content": "4.6 No training on the Owner’s content."
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx does not use the Owner’s prompts, code, data or Output to train or tune any model. The only exception is a separate written authorization, signed for that purpose alone. What an outside provider may do with the Owner’s content depends on the Owner’s agreement with that provider. The Owner should choose a business plan that excludes training."
+    },
+    {
+      "type": "h3",
+      "content": "4.7 Models change."
+    },
+    {
+      "type": "p",
+      "content": "Models are updated, replaced and retired, and the same request may give a different answer later. The Owner may keep a fixed version of a Local Model where the Documentation offers it, and will re-test important work after a change."
+    },
+    {
+      "type": "h3",
+      "content": "4.8 Who pays for usage."
+    },
+    {
+      "type": "p",
+      "content": "Private Cloud usage is charged as the Order Form states. The Owner pays for the usage it allows, up to the caps it sets. Above a cap, CodeBoxx bills only what the Owner approves. Frontier Model charges are between the Owner and the provider, even when an agent’s work incurs them."
+    },
+    {
+      "type": "h2",
+      "content": "5. Agents and human sign-off"
+    },
+    {
+      "type": "h3",
+      "content": "5.1 The Owner sets how far agents may go."
+    },
+    {
+      "type": "p",
+      "content": "Forge OS offers four autonomy levels, from A0 (people approve each milestone) to A3 (agents work through a task on their own). Choosing the level, and the people allowed to change it, is the Owner’s decision and responsibility."
+    },
+    {
+      "type": "h3",
+      "content": "5.2 Consequential Actions and Systematic Approval."
+    },
+    {
+      "type": "p",
+      "content": [
+        "A ",
+        {
+          "bold": "Consequential Action"
+        },
+        " is anything an agent does that is externally visible, financially material, legally binding, destructive or irreversible. That includes:"
+      ]
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "sending or publishing anything outside the Owner’s organization;",
+        "moving money, spending beyond a limit the Owner has set, or committing the Owner to a contract;",
+        "releasing software into production;",
+        "deleting or overwriting production data or official records;",
+        "changing who has access to what."
+      ]
+    },
+    {
+      "type": "p",
+      "content": [
+        {
+          "bold": "Systematic Approval"
+        },
+        " is a setting of the Forge. It is on when the Forge is delivered. Only a person the Owner has authorized can change it."
+      ]
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        [
+          {
+            "bold": "On:"
+          },
+          " a person with the right authority approves every Consequential Action, at every autonomy level from A0 to A3."
+        ],
+        [
+          {
+            "bold": "Off:"
+          },
+          " the autonomy level and the Owner’s own rules decide which Consequential Actions wait for a person."
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "content": "Turning Systematic Approval off is the Owner’s decision, and the Owner is responsible for what agents then do without an approval. It departs from clause 8.3 of AIDoneRight, so a system run that way may not carry the #AIDoneRight label. It does not remove the human review in Section 7.2 or any approval the law requires. An agent may never give an approval in place of a person."
+    },
+    {
+      "type": "h3",
+      "content": "5.3 An approval is a decision."
+    },
+    {
+      "type": "p",
+      "content": "An approval given on a screen, by voice, in a Companion App or on the command line is the Owner’s decision. The person approving is expected to understand what they approve and to refuse when unsure."
+    },
+    {
+      "type": "h3",
+      "content": "5.4 An agent’s word is not proof."
+    },
+    {
+      "type": "p",
+      "content": "Agents can misreport what they did, what failed or what can be recovered. The Owner relies on tests, logs and the actual state of its systems, not on an agent’s own account."
+    },
+    {
+      "type": "h3",
+      "content": "5.5 Someone can always stop it."
+    },
+    {
+      "type": "p",
+      "content": "While agents are working, the Owner keeps at least one reachable person who knows how to pause or stop them. The Documentation describes how."
+    },
+    {
+      "type": "h3",
+      "content": "5.6 Connected systems."
+    },
+    {
+      "type": "p",
+      "content": "When the Owner connects the Forge to its repositories, cloud accounts, email or other systems, it gives agents only the access the work needs. It is responsible for that access and for what is done with it."
+    },
+    {
+      "type": "h3",
+      "content": "5.7 What the Owner builds is the Owner’s."
+    },
+    {
+      "type": "p",
+      "content": "Applications built or hosted on a Forge are the Owner’s products. The Owner is responsible to the people who use them, including for any duties AI, privacy, consumer or product-safety law places on their maker or operator."
+    },
+    {
+      "type": "h3",
+      "content": "5.8 Agents are AI, not people."
+    },
+    {
+      "type": "p",
+      "content": "Agents on a Forge may have names, voices and profiles. They are software, and the Forge identifies them as AI. The Owner will not present them to anyone as human."
+    },
+    {
+      "type": "h2",
+      "content": "6. Output"
+    },
+    {
+      "type": "h3",
+      "content": "6.1 The Owner owns it."
+    },
+    {
+      "type": "p",
+      "content": [
+        {
+          "bold": "Output"
+        },
+        " is the code, documents, designs and other material the Forge produces for the Owner. Between CodeBoxx and the Owner, the Owner keeps all rights in what it puts in and owns the Output. CodeBoxx assigns to the Owner any rights it may have in it. CodeBoxx keeps its rights in the Forge, Forge OS and the tools and templates that come with them."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "6.2 Limits on that ownership."
+    },
+    {
+      "type": "p",
+      "content": "Output may resemble material produced for others or existing works. It may include open-source code that carries its own licence, and the law may not protect all of it by copyright."
+    },
+    {
+      "type": "h3",
+      "content": "6.3 It can be wrong."
+    },
+    {
+      "type": "p",
+      "content": "Output can contain errors, invented facts, security flaws, bias or outdated information, even when it looks finished and confident. Before relying on Output or releasing it, the Owner will review and test it to a level that fits the risk. Facts, figures and citations are checked against a reliable source. The Documentation describes the known limits of the models CodeBoxx installs."
+    },
+    {
+      "type": "h3",
+      "content": "6.4 It is not professional advice."
+    },
+    {
+      "type": "p",
+      "content": "Output does not replace a doctor, lawyer, engineer, accountant or other licensed professional."
+    },
+    {
+      "type": "h3",
+      "content": "6.5 Be honest about it."
+    },
+    {
+      "type": "p",
+      "content": "Output may not be passed off as the work of a human where that would mislead someone."
+    },
+    {
+      "type": "h3",
+      "content": "6.6 Limits set by model makers."
+    },
+    {
+      "type": "p",
+      "content": "Some providers and model licences restrict using their Output to build competing AI models or services. Schedule A and the Documentation list the restrictions CodeBoxx knows about."
+    },
+    {
+      "type": "h2",
+      "content": "7. Acceptable use"
+    },
+    {
+      "type": "h3",
+      "content": "7.1 Build almost anything."
+    },
+    {
+      "type": "p",
+      "content": "The Forge may be used for any lawful and constructive purpose. It may not be used, by anyone, to:"
+    },
+    {
+      "type": "table",
+      "head": ["Area", "Not allowed"],
+      "rows": [
+        [
+          "Violence and weapons",
+          "Design, make or use weapons, including biological, chemical, radiological, nuclear or explosive ones; plan or promote violence or terrorism"
+        ],
+        [
+          "Children",
+          "Create or spread sexual content about minors, or groom, exploit or endanger them"
+        ],
+        [
+          "Harm to people",
+          "Encourage suicide, self-harm or eating disorders; harass, threaten or exploit anyone; make sexual or intimate content of a person without their consent"
+        ],
+        [
+          "Cyberattacks",
+          "Create or run malware, or break into, disrupt or scan systems without permission. Security testing is allowed on systems the Owner owns or has written permission to test"
+        ],
+        [
+          "Critical infrastructure",
+          "Attack or interfere with power, water, health, transport, finance, communications or voting systems"
+        ],
+        [
+          "Surveillance",
+          "Track, profile or identify people unlawfully; build face databases without consent; score people socially; infer emotions at work or school, except for medical or safety reasons; predict crime from personal traits"
+        ],
+        [
+          "Deception",
+          "Commit fraud, phishing or impersonation; publish fake reviews; spread disinformation; interfere with elections"
+        ],
+        [
+          "Rights of others",
+          "Infringe intellectual property, or use personal or confidential information without the right to"
+        ],
+        [
+          "Safeguards",
+          "Bypass or disable safety, approval, recording-indicator, metering, licence or audit controls, other than through a setting the Forge offers; trick a model into ignoring its safeguards, except in authorized testing of the Owner’s own systems"
+        ],
+        [
+          "Access",
+          "Resell or share access to the Forge, the Private Cloud or a provider’s service without permission; allow use by a sanctioned person or in an embargoed place"
+        ]
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "7.2 High-stakes uses."
+    },
+    {
+      "type": "p",
+      "content": "Some uses affect a person’s health, legal position, job, credit, insurance, housing, education, public benefits or immigration status. They are allowed only if:"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "the law allows them and the Owner has completed an impact assessment;",
+        "a qualified person reviews the result before it is used and can change it;",
+        "the person affected is told AI was used and can ask a human to review the outcome."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "7.3 The stricter rule wins."
+    },
+    {
+      "type": "p",
+      "content": "When a request goes to a Frontier Model, the provider’s usage policy applies as well as this section. If they differ, the stricter one applies."
+    },
+    {
+      "type": "h3",
+      "content": "7.4 If something goes wrong."
+    },
+    {
+      "type": "p",
+      "content": "Report misuse, harmful or incorrect Output, or a safety concern to safety@codeboxx.com. CodeBoxx records each report and replies within 5 business days. CodeBoxx does not monitor the content of the Owner’s work. It acts on reports, legal requests and technical signals from the services it runs. CodeBoxx will contact the Owner first, unless waiting could cause harm or the law forbids it."
+    },
+    {
+      "type": "h2",
+      "content": "8. Companion Apps"
+    },
+    {
+      "type": "h3",
+      "content": "8.1 Licence."
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx grants each User and Visitor a personal, limited, non-transferable, revocable licence to use the Companion Apps with a Forge they are authorized to use, or to explore the product. The apps may not be copied, resold or reverse engineered, except where the law allows it. Most features need a paired Forge and an internet connection."
+    },
+    {
+      "type": "h3",
+      "content": "8.2 A paired device is a key."
+    },
+    {
+      "type": "p",
+      "content": "A paired phone, headset or computer can approve work, show the Forge’s screens and take control of it. Each User will:"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "lock the device and keep sign-in details private;",
+        "never approve or connect on someone else’s behalf;",
+        "tell the Owner’s administrator at once if the device is lost or sold. The administrator will revoke it from the Forge."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "8.3 Face and fingerprint unlock."
+    },
+    {
+      "type": "p",
+      "content": "The device’s maker runs these checks on the device. CodeBoxx receives only the result, never the fingerprint or face data."
+    },
+    {
+      "type": "h3",
+      "content": "8.4 Remote viewing and control."
+    },
+    {
+      "type": "p",
+      "content": "These features can show or change confidential work from anywhere. Users will use them only where others cannot see or interfere, and only when the Owner has authorized it."
+    },
+    {
+      "type": "h3",
+      "content": "8.5 Notifications can fail."
+    },
+    {
+      "type": "p",
+      "content": "Alerts may be late or never arrive. They must not be the only way the Owner learns of a safety, security or business-critical event."
+    },
+    {
+      "type": "h3",
+      "content": "8.6 Headset experiences."
+    },
+    {
+      "type": "p",
+      "content": "Use them in a clear, safe space and follow the headset maker’s safety and age guidance. Stop if you feel unwell. Never use them while driving, walking in traffic or operating machinery."
+    },
+    {
+      "type": "h3",
+      "content": "8.7 Other companies’ services."
+    },
+    {
+      "type": "p",
+      "content": "A Companion App may rely on a mobile carrier, a private-network tool, a video-call service or a device platform. Their own terms and charges apply."
+    },
+    {
+      "type": "h3",
+      "content": "8.8 Apps from Apple’s App Store."
+    },
+    {
+      "type": "p",
+      "content": "For any Companion App obtained from Apple:"
+    },
+    {
+      "type": "list",
+      "style": "number",
+      "items": [
+        "These Terms are between you and CodeBoxx, not Apple. CodeBoxx alone is responsible for the app and its content.",
+        "The licence covers only Apple-branded devices you own or control, as Apple’s usage rules permit. Family Sharing and volume purchasing are allowed where those rules allow them.",
+        "CodeBoxx provides any maintenance and support. Apple has no obligation to provide either.",
+        "If the app does not meet an applicable warranty, you may tell Apple and Apple will refund the price paid for the app, if any. To the extent the law allows, Apple has no other warranty obligation.",
+        "CodeBoxx, not Apple, handles claims about the app. This includes product liability, legal or regulatory compliance, consumer protection and privacy claims.",
+        "CodeBoxx, not Apple, handles any claim that the app infringes someone’s intellectual property.",
+        "You confirm that you are not in a country under a US embargo or designated by the US as supporting terrorism, and not on a US list of prohibited or restricted parties.",
+        "You will comply with other companies’ terms that apply when you use the app.",
+        "Apple and its subsidiaries are third-party beneficiaries of these Terms for the app. Once you accept these Terms, Apple may enforce them against you."
+      ]
+    },
+    {
+      "type": "p",
+      "content": "Questions, complaints or claims about an app go to CodeBoxx at the address in Section 13.7."
+    },
+    {
+      "type": "h2",
+      "content": "9. Experiences around the Forge"
+    },
+    {
+      "type": "h3",
+      "content": "9.1 Camera, microphone and presence."
+    },
+    {
+      "type": "p",
+      "content": "The Forge has a camera and microphones so that people can speak to it and hold video calls. An on-screen indicator shows whenever either is live, and both can be muted."
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "The Owner tells employees and guests that the Forge can see, hear and sense presence, and obtains any consent the law requires.",
+        "Nobody may hide or defeat the indicator, or use the Forge to record people secretly.",
+        "Voice or face recognition, where offered, stays off until the Owner turns it on. The Owner first gives the notices and obtains the consents that biometric privacy laws require."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "9.2 Call CodeBoxx."
+    },
+    {
+      "type": "p",
+      "content": "One press starts a video call with a member of the CodeBoxx team, within the hours and entitlement on the Order Form."
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "The caller sees what will be sent before it is sent.",
+        "The CodeBoxx team sees the Forge’s screens only if the caller agrees, and takes control only after a separate, stronger approval. Both can be withdrawn at any moment and end with the call.",
+        "CodeBoxx does not record a call unless the people in the room agree on screen.",
+        "The team advises. Decisions and approvals stay with the Owner.",
+        "This is not an emergency service. In an emergency, call the local emergency number."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "9.3 Quantum Gateway."
+    },
+    {
+      "type": "p",
+      "content": "The Quantum Gateway is optional and experimental. Simulations run on the Forge. Jobs sent to quantum hardware go to an outside provider under that provider’s terms, and only after an approval. Results are for exploration and are not a basis for production decisions unless independently verified."
+    },
+    {
+      "type": "h3",
+      "content": "9.4 Previews."
+    },
+    {
+      "type": "p",
+      "content": "Features marked preview, beta or design preview may change, fail or be withdrawn. They come without warranty or service levels, and should not be used for production work or sensitive data."
+    },
+    {
+      "type": "h3",
+      "content": "9.5 Demonstrations and the configurator."
+    },
+    {
+      "type": "p",
+      "content": "Demonstrations at events, in showrooms or online may use scripted or simulated content and pre-production hardware. Visitors should not enter personal or confidential information into a demonstration unit. Prices, specifications and delivery dates shown in a demonstration or in the online configurator are indicative until an Order Form is signed."
+    },
+    {
+      "type": "h3",
+      "content": "9.6 Coaching, Academy and Solutions."
+    },
+    {
+      "type": "p",
+      "content": "Training, coaching and delivery services have their own terms in the Customer Agreement or enrolment agreement."
+    },
+    {
+      "type": "h2",
+      "content": "10. Data, privacy and records"
+    },
+    {
+      "type": "h3",
+      "content": "10.1 It stays with the Owner."
+    },
+    {
+      "type": "p",
+      "content": "The Owner’s code, prompts, files and Output belong to the Owner and are kept on the Forge. They leave it only through:"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "the Private Cloud while it is on, or a Frontier Model the Owner has connected (Section 4.2);",
+        "backups, repositories and other systems the Owner connects;",
+        "a Companion App in use by an authorized User;",
+        "a support session or Call CodeBoxx call the Owner approves."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "10.2 What CodeBoxx may do with it."
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx uses the Owner’s content only to provide, secure and support the services the Owner uses, or as the law requires. It does not sell it, advertise with it or train models on it. CodeBoxx staff see the content only in a support session or call the Owner approves, or when needed to resolve a security incident in a service CodeBoxx runs. Each access is logged, and the Owner can ask for the log."
+    },
+    {
+      "type": "h3",
+      "content": "10.3 Telemetry."
+    },
+    {
+      "type": "p",
+      "content": "The Forge reports device health, software versions, update results and usage counts to CodeBoxx. This does not include code, prompts or Output. The Customer Agreement lists each category and what can be switched off."
+    },
+    {
+      "type": "h3",
+      "content": "10.4 Personal data."
+    },
+    {
+      "type": "p",
+      "content": [
+        "The Owner decides why and how personal data is processed on its Forge, and is responsible for having a lawful basis and giving notices. When CodeBoxx processes that data for the Owner, it does so on the Owner’s instructions under the Data Processing Addendum. For account details and for Visitors, the ",
+        {
+          "label": "CodeBoxx Privacy Policy",
+          "href": "https://codeboxx.ai/privacy-policy/"
+        },
+        " applies."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "10.5 Data that needs special terms."
+    },
+    {
+      "type": "p",
+      "content": "Health records, payment card data, classified data and export-controlled technical data may not be sent to the Private Cloud or a Frontier Model unless the Order Form expressly allows it. Before working with such data, the Owner turns the Private Cloud off or sets the Forge to keep that work on Local Models."
+    },
+    {
+      "type": "h3",
+      "content": "10.6 Records."
+    },
+    {
+      "type": "p",
+      "content": "The Forge keeps an audit record of requests, approvals, agent actions, spending and data that leaves it. Prompts, Output and logs can be requested in a legal dispute or investigation. The Owner sets retention periods, preserves records when it must, and does not alter the audit record."
+    },
+    {
+      "type": "h3",
+      "content": "10.7 Security incidents."
+    },
+    {
+      "type": "p",
+      "content": "The Owner and CodeBoxx tell each other promptly about an incident that affects the other. CodeBoxx notifies the Owner without undue delay, and within 48 hours of confirming an incident that affects the Owner’s content in a service CodeBoxx runs."
+    },
+    {
+      "type": "h2",
+      "content": "11. Updates, suspension and ending use"
+    },
+    {
+      "type": "h3",
+      "content": "11.1 Updates."
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx delivers signed updates to Forge OS, models and firmware. The Owner may defer an ordinary update for up to 90 days. It installs critical security updates without delay. CodeBoxx is not responsible for harm that an available security update would have prevented once the Owner has had a reasonable time to install it."
+    },
+    {
+      "type": "h3",
+      "content": "11.2 When CodeBoxx may suspend."
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx may suspend a service it runs if:"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "Section 5.2 or Section 7 is seriously or repeatedly breached;",
+        "there is an active security threat, or a risk of harm to people;",
+        "the law requires it;",
+        "the Customer Agreement allows it for non-payment."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "11.3 How."
+    },
+    {
+      "type": "p",
+      "content": "A suspension covers only the services involved. CodeBoxx gives notice and a chance to fix the problem, unless waiting could cause harm, and restores the service once the problem is resolved. A suspension never deletes the Owner’s content and never locks the Owner out of its own data. The Owner may ask a CodeBoxx executive to review the decision."
+    },
+    {
+      "type": "h3",
+      "content": "11.4 Safety stop."
+    },
+    {
+      "type": "p",
+      "content": "If CodeBoxx tells the Owner that its Forge may be physically unsafe, the Owner switches it off and keeps people away until CodeBoxx has cleared it."
+    },
+    {
+      "type": "h3",
+      "content": "11.5 Ending use."
+    },
+    {
+      "type": "p",
+      "content": "A User may stop at any time by deleting the app and asking the administrator to remove the account. When the Owner’s subscription ends, it keeps the hardware it has paid for, its data and its Output, with the local access and export rights in the Customer Agreement. Sections 6, 10, 12 and 13 continue."
+    },
+    {
+      "type": "h2",
+      "content": "12. Disclaimer, liability and indemnity"
+    },
+    {
+      "type": "h3",
+      "content": "12.1 What CodeBoxx stands behind."
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx stands behind the warranties in the Customer Agreement, including the limited hardware warranty and the commitment that Forge OS will work materially as documented."
+    },
+    {
+      "type": "h3",
+      "content": "12.2 Disclaimer."
+    },
+    {
+      "type": "p",
+      "content": "EXCEPT FOR THOSE WARRANTIES, AND TO THE EXTENT THE LAW ALLOWS, THE FORGE, FORGE OS, AI MODELS, PRIVATE CLOUD, COMPANION APPS, EXPERIENCES AND OUTPUT ARE PROVIDED “AS IS” AND “AS AVAILABLE”. CODEBOXX DISCLAIMS ALL OTHER WARRANTIES, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. CODEBOXX DOES NOT WARRANT THAT OUTPUT IS ACCURATE, SECURE, LAWFUL OR SUITABLE FOR ANY USE, OR THAT A MODEL OR AN OUTSIDE PROVIDER WILL REMAIN AVAILABLE."
+    },
+    {
+      "type": "h3",
+      "content": "12.3 The Owner’s responsibility."
+    },
+    {
+      "type": "p",
+      "content": "THE OWNER DECIDES WHAT THE FORGE IS USED FOR AND IS RESPONSIBLE FOR THE RESULT. TO THE EXTENT THE LAW ALLOWS, CODEBOXX IS NOT LIABLE FOR HARM TO THE EXTENT IT IS CAUSED BY:"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "the purposes, instructions, data or models the Owner or its Users choose;",
+        "the autonomy level and approval setting they choose, the approvals they give, or the safeguards they turn off or ignore;",
+        "Output or applications they use or release;",
+        "a breach of Section 2, 3, 5 or 7;",
+        "an outside provider’s service, answers or decisions."
+      ]
+    },
+    {
+      "type": "h3",
+      "content": "12.4 What stays with CodeBoxx."
+    },
+    {
+      "type": "p",
+      "content": "Section 12.3 does not move to the Owner the consequences of a defect in what CodeBoxx designs, builds or maintains, or of CodeBoxx’s own breach. Nothing in these Terms excludes liability for death or injury caused by negligence, for gross negligence, fraud or wilful misconduct, or for anything else the law does not allow to be excluded."
+    },
+    {
+      "type": "h3",
+      "content": "12.5 No “the AI did it”."
+    },
+    {
+      "type": "p",
+      "content": "An AI system is not a person and carries no responsibility of its own. Neither CodeBoxx nor the Owner may defend itself by saying that an AI acted alone."
+    },
+    {
+      "type": "h3",
+      "content": "12.6 Limits."
+    },
+    {
+      "type": "p",
+      "content": "The liability limits in the Customer Agreement apply to these Terms. Claims under the two documents count together toward one limit. For Visitors, and for Users acting for themselves, CODEBOXX’S TOTAL LIABILITY IS LIMITED TO THE GREATER OF THE AMOUNT THEY PAID CODEBOXX IN THE PREVIOUS 12 MONTHS OR US$1,000, AND CODEBOXX IS NOT LIABLE FOR INDIRECT OR CONSEQUENTIAL LOSS, to the extent the law allows. Consumers keep every right that local law does not let them give up."
+    },
+    {
+      "type": "h3",
+      "content": "12.7 The Owner’s indemnity."
+    },
+    {
+      "type": "p",
+      "content": "The Owner will defend CodeBoxx against claims by others, and pay the resulting damages, settlements and reasonable costs, where the claim arises from:"
+    },
+    {
+      "type": "list",
+      "style": "bullet",
+      "items": [
+        "the content or models the Owner puts into the Forge;",
+        "Output or applications it uses, releases or hosts;",
+        "its breach of a strict obligation in Section 2, or of Section 5, Section 7 or Schedule A."
+      ]
+    },
+    {
+      "type": "p",
+      "content": "This does not apply to the extent CodeBoxx caused the claim. Users and Visitors owe no indemnity personally. The process in the Customer Agreement applies."
+    },
+    {
+      "type": "h3",
+      "content": "12.8 CodeBoxx’s indemnity."
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx’s intellectual property indemnity for the Forge is in the Customer Agreement. Where a manufacturer offers an indemnity that can be passed on, CodeBoxx passes it to the Owner. Any indemnity from an AI provider is in the Owner’s agreement with that provider."
+    },
+    {
+      "type": "h2",
+      "content": "13. General terms"
+    },
+    {
+      "type": "h3",
+      "content": "13.1 Changes."
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx may update these Terms with 30 days’ notice. A change that materially reduces the Owner’s rights waits until its next renewal, unless the law or a safety risk requires it sooner. The version and date appear at the top."
+    },
+    {
+      "type": "h3",
+      "content": "13.2 Export and sanctions."
+    },
+    {
+      "type": "p",
+      "content": "Everyone who uses the Forge or a Companion App will comply with export-control and sanctions laws."
+    },
+    {
+      "type": "h3",
+      "content": "13.3 Law and disputes."
+    },
+    {
+      "type": "p",
+      "content": "The law of the State of Florida governs these Terms. Disputes follow the steps in the Customer Agreement, then go to the state or federal courts in Pinellas or Hillsborough County, Florida. A mandatory law of the place where a person lives or an Owner is established still applies where it cannot be waived."
+    },
+    {
+      "type": "h3",
+      "content": "13.4 Language."
+    },
+    {
+      "type": "p",
+      "content": "A French version is available. In Québec, CodeBoxx provides the French version first. The parties may then choose to be bound by the English version."
+    },
+    {
+      "type": "h3",
+      "content": "13.5 Other companies."
+    },
+    {
+      "type": "p",
+      "content": "Hardware manufacturers, model publishers, AI providers and app stores have no obligations under these Terms. No outside party may enforce them, apart from Apple under Section 8.8 and any manufacturer the Order Form names for this purpose."
+    },
+    {
+      "type": "h3",
+      "content": "13.6 The rest."
+    },
+    {
+      "type": "p",
+      "content": "With the Customer Agreement, these Terms are the whole agreement on how the Forge is used. If one provision cannot be enforced, the others remain. Not enforcing a right is not giving it up. The Owner may transfer these Terms only with its Forge (Section 3.10) or as the Customer Agreement allows."
+    },
+    {
+      "type": "h3",
+      "content": "13.7 Contact."
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx Technology Corporation, 1101 4th St S, Suite 300, St. Petersburg, FL 33701, United States · 1-800-887-2497 · info@codeboxx.com · legal notices: legal@codeboxx.com"
+    },
+    {
+      "type": "h2",
+      "content": "Schedule A: Conditions of outside AI providers"
+    },
+    {
+      "type": "p",
+      "content": "Outside AI providers attach conditions to their services. This schedule passes on the ones that matter most on a Forge, and the Owner accepts them when it connects its own account. The provider’s current terms also apply. The Owner reads them before connecting, and the stricter rule prevails."
+    },
+    {
+      "type": "table",
+      "head": ["Subject", "What the Owner accepts"],
+      "rows": [
+        [
+          [
+            {
+              "bold": "Access"
+            }
+          ],
+          "Do not share, resell, lease or sublicense accounts, access or API keys"
+        ],
+        [
+          [
+            {
+              "bold": "Checking Output"
+            }
+          ],
+          "Judge whether Output is accurate and fit for the use. Tell Users to verify factual statements independently"
+        ],
+        [
+          [
+            {
+              "bold": "Competing products"
+            }
+          ],
+          "Do not use a provider’s service or its Output to build a competing AI model, product or service"
+        ],
+        [
+          [
+            {
+              "bold": "Training"
+            }
+          ],
+          "Do not train AI systems on Output without the provider’s written permission"
+        ],
+        [
+          [
+            {
+              "bold": "High-stakes decisions"
+            }
+          ],
+          "Do not automate them without human review. In high-risk fields, a qualified person reviews the result, and the person affected is told that AI was used"
+        ],
+        [
+          [
+            {
+              "bold": "Health"
+            }
+          ],
+          "Do not use a provider’s service in clinical practice or to give medical advice, unless that provider’s terms allow it"
+        ],
+        [
+          [
+            {
+              "bold": "Agents"
+            }
+          ],
+          "The Owner alone is responsible for what agents do through a provider’s service. Do not bypass a request for human confirmation that comes from the provider, even when Systematic Approval is off"
+        ],
+        [
+          [
+            {
+              "bold": "Honesty"
+            }
+          ],
+          "Tell outside users they are dealing with an AI. Do not present Output as human-made"
+        ],
+        [
+          [
+            {
+              "bold": "Personal data"
+            }
+          ],
+          "Send it only through a paid business service. Where the provider’s terms require its zero-data-retention service for personal data, use that service"
+        ],
+        [
+          [
+            {
+              "bold": "Users"
+            }
+          ],
+          "Users are 18 or older, and are held to terms at least as protective as the provider’s"
+        ]
+      ]
+    },
+    {
+      "type": "p",
+      "content": "CodeBoxx may add or end support for a provider, and the Owner decides which ones to connect. The Documentation lists the supported providers, with links to their terms. CodeBoxx lists the sub-processors it uses for its own services in the Documentation and supplies that list on request. It gives 30 days’ notice before adding one that receives the Owner’s content."
+    },
+    {
+      "type": "h2",
+      "content": "Schedule B: Local terms"
+    },
+    {
+      "type": "p",
+      "content": "These terms apply in addition to the rest, and prevail over it, for Owners established and people living in the place named."
+    },
+    {
+      "type": "table",
+      "head": ["Place", "Local terms"],
+      "rows": [
+        [
+          [
+            {
+              "bold": "Québec"
+            }
+          ],
+          "CodeBoxx provides the French version first (Section 13.4). Nothing in these Terms limits rights under Québec consumer or privacy law. Voice or face recognition stays off until the steps Québec law requires for biometric data are complete"
+        ],
+        [
+          [
+            {
+              "bold": "European Union, EEA and United Kingdom"
+            }
+          ],
+          "A Forge is delivered only with the conformity marking the place requires. CodeBoxx is responsible for the AI features it supplies, and the Owner for the AI systems it builds, uses or puts on the market. The Owner may access the data its Forge generates in use, and share it with others, as local law provides. Nothing in these Terms limits mandatory consumer, product-liability or data-protection rights"
+        ]
+      ]
+    }
+  ]
+}

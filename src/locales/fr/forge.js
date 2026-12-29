@@ -518,6 +518,14 @@ export default {
     note: 'Fait sur commande. Livré, installé et activé aux États-Unis, au Canada et en Europe.',
     europe:
       'Vous êtes en Europe? Planifions d’abord une conversation : pour l’instant, la réservation en ligne couvre les États-Unis et le Canada.',
+    // See the EN locale.
+    legal: [
+      'Consultez les ',
+      { label: 'Conditions d’utilisation de CodeBoxx Forge', href: '/forge-terms-of-use' },
+      ' et la ',
+      { label: 'Politique de confidentialité', href: '/privacy-policy' },
+      '.',
+    ],
     imageAlt: 'Le marteau CodeBoxx frappant une enclume de lumière',
   },
 };

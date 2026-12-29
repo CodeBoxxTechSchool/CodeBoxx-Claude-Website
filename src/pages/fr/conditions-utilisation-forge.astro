@@ -1,0 +1,24 @@
+---
+// FR twin of src/pages/forge-terms-of-use.astro, with its own French text
+// (src/data/legal/forge-terms.fr.json, also published at /legal/forge-terms.fr.json), as
+// Québec requires.
+import Layout from '../../layouts/Layout.astro';
+import LegalPage from '../../components/LegalPage.astro';
+import common from '../../locales/fr/common';
+import doc from '../../data/legal/forge-terms.fr.json';
+---
+
+<Layout
+  lang="fr"
+  title="Conditions d’utilisation de CodeBoxx Forge"
+  description="Les conditions qui régissent l’utilisation de CodeBoxx Forge, de Forge OS, des applications compagnons et des services offerts autour de la Forge."
+  strings={common}
+>
+  <LegalPage
+    title="Conditions d’utilisation de CodeBoxx Forge"
+    meta={`Version ${doc.version} · En vigueur le ${doc.effectiveDate}`}
+    contents="Table des matières"
+    doc={doc}
+    lang="fr"
+  />
+</Layout>

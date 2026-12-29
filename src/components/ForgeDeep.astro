@@ -8,6 +8,7 @@
 import ForgeEvidence from './ForgeEvidence';
 import ForgeBusinessCase from './ForgeBusinessCase';
 import ForgeBrochure from './forge/ForgeBrochure.astro';
+import RichParagraph from './RichParagraph.astro';
 
 const { t, lang, forgeHref, buildOrderUrl } = Astro.props;
 const order = { href: buildOrderUrl, target: '_blank', rel: 'noopener' };
@@ -91,5 +92,6 @@ const order = { href: buildOrderUrl, target: '_blank', rel: 'noopener' };
       </a>
     </div>
     <ForgeBrochure lang={lang} quiet />
+    <RichParagraph p={t.bridge.legal} lang={lang} class="fg-legal" />
   </div>
 </section>

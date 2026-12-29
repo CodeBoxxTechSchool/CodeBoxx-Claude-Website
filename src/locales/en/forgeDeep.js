@@ -218,5 +218,13 @@ export default {
     body: 'Every result on this page came from CrewKit orchestrating AI-native delivery. CodeBoxx Forge puts that factory on your premises: local-first, fully owned, governed, with your code and data staying in the building.',
     primary: 'Reserve your Factory',
     secondary: 'Back to CodeBoxx Forge',
+    // The quiet line under the last order button (RichParagraph segments).
+    legal: [
+      'Read the ',
+      { label: 'CodeBoxx Forge Terms of Use', href: '/forge-terms-of-use' },
+      ' and the ',
+      { label: 'Privacy Policy', href: '/privacy-policy' },
+      '.',
+    ],
   },
 };

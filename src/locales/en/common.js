@@ -61,6 +61,7 @@ export default {
     legal: [
       ['Privacy Policy', '/privacy-policy'],
       ['Terms and Conditions', '/terms-conditions'],
+      ['Forge Terms of Use', '/forge-terms-of-use'],
     ],
     copyright: 'Copyright © 2026 CodeBoxx Technology Corporation. All Rights Reserved.',
     // The AI newsletter's sign-up box. Changing `consent` (here or in French) needs a new

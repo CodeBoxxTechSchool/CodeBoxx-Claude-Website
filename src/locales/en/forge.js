@@ -508,6 +508,14 @@ export default {
     note: 'Made to order. Delivered, installed and activated in the United States, Canada and Europe.',
     europe:
       'In Europe? Book a conversation first: online reservations cover the United States and Canada for now.',
+    // The quiet line under the last order button (RichParagraph segments).
+    legal: [
+      'Read the ',
+      { label: 'CodeBoxx Forge Terms of Use', href: '/forge-terms-of-use' },
+      ' and the ',
+      { label: 'Privacy Policy', href: '/privacy-policy' },
+      '.',
+    ],
     imageAlt: 'The CodeBoxx hammer striking an anvil of light',
   },
 };
