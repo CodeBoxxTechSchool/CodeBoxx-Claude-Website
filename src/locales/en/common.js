@@ -76,7 +76,7 @@ export default {
       consent:
         'By subscribing, you agree to receive the CodeBoxx AI newsletter by email every week. You can unsubscribe at any time.',
       privacyLink: 'Privacy Policy',
-      sent: 'Thanks for subscribing. The next issue will reach you by email.',
+      sent: 'One more step: click the button in the email we just sent you to confirm your subscription. Can’t find it? Check your spam folder.',
       error: 'Something went wrong. Please try again.',
       busy: 'Too many attempts. Please wait a minute and try again.',
       unverified: 'We couldn’t verify that you’re not a robot. Please try again.',

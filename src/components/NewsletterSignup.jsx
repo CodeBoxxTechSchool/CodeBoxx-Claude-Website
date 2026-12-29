@@ -5,10 +5,11 @@ import { NEWSLETTER_CONSENT_VERSION, NEWSLETTER_LIVE, newsletterShown } from '..
 import { pageUrl, useRelaySubmit } from '../lib/useRelaySubmit';
 import { useTurnstile } from '../lib/useTurnstile';
 
-// The AI newsletter's sign-up form. The visitor is subscribed in the page's language; pressing
+// The AI newsletter's sign-up form. The newsletter is sent in the page's language; pressing
 // Subscribe after the consent sentence is the consent, so there is no checkbox. Posts to the
 // relay's /api/newsletter, which checks the Turnstile pass, then passes the sign-up to the portal
-// with the wording's version.
+// with the wording's version. The visitor is subscribed once they click the button the portal
+// emails them.
 // `prefix` names the classes: the footer's box keeps its own look (_chrome.scss), the page and the
 // post card share theirs (_newsletter.scss). `free` is the line shown above the consent sentence.
 function NewsletterForm({ lang, pathname, t, prefix, free }) {
