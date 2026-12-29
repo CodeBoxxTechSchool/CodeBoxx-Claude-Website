@@ -126,12 +126,8 @@
       ]
     },
     {
-      "type": "p",
-      "content": [
-        {
-          "bold": "1.2 Qui elles lient."
-        }
-      ]
+      "type": "h3",
+      "content": "1.2 Qui elles lient."
     },
     {
       "type": "list",
