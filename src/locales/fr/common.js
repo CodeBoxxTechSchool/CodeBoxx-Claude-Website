@@ -29,6 +29,20 @@ export default {
     skipToContent: 'Passer au contenu principal',
   },
   social: { label: 'Réseaux sociaux', newTab: ' (s’ouvre dans un nouvel onglet)' },
+  // See common.js (EN).
+  notice: {
+    label: 'Mise à jour juridique',
+    text: [
+      'Le 29 décembre 2026, nous avons mis à jour notre ',
+      { label: 'Politique de confidentialité', href: '/privacy-policy' },
+      ' et nos ',
+      { label: 'Conditions générales', href: '/terms-conditions' },
+      ', et publié les ',
+      { label: 'Conditions d’utilisation de CodeBoxx Forge', href: '/forge-terms-of-use' },
+      '.',
+    ],
+    close: 'Fermer cet avis',
+  },
   footer: {
     tagline:
       'On bâtit des équipes natives en IA et des logiciels qui vont plus loin que les anciennes façons de faire.',

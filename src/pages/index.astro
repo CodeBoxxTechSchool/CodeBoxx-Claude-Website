@@ -5,6 +5,7 @@
 // time (like Blog's posts) and passed in already-resolved.
 import SeoHead from '../layouts/SeoHead.astro';
 import ScrollReveal from '../components/ScrollReveal.astro';
+import SiteNotice from '../components/SiteNotice.astro';
 import DeferredVideos from '../components/DeferredVideos.astro';
 import HomeIsland from '../components/HomeIsland';
 import {
@@ -39,6 +40,7 @@ const [studioTeam, academyTeam, logos, academyLogos, latestPosts, clientTestimon
     <link rel="preload" as="image" href="/assets/hero-bg.webp" fetchpriority="high" />
   </head>
   <body>
+    <SiteNotice lang="en" strings={common} />
     <HomeIsland
       client:load
       lang="en"

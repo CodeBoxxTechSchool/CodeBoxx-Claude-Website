@@ -8,7 +8,7 @@ route, including the 404 page, is native Astro; the old SPA code has been remove
 ## Stack
 
 - **Astro 5** (static output — `astro build` prerenders every route to real HTML in `dist/`,
-  no adapter/server) + **React 18** islands for interactive pieces, via `@astrojs/react`
+  no adapter/server) + **React 19** islands for interactive pieces, via `@astrojs/react`
 - **react-bootstrap** + **Bootstrap 5** for every interactive component (nav, forms, badges,
   the Codi/Enroll drawers), themed via Sass variable overrides — no vendored component bundle
 - **SCSS** for all styling, no inline styles (`src/styles/`)
