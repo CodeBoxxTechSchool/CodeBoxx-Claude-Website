@@ -33,6 +33,20 @@ export default {
   // Header social bar: the nav's name, and what follows each network's name in its
   // link label (the links open in a new tab).
   social: { label: 'Social media', newTab: ' (opens in a new tab)' },
+  // The notice at the top of every page (src/lib/siteNotice.js).
+  notice: {
+    label: 'Legal update',
+    text: [
+      'On December 29, 2026, we updated our ',
+      { label: 'Privacy Policy', href: '/privacy-policy' },
+      ' and ',
+      { label: 'Terms and Conditions', href: '/terms-conditions' },
+      ', and published the ',
+      { label: 'CodeBoxx Forge Terms of Use', href: '/forge-terms-of-use' },
+      '.',
+    ],
+    close: 'Close this notice',
+  },
   footer: {
     tagline: 'We build AI-Native teams and software that outwork the old way.',
     columns: {

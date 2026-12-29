@@ -1,5 +1,52 @@
 @use 'variables' as v;
 
+// The site-wide notice above the header (SiteNotice.astro).
+.site-notice {
+  background: v.$blue-900;
+  color: v.$neutral-0;
+}
+
+.site-notice-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-block: 10px;
+}
+
+.site-notice-text {
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+
+  a {
+    color: v.$neutral-0;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+
+.site-notice-close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: v.$neutral-0;
+  font-size: 24px;
+  line-height: 1;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
+
+.site-notice :is(a, button):focus-visible {
+  outline: 2px solid v.$neutral-0;
+  outline-offset: 1px;
+}
+
 .site-header {
   background: v.$neutral-0;
   box-shadow: inset 0 -1px 0 0 v.$ui-slate-200;

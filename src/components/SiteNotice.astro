@@ -1,0 +1,54 @@
+---
+// The site-wide notice (src/lib/siteNotice.js), above the header; it scrolls away with the page.
+// Hidden in the HTML and shown by the inline script unless the visitor closed it, so it never
+// flashes; without JavaScript it shows, with no close button.
+import RichParagraph from './RichParagraph.astro';
+import { NOTICE_KEY, SITE_NOTICE, noticeShown } from '../lib/siteNotice.js';
+
+const { lang, strings } = Astro.props;
+const t = strings.notice;
+---
+
+{noticeShown() && (
+  <>
+    <aside class="site-notice d-print-none" id="site-notice" aria-label={t.label} hidden>
+      <div class="wrap site-notice-inner">
+        <RichParagraph p={t.text} lang={lang} class="site-notice-text" />
+        <button type="button" class="site-notice-close" aria-label={t.close}>
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+    </aside>
+    <noscript>
+      <style is:inline>
+        .site-notice[hidden] {
+          display: block !important;
+        }
+        .site-notice-close {
+          display: none;
+        }
+      </style>
+    </noscript>
+    <script is:inline define:vars={{ key: NOTICE_KEY, id: SITE_NOTICE.id }}>
+      (() => {
+        const box = document.getElementById('site-notice');
+        let closed = null;
+        try {
+          closed = localStorage.getItem(key);
+        } catch {
+          // Storage is blocked: the notice shows on every page.
+        }
+        if (closed === id) return;
+        box.hidden = false;
+        box.querySelector('button').addEventListener('click', () => {
+          box.hidden = true;
+          try {
+            localStorage.setItem(key, id);
+          } catch {
+            // As above.
+          }
+        });
+      })();
+    </script>
+  </>
+)}

@@ -77,7 +77,8 @@
         "Portail CodeBoxx (étudiants et diplômés) : les renseignements de votre compte, vos travaux, votre présence, vos évaluations et votre progression, ainsi que les renseignements liés à l'accompagnement de carrière, comme votre CV et l'état de votre recherche d'emploi.",
         "Codi, notre assistant aux admissions (un clavardage par IA que vous pouvez ouvrir sur la page de l'Académie) : ce que vous écrivez, votre langue et, si vous choisissez de les fournir, vos nom, adresse courriel, numéro de téléphone et les renseignements d'une candidature. Si vous posez une question sur votre propre dossier étudiant, Codi vérifie d'abord votre adresse courriel ou votre numéro de téléphone au moyen d'un code, puis utilise votre inscription, votre programme et vos dates de début pour répondre. Un modèle d'IA rédige les réponses. Nous conservons la conversation; notre équipe peut la lire et en recevoir des résumés rédigés par une IA, qui en indiquent notamment le ton général.",
         "Vibe Coaching : vos nom, adresse courriel et, si vous le fournissez, numéro de téléphone, pour traiter votre paiement et vous placer dans la file d'attente du coach. Stripe recueille directement les renseignements de votre carte. Nous ne recevons jamais votre numéro de carte. La séance se déroule sur Zoom.",
-        "Rendez-vous : lorsque vous réservez un appel avec notre équipe des admissions au moyen de Calendly, le nom, l'adresse courriel, l'heure et les réponses que vous y saisissez."
+        "Rendez-vous : lorsque vous réservez un appel avec notre équipe des admissions au moyen de Calendly, le nom, l'adresse courriel, l'heure et les réponses que vous y saisissez.",
+        "Infolettre IA : votre adresse courriel, la langue et la page à partir desquelles vous vous êtes inscrit, ainsi que la version et l'heure du texte de consentement que vous avez accepté. Vous confirmez votre abonnement par courriel et pouvez vous désabonner en tout temps."
       ]
     },
     {
@@ -193,7 +194,7 @@
     {
       "type": "list",
       "items": [
-        "Strictement nécessaires : CookieYes, qui conserve vos choix en matière de témoins. Si vous ouvrez le clavardage avec Codi, un identifiant est aussi conservé dans votre navigateur pour que vous puissiez reprendre votre conversation.",
+        "Strictement nécessaires : CookieYes, qui conserve vos choix en matière de témoins. Si vous ouvrez le clavardage avec Codi, un identifiant est aussi conservé dans votre navigateur pour que vous puissiez reprendre votre conversation. Si vous fermez un avis sur nos sites Web, votre navigateur s'en souvient.",
         "Analyse (seulement avec votre consentement) : Google Analytics, chargé directement et au moyen de Google Tag Manager, pour comprendre comment les visiteurs utilisent nos sites.",
         "Publicité (seulement avec votre consentement) : le suivi des conversions de Google Ads, la balise LinkedIn Insight et la balise Universal Event Tracking (UET) de Microsoft Advertising, pour mesurer les résultats de nos campagnes publicitaires. Si vous avez accepté ces témoins et nous envoyez un formulaire, la balise de Microsoft reçoit aussi l’adresse courriel et le numéro de téléphone que vous avez saisis, qu’elle transforme dans votre navigateur en un code irréversible (un hachage) avant de les envoyer, afin que Microsoft puisse savoir laquelle de ses publicités a mené à votre demande. Sur le site de commande de la Forge, cela se produit aussi lorsque vous arrivez à l'étape de la réservation. Lorsque votre dépôt est payé, Google Ads reçoit le même type de code. Si vous suivez un lien de notre site Web vers le site de commande, le lien peut contenir l'identifiant de la publicité sur laquelle vous avez cliqué et votre identifiant de visiteur Google Analytics."
       ]
@@ -209,7 +210,7 @@
     {
       "type": "list",
       "items": [
-        "Fournisseurs de services qui agissent en notre nom, en vertu de contrats qui les obligent à protéger vos renseignements et à ne les utiliser que pour nous fournir leurs services : hébergement des sites Web et du site de commande (DigitalOcean), diffusion et sécurité des sites Web (Cloudflare), diffusion du contenu des sites (Sanity), gestion du consentement aux témoins (CookieYes), polices Web (Google), hébergement de vidéos (Vimeo), paiements pour la Forge et pour Vibe Coaching (Stripe), courriels de commande (Twilio SendGrid), appels vidéo (Zoom), prise de rendez-vous (Calendly), notifications de l'application (Expo, Apple et Google) et, seulement avec votre consentement, analyse et mesure publicitaire (Google, LinkedIn et Microsoft).",
+        "Fournisseurs de services qui agissent en notre nom, en vertu de contrats qui les obligent à protéger vos renseignements et à ne les utiliser que pour nous fournir leurs services : hébergement des sites Web et du site de commande (DigitalOcean), diffusion et sécurité des sites Web, y compris la vérification qu'une inscription à l'infolettre n'est pas faite par un robot (Cloudflare), diffusion du contenu des sites (Sanity), gestion du consentement aux témoins (CookieYes), polices Web (Google), hébergement de vidéos (Vimeo), paiements pour la Forge et pour Vibe Coaching (Stripe), courriels de commande (Twilio SendGrid), appels vidéo (Zoom), prise de rendez-vous (Calendly), notifications de l'application (Expo, Apple et Google) et, seulement avec votre consentement, analyse et mesure publicitaire (Google, LinkedIn et Microsoft).",
         "Fournisseurs de Codi : OpenAI, dont les modèles d'IA rédigent les réponses et qui conserve la conversation; Microsoft Azure (base de données); DigitalOcean et Cloudflare (hébergement et diffusion); Slack (où notre équipe suit les conversations); Twilio et Twilio SendGrid (codes de vérification et courriels); ainsi que les services qui fournissent les polices et le code du clavardage (Google, Cloudflare et jsDelivr), qui reçoivent votre adresse IP lorsque vous l'ouvrez.",
         "YouTube (Google) : certains de nos articles contiennent des vidéos YouTube. L'image d'aperçu provient de YouTube, qui reçoit alors votre adresse IP et le type de votre navigateur. Si vous lancez la vidéo, le lecteur de YouTube se charge en mode de confidentialité avancé, et Google traite ces renseignements selon sa propre politique de confidentialité.",
         "Employeurs et clients : avec votre consentement, par exemple lorsque nous présentons un diplômé à un employeur, ou lorsqu'un employeur parraine votre formation et reçoit les renseignements sur votre progression et la réussite du programme.",
@@ -237,6 +238,10 @@
     {
       "type": "p",
       "content": "Nous conservons les renseignements personnels seulement le temps nécessaire aux fins pour lesquelles ils ont été recueillis, ou aussi longtemps que la loi l'exige, par exemple pour la conservation des dossiers étudiants et financiers. Lorsqu'ils ne sont plus nécessaires, nous les détruisons ou les anonymisons."
+    },
+    {
+      "type": "p",
+      "content": "Les conversations avec Codi sont conservées pendant 12 mois après le dernier message."
     },
     {
       "type": "p",
