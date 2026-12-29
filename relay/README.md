@@ -121,9 +121,11 @@ received the submission, which a queued resend keeps.
 letters, digits, `.` and `-`, 50 max: names the consent wording the visitor read, from
 `NEWSLETTER_CONSENT_VERSION` in `src/lib/newsletter.js`) and `submissionId`, and takes an optional
 `pageUrl`. Pressing Subscribe is the consent, so there is no `consent` field. The relay adds
-`consentAt`, as for the forms. A portal 201 (subscribed) or 200 (already subscribed) answers 200, so
-the visitor never learns whether an address was on the list; a 404 means the portal's newsletter
-switch is off. Only a 5xx or no answer is queued.
+`consentAt`, as for the forms. The portal emails the visitor a button, and subscribes the address
+only once it is clicked. A portal 201 (a confirmation email was sent, or this address reached its 3
+a day) or 200 (already subscribed) answers 200, so the visitor never learns whether an address was
+on the list; a 404 means the portal's newsletter switch is off. Only a 5xx or no answer is queued,
+including the 503 the portal answers when its email can't be sent.
 
 It also requires `turnstileToken`, the pass Cloudflare Turnstile gave the browser. After the
 honeypot and the fields, and before the portal, `turnstile.js` asks Cloudflare whether the pass is
