@@ -70,6 +70,7 @@ export default {
       sent: 'Merci pour votre abonnement. Vous recevrez le prochain numéro par courriel.',
       error: 'Une erreur est survenue. Veuillez réessayer.',
       busy: 'Trop de tentatives. Veuillez patienter une minute, puis réessayer.',
+      unverified: 'Nous n’avons pas pu vérifier que vous n’êtes pas un robot. Veuillez réessayer.',
     },
   },
 };

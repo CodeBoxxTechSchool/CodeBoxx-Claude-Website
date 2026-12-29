@@ -79,6 +79,7 @@ export default {
       sent: 'Thanks for subscribing. The next issue will reach you by email.',
       error: 'Something went wrong. Please try again.',
       busy: 'Too many attempts. Please wait a minute and try again.',
+      unverified: 'We couldn’t verify that you’re not a robot. Please try again.',
     },
   },
 };

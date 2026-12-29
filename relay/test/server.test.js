@@ -43,6 +43,12 @@ function startRelay(portalUrl) {
     log: (l) => logs.push(l),
     outboxDir,
     now: () => NOW,
+    turnstileSecretKey: 'test-secret',
+    // Every newsletter pass is valid here; turnstile.test.js covers the rest.
+    fetch: (url, init) =>
+      new URL(url).hostname === 'challenges.cloudflare.com'
+        ? Response.json({ success: true, action: 'newsletter', hostname: 'codeboxx.ai' })
+        : fetch(url, init),
   });
   return listen(relay);
 }
@@ -380,6 +386,7 @@ test('logs no personal data', async () => {
     'developer',
     '.pdf',
     cv,
+    NEWSLETTER.turnstileToken,
     API_KEY,
   ]) {
     assert.ok(!text.includes(value), value);

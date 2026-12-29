@@ -42,6 +42,11 @@ $nl-stack: 767.98px;
     color: v.$red-300;
   }
 }
+// Cloudflare's box, drawn only when the visitor must click. The rest of the time its height is 0,
+// so this margin collapses into the next line's, which must be at least as large.
+.nl-check {
+  margin-top: 12px;
+}
 .nl-free {
   margin: 12px 0 0;
   font-size: v.$text-body;

@@ -11,9 +11,14 @@ dates' copy on disk holds no personal data.
 ## Run
 
 ```sh
-PORTAL_URL=http://localhost:5003 WEBSITE_LEADS_API_KEY=... OUTBOX_DIR=/tmp/relay-outbox node relay/server.js
+PORTAL_URL=http://localhost:5003 WEBSITE_LEADS_API_KEY=... OUTBOX_DIR=/tmp/relay-outbox \
+  TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA node relay/server.js
 npm run test:relay
 ```
+
+That `TURNSTILE_SECRET_KEY` is Cloudflare's test secret that accepts every pass (`2x…AA` refuses them
+all, `3x…AA` answers that the pass was already used). Test secrets only go with the site's test keys
+(`.env.example`), and never on the droplet: anyone could sign up a bot with them.
 
 | Variable                | Meaning                                                  |
 | ----------------------- | -------------------------------------------------------- |
@@ -25,11 +30,13 @@ npm run test:relay
 | `COHORTS_FILE`          | The cohorts copy when `STATE_DIRECTORY` is not set       |
 | `STRIPE_SECRET_KEY`     | Vibe Coaching's Stripe secret key (`sk_live_…`)          |
 | `STRIPE_WEBHOOK_SECRET` | The signing secret of the codeboxx.ai webhook (`whsec_`) |
-| `SITE_URL`              | Where Stripe sends the buyer back, default codeboxx.ai   |
+| `TURNSTILE_SECRET_KEY`  | Cloudflare Turnstile's secret key, for the newsletter    |
+| `SITE_URL`              | The site, for Stripe and Turnstile, default codeboxx.ai  |
 
 With neither `STATE_DIRECTORY` nor `OUTBOX_DIR`, nothing is queued; with neither `STATE_DIRECTORY`
 nor `COHORTS_FILE`, the cohorts are kept in memory only; without both Stripe keys, the coaching
-checkout, check-in and webhook answer 503 (one warning at startup each).
+checkout, check-in and webhook answer 503; without `TURNSTILE_SECRET_KEY`, every newsletter sign-up
+answers 503 (one warning at startup each).
 
 ## Routes
 
@@ -118,6 +125,19 @@ letters, digits, `.` and `-`, 50 max: names the consent wording the visitor read
 the visitor never learns whether an address was on the list; a 404 means the portal's newsletter
 switch is off. Only a 5xx or no answer is queued.
 
+It also requires `turnstileToken`, the pass Cloudflare Turnstile gave the browser. After the
+honeypot and the fields, and before the portal, `turnstile.js` asks Cloudflare whether the pass is
+valid (4 s timeout), and that it was made for the `newsletter` action on the host of `SITE_URL` (not
+compared with a test secret). A pass works once and for 5 minutes. It is never sent to the portal,
+queued or logged. Without a valid pass, nothing is sent or queued:
+
+| Answer                                 | When                                                                    | Log (`bot-check=`)                                                                |
+| -------------------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `403 {ok: false, errors: [turnstile]}` | No pass, or not a string of 2048 characters at most                     | `missing`, `malformed`                                                            |
+| `403 {ok: false, errors: [turnstile]}` | Cloudflare refused it, or it was made for another action or host        | Cloudflare's error codes (or `refused`), `action-mismatch` or `hostname-mismatch` |
+| `503 {ok: false}`                      | Cloudflare gave no usable answer (network, timeout, 5xx, its own error) | `unavailable`                                                                     |
+| `503 {ok: false}`                      | No secret key is set, or Cloudflare doesn't accept it                   | `no-secret`, `bad-secret`                                                         |
+
 `POST /api/careers` (the careers page's application form, **8 MB max**; every other route stays at
 16 KB) → the same portal endpoint, with the same fields, rules and answers as contact and pitch,
 and no division. It also requires `position` (100 max) and `startDate` (`YYYY-MM-DD`, a real date
@@ -129,7 +149,8 @@ that is not a PDF (starts with `%PDF-`), a DOC (an OLE compound file) or a DOCX 
 private bucket, and answers 503 when it could not, which is queued like any 5xx.
 
 To add a form, add a route to `routes` in `server.js` and its portal path to `KINDS` in
-`portal.js`, which the queue uses to resend it.
+`portal.js`, which the queue uses to resend it. To put a bot check on it, pass `submission()` a
+`turnstileCheck('<action>')`, with the same action in the form's `useTurnstile`.
 
 ### Vibe Coaching (`coaching.js`, CLP-1499)
 
