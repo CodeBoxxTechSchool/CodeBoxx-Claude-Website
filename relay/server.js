@@ -15,6 +15,7 @@ import {
 import { toNewsletter, validateNewsletter } from './newsletter.js';
 import { dequeue, enqueue, queueStats, startResending } from './outbox.js';
 import { isRetryable, sendToPortal } from './portal.js';
+import { turnstileCheck } from './turnstile.js';
 
 const MAX_BODY_BYTES = 16 * 1024;
 // A 5 MB CV is about 7 MB in base64, plus the form's fields. A Stripe event is a few KB.
@@ -31,7 +32,9 @@ const routes = {
   '/api/contact': { POST: submission('contact', validateContact, toContact) },
   '/api/pitch': { POST: submission('pitch', validatePitch, toPitch) },
   '/api/careers': { POST: submission('careers', validateCareers, toCareers) },
-  '/api/newsletter': { POST: submission('newsletter', validateNewsletter, toNewsletter) },
+  '/api/newsletter': {
+    POST: submission('newsletter', validateNewsletter, toNewsletter, turnstileCheck('newsletter')),
+  },
 };
 
 /**
@@ -49,7 +52,8 @@ async function health(query, { outboxDir, now }) {
 }
 
 // A form's handler: validate turns the browser's fields into data, toPortal maps it for the portal.
-function submission(kind, validate, toPortal) {
+// botCheck, if any, resolves to the answer that refuses the submission, or null to let it through.
+function submission(kind, validate, toPortal, botCheck) {
   return async (body, config) => {
     if (isHoneypot(body)) return { status: 200, note: 'honeypot' };
     const result = validate(body, config.now ? new Date(config.now()) : undefined);
@@ -61,6 +65,8 @@ function submission(kind, validate, toPortal) {
         body: { errors: result.errors },
       };
     }
+    const refusal = await botCheck?.(body, config);
+    if (refusal) return refusal;
     return forward(kind, toPortal(result.data, config.now?.()), result.data.submissionId, config);
   };
 }
@@ -84,9 +90,9 @@ async function forward(kind, body, id, config) {
 
 /**
  * config: { portalUrl, apiKey, timeoutMs?, fetch?, log?, outboxDir?, cohortsFile?, now?,
- * stripeSecretKey?, stripeWebhookSecret?, siteUrl? }; without
- * outboxDir, nothing is queued; without cohortsFile, the cohorts are cached in memory only. Call
- * .listen() on the result.
+ * stripeSecretKey?, stripeWebhookSecret?, turnstileSecretKey?, turnstileTimeoutMs?, siteUrl? };
+ * without outboxDir, nothing is queued; without cohortsFile, the cohorts are cached in memory only;
+ * without turnstileSecretKey, newsletter sign-ups are refused. Call .listen() on the result.
  */
 export function createServer(config) {
   const log = config.log ?? console.log;
@@ -190,6 +196,9 @@ if (import.meta.main) {
   } = process.env;
   if (!STRIPE_SECRET_KEY || !STRIPE_WEBHOOK_SECRET)
     console.warn('website-relay: no STRIPE_SECRET_KEY or STRIPE_WEBHOOK_SECRET, coaching disabled');
+  const { TURNSTILE_SECRET_KEY } = process.env;
+  if (!TURNSTILE_SECRET_KEY)
+    console.warn('website-relay: no TURNSTILE_SECRET_KEY, newsletter sign-ups refused');
   const config = {
     portalUrl: PORTAL_URL,
     apiKey: WEBSITE_LEADS_API_KEY,
@@ -197,6 +206,7 @@ if (import.meta.main) {
     cohortsFile,
     stripeSecretKey: STRIPE_SECRET_KEY,
     stripeWebhookSecret: STRIPE_WEBHOOK_SECRET,
+    turnstileSecretKey: TURNSTILE_SECRET_KEY,
     siteUrl: SITE_URL,
   };
   const server = createServer(config);

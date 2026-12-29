@@ -3,32 +3,48 @@ import { Button, Form, Spinner } from 'react-bootstrap';
 import { localizedHref } from '../lib/i18nRoutes';
 import { NEWSLETTER_CONSENT_VERSION, NEWSLETTER_LIVE, newsletterShown } from '../lib/newsletter';
 import { pageUrl, useRelaySubmit } from '../lib/useRelaySubmit';
+import { useTurnstile } from '../lib/useTurnstile';
 
 // The AI newsletter's sign-up form. The visitor is subscribed in the page's language; pressing
 // Subscribe after the consent sentence is the consent, so there is no checkbox. Posts to the
-// relay's /api/newsletter, which passes it to the portal with the wording's version.
+// relay's /api/newsletter, which checks the Turnstile pass, then passes the sign-up to the portal
+// with the wording's version.
 // `prefix` names the classes: the footer's box keeps its own look (_chrome.scss), the page and the
 // post card share theirs (_newsletter.scss). `free` is the line shown above the consent sentence.
 function NewsletterForm({ lang, pathname, t, prefix, free }) {
   const [email, setEmail] = React.useState('');
   const [website, setWebsite] = React.useState('');
-  const { status, submit } = useRelaySubmit('/api/newsletter');
+  const { status, setStatus, submit, errors } = useRelaySubmit('/api/newsletter');
+  const { boxRef, start, getPass, discard } = useTurnstile('newsletter', lang);
 
   const invalid = email.length > 0 && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim());
   const sending = status === 'sending';
   const send = async (e) => {
     e.preventDefault();
     if (!email.trim() || invalid || sending) return;
+    setStatus('sending');
+    const turnstileToken = await getPass();
+    if (!turnstileToken) {
+      setStatus('unverified');
+      return;
+    }
     const fields = {
       email: email.trim(),
       lang,
       consentVersion: NEWSLETTER_CONSENT_VERSION,
       pageUrl: pageUrl(),
       website,
+      turnstileToken,
     };
     if (await submit(fields)) setEmail('');
+    discard();
   };
-  const note = { sent: t.sent, error: t.error, busy: t.busy }[status];
+  const note = {
+    sent: t.sent,
+    error: errors?.includes('turnstile') ? t.unverified : t.error,
+    busy: t.busy,
+    unverified: t.unverified,
+  }[status];
 
   return (
     <Form className={prefix + '-form'} noValidate onSubmit={send}>
@@ -42,6 +58,9 @@ function NewsletterForm({ lang, pathname, t, prefix, free }) {
             maxLength={254}
             value={email}
             isInvalid={invalid}
+            // The bot check can hold a submit for as long as the visitor takes to click.
+            readOnly={sending}
+            onFocus={start}
             onChange={(e) => setEmail(e.target.value)}
           />
           <Form.Control.Feedback type="invalid">{t.invalidEmail}</Form.Control.Feedback>
@@ -51,6 +70,7 @@ function NewsletterForm({ lang, pathname, t, prefix, free }) {
           {sending ? t.sending : t.submit}
         </Button>
       </div>
+      <div ref={boxRef} className={prefix + '-check'} />
       <div className="enroll-hp" aria-hidden="true">
         <input
           type="text"

@@ -6,8 +6,8 @@ const TIMEOUT_MS = 15000;
 
 /**
  * Posts a form to the relay at `path`. status: idle | sending | sent | error | busy (429).
- * submit(fields) resolves to true once the relay answered ok. errors: the field names the relay
- * refused on its last answer, if any.
+ * submit(fields) resolves to true once the relay answered ok. errors: what the relay refused on its
+ * last answer, if any: field names (400) or 'turnstile', the bot check (403).
  */
 export function useRelaySubmit(path, { timeoutMs = TIMEOUT_MS } = {}) {
   const [status, setStatus] = React.useState('idle');
@@ -28,7 +28,8 @@ export function useRelaySubmit(path, { timeoutMs = TIMEOUT_MS } = {}) {
       });
       // Checks the body too: a 200 from anything but the relay (e.g. an HTML page) isn't received.
       const body = await res.json().catch(() => null);
-      setErrors(res.status === 400 && Array.isArray(body?.errors) ? body.errors : null);
+      const refused = res.status === 400 || res.status === 403;
+      setErrors(refused && Array.isArray(body?.errors) ? body.errors : null);
       const ok = res.ok && body?.ok === true;
       // Submitting again after a success is a new submission.
       if (ok) submissionId.current = newSubmissionId();
