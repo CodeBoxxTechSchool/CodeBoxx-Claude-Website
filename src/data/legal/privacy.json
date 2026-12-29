@@ -74,7 +74,10 @@
         "Program applications and enrollment: your identity and contact information, the program and schedule you choose, your education and work background, and information you share about your goals or your interest in financing.",
         "Project pitches and client engagements (Solutions and Ventures): your name, contact information, company and a description of your project.",
         "Workshops and events: your registration details and attendance.",
-        "CodeBoxx Portal (students and graduates): your account information, coursework, attendance, assessments and progress, and career coaching information such as your résumé and job search status."
+        "CodeBoxx Portal (students and graduates): your account information, coursework, attendance, assessments and progress, and career coaching information such as your résumé and job search status.",
+        "Codi, our admissions assistant (an AI chat you can open on the Academy page): what you write, your language and, if you choose to give them, your name, email address, phone number and the details of an application. If you ask about your own student file, Codi first verifies your email address or phone number with a code, then uses your registration, program and start dates to answer. An AI model writes the answers. We keep the conversation, and our team can read it and receive AI-written summaries of it, including its general tone.",
+        "Vibe Coaching: your name, email address and, if you provide it, your phone number, to take your payment and place you in the coach's queue. Stripe collects your card details directly. We never receive your card number. The session takes place on Zoom.",
+        "Appointments: when you book a call with our admissions team through Calendly, the name, email address, time and answers you enter there."
       ]
     },
     {
@@ -190,9 +193,9 @@
     {
       "type": "list",
       "items": [
-        "Strictly necessary: CookieYes, which stores your cookie choices.",
+        "Strictly necessary: CookieYes, which stores your cookie choices. If you open the chat with Codi, an identifier is also kept in your browser so that you can return to your conversation.",
         "Analytics (only with your consent): Google Analytics, loaded directly and through Google Tag Manager, to understand how visitors use our websites.",
-        "Advertising (only with your consent): Google Ads conversion tracking, the LinkedIn Insight Tag and the Microsoft Advertising Universal Event Tracking (UET) tag, to measure the results of our advertising campaigns. If you have accepted these cookies and send us a form, the Microsoft tag also receives the email address and phone number you entered, which it turns into an irreversible code (a hash) in your browser before sending, so Microsoft can tell which of its ads led to your request. On the Forge ordering site, this also happens when you reach the reservation step. When your deposit is paid, Google Ads receives the same kind of code. If you follow a link from our website to the ordering site, the link may carry the identifier of the ad you clicked."
+        "Advertising (only with your consent): Google Ads conversion tracking, the LinkedIn Insight Tag and the Microsoft Advertising Universal Event Tracking (UET) tag, to measure the results of our advertising campaigns. If you have accepted these cookies and send us a form, the Microsoft tag also receives the email address and phone number you entered, which it turns into an irreversible code (a hash) in your browser before sending, so Microsoft can tell which of its ads led to your request. On the Forge ordering site, this also happens when you reach the reservation step. When your deposit is paid, Google Ads receives the same kind of code. If you follow a link from our website to the ordering site, the link may carry the identifier of the ad you clicked and your Google Analytics visitor identifier."
       ]
     },
     {
@@ -206,7 +209,9 @@
     {
       "type": "list",
       "items": [
-        "Service providers that act on our behalf, under contracts that require them to protect your information and use it only to provide their services to us: website and ordering-site hosting (DigitalOcean), website content delivery (Sanity), cookie consent management (CookieYes), web fonts (Google), video hosting (Vimeo), payments (Stripe), order emails (Twilio SendGrid), video calls (Zoom), app notifications (Expo, Apple and Google), and, only if you consent, analytics and advertising measurement (Google, LinkedIn and Microsoft).",
+        "Service providers that act on our behalf, under contracts that require them to protect your information and use it only to provide their services to us: website and ordering-site hosting (DigitalOcean), website delivery and security (Cloudflare), website content delivery (Sanity), cookie consent management (CookieYes), web fonts (Google), video hosting (Vimeo), payments for the Forge and for Vibe Coaching (Stripe), order emails (Twilio SendGrid), video calls (Zoom), appointment booking (Calendly), app notifications (Expo, Apple and Google), and, only if you consent, analytics and advertising measurement (Google, LinkedIn and Microsoft).",
+        "Codi's providers: OpenAI, whose AI models write the answers and which stores the conversation; Microsoft Azure (database); DigitalOcean and Cloudflare (hosting and delivery); Slack (where our team follows conversations); Twilio and Twilio SendGrid (verification codes and emails); and the services that supply the chat's fonts and code (Google, Cloudflare and jsDelivr), which receive your IP address when you open it.",
+        "YouTube (Google): some of our articles include YouTube videos. The preview image comes from YouTube, which then receives your IP address and browser type. If you play the video, YouTube's player loads in its privacy-enhanced mode, and Google handles that information under its own privacy policy.",
         "Employers and clients: with your consent, for example when we introduce a graduate to an employer, or when an employer sponsors your training and receives your progress and completion information.",
         "Financing partners: with your consent, the information needed to confirm your financing and enrollment.",
         "Manufacturers, carriers and installers: the contact name, phone number and address they need to deliver, install or repair a Forge.",
