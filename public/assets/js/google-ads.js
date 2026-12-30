@@ -1,6 +1,6 @@
-// Google Ads conversion tracking: AW-11226981671, plus AW-16665523741, whose lead conversion
-// src/lib/trackLead.js sends. Loaded by Tracking.astro only after CookieYes advertising consent,
-// alongside gtag.js for AW-11226981671 (one gtag.js serves both IDs).
+// Google Ads conversion tracking: AW-11226981671 (Forge bookings) and AW-16665523741 (every lead);
+// src/lib/trackLead.js sends both conversions. Loaded by Tracking.astro only after CookieYes
+// advertising consent, alongside gtag.js for AW-11226981671 (one gtag.js serves both IDs).
 window.dataLayer = window.dataLayer || [];
 function gtag() {
   window.dataLayer.push(arguments);

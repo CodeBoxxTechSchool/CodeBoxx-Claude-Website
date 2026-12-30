@@ -21,6 +21,7 @@ const LEAD = [
   { send_to: 'G-7L7VBFGNTF', form_id: 'enroll', page_language: 'fr', program: 'fsd' },
 ];
 const CONVERSION = ['event', 'conversion', { send_to: 'AW-16665523741/J94oCPfX3PYZEJ3s3oo-' }];
+const FORGE_BOOKING = ['event', 'conversion', { send_to: 'AW-11226981671/ZMTtCMmxkdgdEKfKuOkp' }];
 const UET_LEAD = (formId) => [
   'event',
   'submit_lead_form',
@@ -36,6 +37,18 @@ test('sends the GA4 lead event, the Ads conversion and the Microsoft lead event'
   trackLead({ formId: 'enroll', program: 'fsd', language: 'fr' });
   assert.deepEqual(calls, [LEAD, CONVERSION]);
   assert.deepEqual(uet(), UET_LEAD('enroll'));
+});
+
+test('a Forge page’s contact form also counts as a Forge booking, with advertising consent', () => {
+  let calls = page();
+  trackLead({ formId: 'contact', language: 'en', forge: true });
+  assert.deepEqual(calls.slice(1), [CONVERSION, FORGE_BOOKING]);
+  calls = page();
+  trackLead({ formId: 'contact', language: 'en', forge: false });
+  assert.deepEqual(calls.slice(1), [CONVERSION]);
+  calls = page({ analytics: true, advertisement: false });
+  trackLead({ formId: 'contact', language: 'en', forge: true });
+  assert.equal(calls.length, 1);
 });
 
 test('leaves program out when the form has none', () => {
