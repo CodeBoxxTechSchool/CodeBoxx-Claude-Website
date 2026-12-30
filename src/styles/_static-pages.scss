@@ -398,17 +398,106 @@
   text-wrap: pretty;
 }
 
-// ---- /academy section 01: the placement fact, in the homepage's display type
-// (.pipe-title), wider because it is a sentence, not a headline ----
-.academy-fact {
+// ---- /academy section 01: in the press. One card per article, the paper's logo in its own
+// column on the left (above the text on phones), the headline or fact in display type ----
+.press {
+  display: grid;
+  gap: 24px;
+}
+.press-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  border-radius: v.$radius-xl;
+  overflow: hidden;
+  background: v.$neutral-0;
+  box-shadow: inset 0 0 0 1px v.$ui-slate-200;
+}
+.press-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px;
+  border-right: 1px solid v.$ui-slate-200;
+
+  img {
+    width: 100%;
+    max-width: 256px;
+    height: auto;
+  }
+}
+.press-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  padding: 48px;
+}
+.press-title {
   margin: 0;
   max-width: 28ch;
-  font-size: clamp(30px, 3.6vw, 48px);
+  font-size: clamp(26px, 3vw, 40px);
   font-weight: v.$weight-black;
-  line-height: 1.08;
+  line-height: 1.1;
   letter-spacing: -0.02em;
   color: v.$navy-500;
   text-wrap: balance;
+}
+.press-body {
+  margin: 0;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.45;
+}
+// Underlined, so it reads as a link; its click area is the whole card, so the logo leads to the
+// article too.
+.press-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}
+// The Wall Street Journal's logo is white, so its card is navy.
+.press-card-dark {
+  background: v.$navy-500;
+  box-shadow: none;
+  color: rgba(255, 255, 255, 0.88);
+
+  .press-logo {
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+  .press-title {
+    color: v.$neutral-0;
+  }
+  .press-link {
+    color: v.$blue-text-on-dark;
+
+    &:hover {
+      color: v.$neutral-0;
+    }
+  }
+}
+@media (max-width: 767.98px) {
+  .press-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .press-logo {
+    justify-content: flex-start;
+    padding: 28px 24px 24px;
+    border-right: 0;
+    border-bottom: 1px solid v.$ui-slate-200;
+
+    img {
+      max-width: 220px;
+    }
+  }
+  .press-text {
+    padding: 28px 24px 32px;
+  }
 }
 .academy-offer-title {
   max-width: 32ch;

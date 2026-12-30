@@ -6,8 +6,8 @@
 // named next to it.
 //
 // Not on this page on purpose: "The best kept secret in North America", the
-// +100 / +55K stats (the graduate count is in the title, updated to 340+), any placement rate, "no upfront costs", ISAs, the Wall
-// Street Journal banner, and studio proof (Forge, Lucky Brand, Suitely).
+// +100 / +55K stats (the graduate count is in the title, updated to 340+), any placement rate, "no upfront costs", ISAs,
+// and studio proof (Forge, Lucky Brand, Suitely).
 export default {
   seo: {
     // The school, the place and the next Full-Stack start (AcademyPage fills {date} from the
@@ -44,9 +44,19 @@ export default {
     apply: 'Learn More',
     call: 'Book a call',
   },
-  // 2. The hero fact, and only this one.
+  // 2. In the press: the Wall Street Journal article first (Nicolas Genest, Dec 2026), then the
+  // hero fact with its source. Each has its paper's logo beside it (AcademyPage.astro).
   proof: {
     eyebrow: 'Placement',
+    // The headline is the paper's own; the line under it says only what CodeBoxx can vouch for.
+    wsj: {
+      paper: 'The Wall Street Journal',
+      title: 'How Five Americans Made It to the Middle Class',
+      body: 'One of the five is a CodeBoxx graduate.',
+      linkLabel: 'Read the article, March 2026',
+      href: 'https://www.wsj.com/lifestyle/careers/how-five-americans-made-it-to-the-middle-class-e9649f8b',
+    },
+    paper: 'Tampa Bay Business Journal',
     fact: 'VideoAmp hired seven CodeBoxx graduates full-time at $60,000 with benefits, and they asked for CodeBoxx graduates.',
     sourceLabel: 'Tampa Bay Business Journal Inno, week of January 30, 2026',
     // Linked from CodeBoxx's own post on it (Sanity post
