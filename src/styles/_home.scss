@@ -975,6 +975,49 @@ $gw-gold: #c9a46b;
 }
 
 // ---- Codi, the Academy's admissions assistant (CodiChat.jsx): the GEM chat in the drawer ----
+// The chat bubble, bottom right of the Academy page; above .mobile-cta-bar where that shows.
+.codi-launcher {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 54;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: v.$blue-500;
+  color: v.$ui-slate-900;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  transition: transform 0.15s ease;
+
+  svg {
+    width: 30px;
+    height: 30px;
+  }
+  &:hover {
+    color: v.$ui-slate-900;
+    transform: scale(1.06);
+  }
+  &:focus-visible {
+    outline: 3px solid v.$ui-slate-900;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px v.$neutral-0;
+  }
+  @media (max-width: 1199.98px) {
+    right: 16px;
+    bottom: 88px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover {
+      transform: none;
+    }
+  }
+  @media print {
+    display: none;
+  }
+}
 .codi-frame-wrap {
   position: relative;
   flex: 1;

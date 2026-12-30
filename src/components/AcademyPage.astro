@@ -398,6 +398,27 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
       </a>
     </div>
   </section>
+  {/* The usual chat bubble, bottom right: opens the same chat as the header's button. A link, like
+      the hero's: clicked before CodiChat has loaded, it leaves #codi, which opens the chat then. */}
+  <a class="codi-launcher" href="#codi" data-codi-open aria-label={a.codi.cta} title={a.codi.cta}>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.75"
+      aria-hidden="true"
+    >
+      <path
+        d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5h-8.5L7 21v-3.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5Z"
+        stroke-linejoin="round"
+      ></path>
+      <path
+        d="M7.5 11.5h.01M12 11.5h.01M16.5 11.5h.01"
+        stroke-width="2.5"
+        stroke-linecap="round"
+      ></path>
+    </svg>
+  </a>
   <CodiChat
     client:idle
     t={a.codi}
