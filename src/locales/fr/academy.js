@@ -37,7 +37,9 @@ export default {
     wsj: {
       paper: 'The Wall Street Journal',
       title: 'Comment cinq Américains ont accédé à la classe moyenne',
-      body: 'Parmi ces cinq parcours, celui d’une personne diplômée de CodeBoxx.',
+      body: 'L’un des cinq est Tim W., diplômé de CodeBoxx.',
+      graduate: 'Tim W.',
+      storyLabel: 'Lire le témoignage de Tim',
       linkLabel: 'Lire l’article, mars 2026 (en anglais)',
       href: 'https://www.wsj.com/lifestyle/careers/how-five-americans-made-it-to-the-middle-class-e9649f8b',
     },

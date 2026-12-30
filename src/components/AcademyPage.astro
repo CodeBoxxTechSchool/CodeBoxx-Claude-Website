@@ -34,6 +34,15 @@ function rank(t) {
   const i = a.stories.lead.indexOf(t.name);
   return i === -1 ? a.stories.lead.length : i;
 }
+// Each testimonial's anchor ("Tim W." → story-tim-w): the Wall Street Journal card links to its
+// graduate's, when that testimonial is on the page.
+const storyId = (name) =>
+  'story-' +
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+const wsjStory = stories.some((t) => t.name === a.proof.wsj.graduate);
 
 // "Who runs it": the homepage's Academy Team (Sanity teamMember, group "academy"), the director
 // first, then the editors' order. Shown only when Sanity answered: the photos live there.
@@ -125,9 +134,16 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
           <div class="press-text">
             <h2 class="press-title">{a.proof.wsj.title}</h2>
             <p class="press-body">{a.proof.wsj.body}</p>
-            <a class="link-tag press-link" href={a.proof.wsj.href} target="_blank" rel="noopener">
-              {a.proof.wsj.linkLabel}
-            </a>
+            <div class="press-links">
+              <a class="link-tag press-link" href={a.proof.wsj.href} target="_blank" rel="noopener">
+                {a.proof.wsj.linkLabel}
+              </a>
+              {wsjStory && (
+                <a class="link-tag press-story" href={`#${storyId(a.proof.wsj.graduate)}`}>
+                  {a.proof.wsj.storyLabel}
+                </a>
+              )}
+            </div>
           </div>
         </article>
         <article class="press-card">
@@ -307,7 +323,7 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
       </div>
       <div class="grid3">
         {stories.map((t) => (
-          <figure class="panel testimonial grad-testimonial">
+          <figure id={storyId(t.name)} class="panel testimonial grad-testimonial">
             <blockquote class="testimonial-quote grad-testimonial-quote">
               <div>
                 <span class="testimonial-label">{a.stories.whereIWas}</span>
