@@ -5,8 +5,8 @@ import Avatar from './Avatar';
 // Codi, the Academy's admissions assistant: a drawer on /academy and /fr/academie holding the
 // GEM admissions assistant's own chat (repo gem_admissions_assistant, served at gem.codeboxx.dev),
 // so the conversation, lead capture and admissions escalation all happen there. It opens from the
-// header's "Talk With Codi" button and any [data-codi-open] element (both send the window event
-// below), and from a #codi link.
+// header's "Talk With Codi" button (it sends the window event below), any [data-codi-open] element
+// (the hero's button, the chat bubble at the bottom right), and from a #codi link.
 //
 // Not react-bootstrap's Offcanvas: that unmounts its body when closed, which would reload the
 // chat (and replay Codi's recap) on every opening. This drawer uses Bootstrap's offcanvas classes
