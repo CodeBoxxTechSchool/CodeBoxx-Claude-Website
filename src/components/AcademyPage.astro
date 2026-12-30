@@ -107,16 +107,46 @@ const programSchemas = courseSchemas({ programs: a.programs.items, lang, starts,
     </div>
   </section>
 
-  {/* 2. The hero fact, with its source. */}
+  {/* 2. In the press: the Wall Street Journal article, then the hero fact with its source. Each
+      is one card, its paper's logo beside it; the link covers the whole card, logo included. */}
   <section class="sect pipe-sect">
-    <div class="wrap d-flex flex-column gap-3">
+    <div class="wrap d-flex flex-column gap-4">
       <ScriptTitle index="01">{a.proof.eyebrow}</ScriptTitle>
-      <h2 class="academy-fact">{a.proof.fact}</h2>
-      <p class="pbody">
-        <a class="link-tag" href={a.proof.sourceHref} target="_blank" rel="noopener">
-          {a.proof.sourceLabel}
-        </a>
-      </p>
+      <div class="press">
+        <article class="press-card press-card-dark">
+          <div class="press-logo">
+            <img
+              src="/assets/the-wall-street-journal.webp"
+              alt={a.proof.wsj.paper}
+              width="914"
+              height="376"
+            />
+          </div>
+          <div class="press-text">
+            <h2 class="press-title">{a.proof.wsj.title}</h2>
+            <p class="press-body">{a.proof.wsj.body}</p>
+            <a class="link-tag press-link" href={a.proof.wsj.href} target="_blank" rel="noopener">
+              {a.proof.wsj.linkLabel}
+            </a>
+          </div>
+        </article>
+        <article class="press-card">
+          <div class="press-logo">
+            <img
+              src="/assets/tampa-bay-business-journal.webp"
+              alt={a.proof.paper}
+              width="406"
+              height="130"
+            />
+          </div>
+          <div class="press-text">
+            <h2 class="press-title">{a.proof.fact}</h2>
+            <a class="link-tag press-link" href={a.proof.sourceHref} target="_blank" rel="noopener">
+              {a.proof.sourceLabel}
+            </a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 

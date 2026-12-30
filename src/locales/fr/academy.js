@@ -33,6 +33,15 @@ export default {
   },
   proof: {
     eyebrow: 'Placement',
+    // The headline is translated; the article itself is in English, and the link says so.
+    wsj: {
+      paper: 'The Wall Street Journal',
+      title: 'Comment cinq Américains ont accédé à la classe moyenne',
+      body: 'Parmi ces cinq parcours, celui d’une personne diplômée de CodeBoxx.',
+      linkLabel: 'Lire l’article, mars 2026 (en anglais)',
+      href: 'https://www.wsj.com/lifestyle/careers/how-five-americans-made-it-to-the-middle-class-e9649f8b',
+    },
+    paper: 'Tampa Bay Business Journal',
     fact: 'VideoAmp a embauché sept diplômés de CodeBoxx à temps plein, à 60 000 $ avec avantages sociaux, et c’est l’entreprise qui a demandé des diplômés de CodeBoxx.',
     sourceLabel: 'Tampa Bay Business Journal Inno, semaine du 30 janvier 2026',
     sourceHref:
