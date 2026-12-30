@@ -67,6 +67,8 @@ export default function BusinessContact({ t, home, lang, defaultTopic = 'project
         email: f.email,
         phone: f.phone,
         country: f.country,
+        // The Forge pages are the ones whose form opens on the software factory.
+        forge: defaultTopic === 'factory',
       });
       setF(BLANK);
       setConsent(false);

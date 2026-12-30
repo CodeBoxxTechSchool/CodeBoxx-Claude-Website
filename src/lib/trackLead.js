@@ -1,6 +1,9 @@
 // Where a received lead is reported. The tags themselves load in Tracking.astro.
 const GA4_ID = 'G-7L7VBFGNTF';
 const ADS_CONVERSION = 'AW-16665523741/J94oCPfX3PYZEJ3s3oo-';
+// A conversation booked from a Forge page's contact form, in the account that runs the Forge
+// campaign (label from Nicolas Genest, Dec 2026).
+const ADS_FORGE_BOOKING = 'AW-11226981671/ZMTtCMmxkdgdEKfKuOkp';
 // The contact forms' countries (ISO codes) whose numbers take +1 and 10 digits.
 const NANP = new Set(['US', 'CA', 'PR']);
 
@@ -27,12 +30,13 @@ export function e164({ phone = '', dial = '', country = '' } = {}) {
  * Reports a received enroll, contact or pitch form as a GA4 generate_lead event (analytics
  * consent), a Google Ads conversion and a Microsoft Advertising submit_lead_form event
  * (advertising consent). Nothing is sent or queued without the matching CookieYes consent.
+ * `forge`: sent from a Forge page's contact form, which also counts as a Forge booking in Google Ads.
  *
  * With advertising consent, the visitor's email and phone (`dial`: the enroll form's country code;
  * `country`: the contact forms' ISO code) also go to Microsoft's enhanced conversions, which the
  * UET tag hashes in the browser before sending.
  */
-export function trackLead({ formId, program, language, email, phone, dial, country }) {
+export function trackLead({ formId, program, language, email, phone, dial, country, forge }) {
   if (typeof window === 'undefined') return;
   let consent;
   try {
@@ -52,7 +56,10 @@ export function trackLead({ formId, program, language, email, phone, dial, count
         gtag('event', 'generate_lead', params);
       }
       // No value: Ads applies the conversion action's default, so bidding history carries over.
-      if (consent.advertisement) gtag('event', 'conversion', { send_to: ADS_CONVERSION });
+      if (consent.advertisement) {
+        gtag('event', 'conversion', { send_to: ADS_CONVERSION });
+        if (forge) gtag('event', 'conversion', { send_to: ADS_FORGE_BOOKING });
+      }
     }
   } catch {
     // Tracking must never break the form's success.
