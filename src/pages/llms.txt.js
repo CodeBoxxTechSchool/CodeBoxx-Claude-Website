@@ -70,7 +70,7 @@ CodeBoxx is one AI-native company in three divisions: CodeBoxx Solutions (AI-nat
 - CodeBoxx Academy is licensed by the Florida Commission for Independent Education, License No. 9103.
 ${academy.programs.items.map((p) => programLine(p, starts)).join('\n')}
 - Risk-free period: the first two modules of either program. A student who leaves during it gets the deposit back.
-- Graduate outcomes: over 340 graduates placed into technology jobs. VideoAmp hired seven CodeBoxx graduates full-time at $60,000 with benefits (Tampa Bay Business Journal Inno, week of January 30, 2026). The Wall Street Journal featured a CodeBoxx graduate in "How Five Americans Made It to the Middle Class" (March 2026). Graduates have been hired by eBay, Lucky Brand, Coveo and TD SYNNEX, among others.
+- Graduate outcomes: over 340 graduates placed into technology jobs. VideoAmp hired seven CodeBoxx graduates full-time at $60,000 with benefits (Tampa Bay Business Journal Inno, week of January 30, 2026). The Wall Street Journal featured CodeBoxx graduate Tim W. in "How Five Americans Made It to the Middle Class" (March 2026). Graduates have been hired by eBay, Lucky Brand, Coveo and TD SYNNEX, among others.
 - Award: RetailTech Breakthrough 2025, Chatbot Solution of the Year, for the GEM chatbot CodeBoxx built for GoodwillFinds.
 - Leadership: ${leaders.join(', ')}.
 

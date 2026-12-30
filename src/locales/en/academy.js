@@ -49,10 +49,13 @@ export default {
   proof: {
     eyebrow: 'Placement',
     // The headline is the paper's own; the line under it says only what CodeBoxx can vouch for.
+    // `graduate` is the name on the testimonial further down that storyLabel links to.
     wsj: {
       paper: 'The Wall Street Journal',
       title: 'How Five Americans Made It to the Middle Class',
-      body: 'One of the five is a CodeBoxx graduate.',
+      body: 'One of the five is Tim W., a CodeBoxx graduate.',
+      graduate: 'Tim W.',
+      storyLabel: 'Read Tim’s testimonial',
       linkLabel: 'Read the article, March 2026',
       href: 'https://www.wsj.com/lifestyle/careers/how-five-americans-made-it-to-the-middle-class-e9649f8b',
     },
